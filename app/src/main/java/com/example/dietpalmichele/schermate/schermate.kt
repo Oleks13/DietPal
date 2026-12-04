@@ -22,10 +22,7 @@ fun DiarioScreen(modifier: Modifier = Modifier) {
     SchermataSegnaposto("Diario", modifier)
 }
 
-@Composable
-fun ScannerScreen(modifier: Modifier = Modifier) {
-    SchermataSegnaposto("Scanner", modifier)
-}
+
 
 @Composable
 fun AiChatScreen(modifier: Modifier = Modifier) {
