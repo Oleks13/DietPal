@@ -35,7 +35,10 @@ import androidx.lifecycle.LifecycleOwner
 import java.io.File
 
 @Composable
-fun ScannerScreen(modifier: Modifier = Modifier) {
+fun ScannerScreen(
+    modifier: Modifier = Modifier,
+    onFotoScattata: () -> Unit = {}
+) {
     val context = LocalContext.current
 
     var permessoConcesso by remember {
@@ -58,7 +61,10 @@ fun ScannerScreen(modifier: Modifier = Modifier) {
     }
 
     if (permessoConcesso) {
-        FotocameraConScatto(modifier = modifier.fillMaxSize())
+        FotocameraConScatto(
+            modifier = modifier.fillMaxSize(),
+            onFotoScattata = onFotoScattata
+        )
     } else {
         Column(
             modifier = modifier
@@ -76,7 +82,10 @@ fun ScannerScreen(modifier: Modifier = Modifier) {
 }
 
 @Composable
-fun FotocameraConScatto(modifier: Modifier = Modifier) {
+fun FotocameraConScatto(
+    modifier: Modifier = Modifier,
+    onFotoScattata: () -> Unit = {}
+) {
     val context = LocalContext.current
     val lifecycleOwner = context as LifecycleOwner
     val imageCapture = remember { ImageCapture.Builder().build() }
@@ -107,7 +116,7 @@ fun FotocameraConScatto(modifier: Modifier = Modifier) {
         )
 
         Button(
-            onClick = { scattaFoto(context, imageCapture) },
+            onClick = { scattaFoto(context, imageCapture, onFotoScattata) },
             modifier = Modifier
                 .align(Alignment.BottomCenter)
                 .padding(bottom = 24.dp)
@@ -117,7 +126,11 @@ fun FotocameraConScatto(modifier: Modifier = Modifier) {
     }
 }
 
-private fun scattaFoto(context: Context, imageCapture: ImageCapture) {
+private fun scattaFoto(
+    context: Context,
+    imageCapture: ImageCapture,
+    onFatto: () -> Unit
+) {
     val file = File(context.cacheDir, "pasto_${System.currentTimeMillis()}.jpg")
     val opzioni = ImageCapture.OutputFileOptions.Builder(file).build()
 
@@ -126,11 +139,7 @@ private fun scattaFoto(context: Context, imageCapture: ImageCapture) {
         ContextCompat.getMainExecutor(context),
         object : ImageCapture.OnImageSavedCallback {
             override fun onImageSaved(output: ImageCapture.OutputFileResults) {
-                Toast.makeText(
-                    context,
-                    "Foto salvata (${file.length() / 1024} KB)",
-                    Toast.LENGTH_SHORT
-                ).show()
+                onFatto()
             }
 
             override fun onError(exception: ImageCaptureException) {
