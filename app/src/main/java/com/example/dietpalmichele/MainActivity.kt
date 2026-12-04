@@ -4,7 +4,6 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
@@ -23,9 +22,13 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
+import com.example.dietpalmichele.schermate.AiChatScreen
+import com.example.dietpalmichele.schermate.DiarioScreen
+import com.example.dietpalmichele.schermate.ProfiloScreen
+import com.example.dietpalmichele.schermate.ScannerScreen
+import com.example.dietpalmichele.schermate.StatisticheScreen
 import com.example.dietpalmichele.ui.theme.DietPalMicheleTheme
 
 data class Sezione(val titolo: String, val icona: ImageVector)
@@ -69,13 +72,13 @@ fun DietPalApp() {
             }
         }
     ) { innerPadding ->
-        Box(
-            modifier = Modifier
-                .fillMaxSize()
-                .padding(innerPadding),
-            contentAlignment = Alignment.Center
-        ) {
-            Text(text = "Schermata: ${sezioni[selezionata].titolo}")
+        val modifier = Modifier.padding(innerPadding)
+        when (selezionata) {
+            0 -> DiarioScreen(modifier)
+            1 -> ScannerScreen(modifier)
+            2 -> AiChatScreen(modifier)
+            3 -> StatisticheScreen(modifier)
+            else -> ProfiloScreen(modifier)
         }
     }
 }
