@@ -22,9 +22,12 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.platform.LocalContext
+import com.example.dietpalmichele.dati.DietPalDatabase
 import com.example.dietpalmichele.dati.RisultatoRiconoscimento
 import com.example.dietpalmichele.dati.pastoFinto
 import com.example.dietpalmichele.schermate.AiChatScreen
@@ -34,6 +37,7 @@ import com.example.dietpalmichele.schermate.RisultatoScreen
 import com.example.dietpalmichele.schermate.ScannerScreen
 import com.example.dietpalmichele.schermate.StatisticheScreen
 import com.example.dietpalmichele.ui.theme.DietPalMicheleTheme
+import kotlinx.coroutines.launch
 
 data class Sezione(val titolo: String, val icona: ImageVector)
 
@@ -62,6 +66,10 @@ fun DietPalApp() {
     var selezionata by remember { mutableIntStateOf(0) }
     var risultato by remember { mutableStateOf<RisultatoRiconoscimento?>(null) }
 
+    val context = LocalContext.current
+    val database = remember { DietPalDatabase.ottieni(context) }
+    val scope = rememberCoroutineScope()
+
     Scaffold(
         modifier = Modifier.fillMaxSize(),
         bottomBar = {
@@ -87,7 +95,8 @@ fun DietPalApp() {
             RisultatoScreen(
                 risultato = risultatoCorrente,
                 modifier = modifier,
-                onConferma = {
+                onConferma = { voci ->
+                    scope.launch { database.diarioDao().inserisci(voci) }
                     risultato = null
                     selezionata = 0
                 }

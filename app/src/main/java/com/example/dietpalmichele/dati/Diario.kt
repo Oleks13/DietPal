@@ -1,0 +1,67 @@
+package com.example.dietpalmichele.dati
+
+import android.content.Context
+import androidx.room.Dao
+import androidx.room.Database
+import androidx.room.Delete
+import androidx.room.Entity
+import androidx.room.Insert
+import androidx.room.PrimaryKey
+import androidx.room.Query
+import androidx.room.Room
+import androidx.room.RoomDatabase
+import kotlinx.coroutines.flow.Flow
+
+// Un alimento salvato nel diario (una riga della tabella)
+@Entity(tableName = "voci_diario")
+data class VoceDiario(
+    @PrimaryKey(autoGenerate = true) val id: Long = 0,
+    val data: String,        // es. "2026-12-07"
+    val ora: String,         // es. "13:15"
+    val tipoPasto: String,   // colazione, pranzo, cena o spuntino
+    val nome: String,
+    val grammi: Double,
+    val fonte: String,
+    val codice: String,
+    // valori della porzione (i valori null del server diventano 0)
+    val kcal: Double,
+    val proteine: Double,
+    val carboidrati: Double,
+    val grassi: Double,
+    val fibre: Double,
+    val zuccheri: Double,
+    val sodioMg: Double
+)
+
+// I comandi per scrivere e leggere
+@Dao
+interface DiarioDao {
+    @Insert
+    suspend fun inserisci(voci: List<VoceDiario>)
+
+    @Query("SELECT * FROM voci_diario WHERE data = :data ORDER BY ora")
+    fun vociDelGiorno(data: String): Flow<List<VoceDiario>>
+
+    @Delete
+    suspend fun elimina(voce: VoceDiario)
+}
+
+// Il database
+@Database(entities = [VoceDiario::class], version = 1, exportSchema = false)
+abstract class DietPalDatabase : RoomDatabase() {
+    abstract fun diarioDao(): DiarioDao
+
+    companion object {
+        @Volatile
+        private var istanza: DietPalDatabase? = null
+
+        fun ottieni(context: Context): DietPalDatabase =
+            istanza ?: synchronized(this) {
+                istanza ?: Room.databaseBuilder(
+                    context.applicationContext,
+                    DietPalDatabase::class.java,
+                    "dietpal.db"
+                ).build().also { istanza = it }
+            }
+    }
+}

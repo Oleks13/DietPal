@@ -17,10 +17,7 @@ fun SchermataSegnaposto(titolo: String, modifier: Modifier = Modifier) {
     }
 }
 
-@Composable
-fun DiarioScreen(modifier: Modifier = Modifier) {
-    SchermataSegnaposto("Diario", modifier)
-}
+
 
 
 

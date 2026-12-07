@@ -1,5 +1,10 @@
 package com.example.dietpalmichele.schermate
 
+import com.example.dietpalmichele.dati.VoceDiario
+import java.text.SimpleDateFormat
+import java.util.Calendar
+import java.util.Date
+import java.util.Locale
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -38,7 +43,7 @@ private fun uno(x: Double): String = "%.1f".format(x)
 fun RisultatoScreen(
     risultato: RisultatoRiconoscimento,
     modifier: Modifier = Modifier,
-    onConferma: () -> Unit = {}
+    onConferma: (List<VoceDiario>) -> Unit = {}
 ) {
     // per ogni alimento: quale voce del database è scelta (0 = la principale)
     val scelte = remember(risultato) {
@@ -63,6 +68,39 @@ fun RisultatoScreen(
         risultato.alimenti.indices.sumOf { i ->
             porzione(estrai(valoriScelti(i)), grammiDi(i) / 100.0)
         }
+    fun creaVoci(): List<VoceDiario> {
+        val adesso = Date()
+        val data = SimpleDateFormat("yyyy-MM-dd", Locale.US).format(adesso)
+        val ora = SimpleDateFormat("HH:mm", Locale.US).format(adesso)
+        val oraDelGiorno = Calendar.getInstance().get(Calendar.HOUR_OF_DAY)
+        val tipo = when {
+            oraDelGiorno < 11 -> "colazione"
+            oraDelGiorno < 16 -> "pranzo"
+            oraDelGiorno < 18 -> "spuntino"
+            else -> "cena"
+        }
+        return risultato.alimenti.mapIndexed { i, voce ->
+            val scelta = (listOf(voce.alimento) + voce.alternative)[scelte[i]]
+            val g = grammiDi(i)
+            val f = g / 100.0
+            VoceDiario(
+                data = data,
+                ora = ora,
+                tipoPasto = tipo,
+                nome = voce.nome,
+                grammi = g,
+                fonte = scelta.fonte,
+                codice = scelta.codice,
+                kcal = porzione(scelta.per_100g.kcal, f),
+                proteine = porzione(scelta.per_100g.proteine, f),
+                carboidrati = porzione(scelta.per_100g.carboidrati, f),
+                grassi = porzione(scelta.per_100g.grassi, f),
+                fibre = porzione(scelta.per_100g.fibre, f),
+                zuccheri = porzione(scelta.per_100g.zuccheri, f),
+                sodioMg = porzione(scelta.per_100g.sodio_mg, f)
+            )
+        }
+    }
 
     Column(
         modifier = modifier
@@ -76,7 +114,7 @@ fun RisultatoScreen(
         if (risultato.alimenti.isEmpty()) {
             Text("Cibo non riconosciuto, riprova.")
             Spacer(Modifier.height(12.dp))
-            Button(onClick = onConferma) { Text("Torna indietro") }
+            Button(onClick = { onConferma(emptyList()) }) { Text("Torna indietro") }
         } else {
             Text(risultato.piatto)
             if (risultato.avvisi.isNotEmpty()) {
@@ -113,7 +151,7 @@ fun RisultatoScreen(
                                     selected = scelte[i] == j,
                                     onClick = { scelte[i] = j }
                                 )
-                                Text("${opzione.nome} (${opzione.fonte})")
+                                Text(opzione.nome)
                             }
                         }
 
@@ -149,7 +187,7 @@ fun RisultatoScreen(
             Text("Sodio: ${intero(totale { it.sodio_mg })} mg")
 
             Spacer(Modifier.height(16.dp))
-            Button(onClick = onConferma) { Text("Conferma") }
+            Button(onClick = { onConferma(creaVoci()) }) { Text("Conferma") }
 
             Spacer(Modifier.height(16.dp))
             Text("DietPal è uno strumento educativo e non sostituisce un medico.")
