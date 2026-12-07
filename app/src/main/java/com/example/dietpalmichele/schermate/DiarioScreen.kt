@@ -27,6 +27,9 @@ import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
 import kotlinx.coroutines.launch
+import androidx.compose.material3.LinearProgressIndicator
+import com.example.dietpalmichele.dati.fabbisognoGiornaliero
+import com.example.dietpalmichele.dati.leggiProfilo
 
 @Composable
 fun DiarioScreen(modifier: Modifier = Modifier) {
@@ -36,6 +39,7 @@ fun DiarioScreen(modifier: Modifier = Modifier) {
     val flusso = remember { dao.vociDelGiorno(oggi) }
     val voci by flusso.collectAsState(initial = emptyList())
     val scope = rememberCoroutineScope()
+    val fabbisogno = remember { leggiProfilo(context)?.let { fabbisognoGiornaliero(it) } }
 
     Column(
         modifier = modifier
@@ -44,7 +48,23 @@ fun DiarioScreen(modifier: Modifier = Modifier) {
             .padding(16.dp)
     ) {
         Text("Diario di oggi", style = MaterialTheme.typography.headlineSmall)
-        Text("Calorie assunte: ${"%.0f".format(voci.sumOf { it.kcal })} kcal")
+        val assunte = voci.sumOf { it.kcal }
+        if (fabbisogno != null) {
+            Text("Calorie: ${"%.0f".format(assunte)} / ${"%.0f".format(fabbisogno)} kcal")
+            Spacer(Modifier.height(8.dp))
+            LinearProgressIndicator(
+                progress = { (assunte / fabbisogno).toFloat().coerceIn(0f, 1f) },
+                modifier = Modifier.fillMaxWidth()
+            )
+            val resto = fabbisogno - assunte
+            Text(
+                if (resto > 0) "Restano circa ${"%.0f".format(resto)} kcal"
+                else "Fabbisogno giornaliero raggiunto"
+            )
+        } else {
+            Text("Calorie assunte: ${"%.0f".format(assunte)} kcal")
+            Text("Imposta il tuo profilo per vedere il fabbisogno.")
+        }
         Spacer(Modifier.height(16.dp))
 
         listOf("colazione", "pranzo", "cena", "spuntino").forEach { tipo ->

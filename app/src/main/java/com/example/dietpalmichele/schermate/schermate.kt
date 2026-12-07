@@ -31,8 +31,4 @@ fun StatisticheScreen(modifier: Modifier = Modifier) {
     SchermataSegnaposto("Statistiche", modifier)
 }
 
-@Composable
-fun ProfiloScreen(modifier: Modifier = Modifier) {
-    SchermataSegnaposto("Profilo", modifier)
-}
 
