@@ -1,27 +1,40 @@
 package com.example.dietpalmichele.dati
 
-// Una voce del database alimentare (USDA oppure CREA), con i valori per 100 g
-data class VoceDatabase(
-    val id: String,
-    val nome: String,
-    val fonte: String,
-    val kcalPer100g: Double,
-    val proteinePer100g: Double,
-    val carboidratiPer100g: Double,
-    val grassiPer100g: Double
+// I 7 valori nutrizionali. Ognuno può essere null (la fonte non lo riporta)
+data class Valori(
+    val kcal: Double?,
+    val proteine: Double?,
+    val carboidrati: Double?,
+    val grassi: Double?,
+    val fibre: Double?,
+    val zuccheri: Double?,
+    val sodio_mg: Double?
 )
 
-// Una delle 3 opzioni di piatto proposte dall'AI, con la voce del database associata
-data class OpzionePiatto(
+// Una voce del database alimentare (USDA oppure CREA)
+data class VoceBancaDati(
+    val fonte: String,
+    val codice: String,
     val nome: String,
-    val confidenza: Double,
-    val voceDatabase: VoceDatabase
+    val nome_en: String?,
+    val categoria: String?,
+    val somiglianza: Double,
+    val per_100g: Valori
+)
+
+// Un alimento riconosciuto nel piatto: voce principale + fino a 2 alternative
+data class Voce(
+    val nome: String,
+    val nome_en: String,
+    val grammi: Double,
+    val confidenza: Double?,
+    val alimento: VoceBancaDati,
+    val alternative: List<VoceBancaDati>
 )
 
 // La risposta del server per una foto
 data class RisultatoRiconoscimento(
-    val opzioni: List<OpzionePiatto>,
-    val grammiStimati: Double,
-    val daConfermare: Boolean
+    val piatto: String,
+    val alimenti: List<Voce>,
+    val avvisi: List<String> = emptyList()
 )
-
