@@ -31,6 +31,8 @@ import com.example.dietpalmichele.dati.DietPalDatabase
 import com.example.dietpalmichele.dati.RisultatoRiconoscimento
 import com.example.dietpalmichele.dati.pastoFinto
 import com.example.dietpalmichele.schermate.AiChatScreen
+import com.example.dietpalmichele.schermate.AccessoScreen
+import com.google.firebase.auth.FirebaseAuth
 import com.example.dietpalmichele.schermate.DiarioScreen
 import com.example.dietpalmichele.schermate.ProfiloScreen
 import com.example.dietpalmichele.schermate.RisultatoScreen
@@ -55,7 +57,14 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
         setContent {
             DietPalMicheleTheme {
-                DietPalApp()
+                var utenteEntrato by remember {
+                    mutableStateOf(FirebaseAuth.getInstance().currentUser != null)
+                }
+                if (utenteEntrato) {
+                    DietPalApp()
+                } else {
+                    AccessoScreen(onAccessoRiuscito = { utenteEntrato = true })
+                }
             }
         }
     }

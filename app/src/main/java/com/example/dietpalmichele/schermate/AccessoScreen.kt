@@ -1,0 +1,147 @@
+
+package com.example.dietpalmichele.schermate
+
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.systemBarsPadding
+import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.material3.Button
+import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.text.input.KeyboardType
+import androidx.compose.ui.text.input.PasswordVisualTransformation
+import androidx.compose.ui.unit.dp
+import com.google.firebase.FirebaseNetworkException
+import com.google.firebase.auth.FirebaseAuth
+import com.google.firebase.auth.FirebaseAuthInvalidCredentialsException
+import com.google.firebase.auth.FirebaseAuthInvalidUserException
+import com.google.firebase.auth.FirebaseAuthUserCollisionException
+import com.google.firebase.auth.FirebaseAuthWeakPasswordException
+
+@Composable
+fun AccessoScreen(
+    onAccessoRiuscito: () -> Unit,
+    modifier: Modifier = Modifier
+) {
+    var email by remember { mutableStateOf("") }
+    var password by remember { mutableStateOf("") }
+    var inRegistrazione by remember { mutableStateOf(false) }
+    var inCaricamento by remember { mutableStateOf(false) }
+    var errore by remember { mutableStateOf<String?>(null) }
+
+    val auth = remember { FirebaseAuth.getInstance() }
+
+    fun invia() {
+        val emailPulita = email.trim()
+        if (emailPulita.isEmpty() || password.isEmpty()) {
+            errore = "Inserisci email e password."
+            return
+        }
+        if (inRegistrazione && password.length < 6) {
+            errore = "La password deve avere almeno 6 caratteri."
+            return
+        }
+        inCaricamento = true
+        errore = null
+        val operazione = if (inRegistrazione) {
+            auth.createUserWithEmailAndPassword(emailPulita, password)
+        } else {
+            auth.signInWithEmailAndPassword(emailPulita, password)
+        }
+        operazione.addOnCompleteListener { esito ->
+            inCaricamento = false
+            if (esito.isSuccessful) {
+                onAccessoRiuscito()
+            } else {
+                errore = messaggioErrore(esito.exception)
+            }
+        }
+    }
+
+    Column(
+        modifier = modifier
+            .fillMaxSize()
+            .systemBarsPadding()
+            .padding(24.dp),
+        verticalArrangement = Arrangement.Center,
+        horizontalAlignment = Alignment.CenterHorizontally
+    ) {
+        Text("DietPal", style = MaterialTheme.typography.headlineLarge)
+        Spacer(Modifier.height(8.dp))
+        Text(
+            if (inRegistrazione) "Crea il tuo account" else "Accedi al tuo account",
+            style = MaterialTheme.typography.titleMedium
+        )
+        Spacer(Modifier.height(24.dp))
+
+        OutlinedTextField(
+            value = email,
+            onValueChange = { email = it },
+            label = { Text("Email") },
+            singleLine = true,
+            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Email),
+            modifier = Modifier.fillMaxWidth()
+        )
+        Spacer(Modifier.height(12.dp))
+        OutlinedTextField(
+            value = password,
+            onValueChange = { password = it },
+            label = { Text("Password") },
+            singleLine = true,
+            visualTransformation = PasswordVisualTransformation(),
+            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password),
+            modifier = Modifier.fillMaxWidth()
+        )
+
+        errore?.let {
+            Spacer(Modifier.height(12.dp))
+            Text(it, color = MaterialTheme.colorScheme.error)
+        }
+
+        Spacer(Modifier.height(20.dp))
+        if (inCaricamento) {
+            CircularProgressIndicator()
+        } else {
+            Button(onClick = { invia() }, modifier = Modifier.fillMaxWidth()) {
+                Text(if (inRegistrazione) "Registrati" else "Accedi")
+            }
+        }
+
+        TextButton(
+            onClick = {
+                inRegistrazione = !inRegistrazione
+                errore = null
+            },
+            enabled = !inCaricamento
+        ) {
+            Text(
+                if (inRegistrazione) "Hai già un account? Accedi"
+                else "Non hai un account? Registrati"
+            )
+        }
+    }
+}
+
+private fun messaggioErrore(e: Exception?): String = when (e) {
+    is FirebaseAuthWeakPasswordException -> "La password è troppo debole."
+    is FirebaseAuthUserCollisionException -> "Esiste già un account con questa email."
+    is FirebaseAuthInvalidUserException -> "Account non trovato."
+    is FirebaseAuthInvalidCredentialsException -> "Email o password non corretta."
+    is FirebaseNetworkException -> "Connessione assente: controlla internet."
+    else -> "Errore: ${e?.localizedMessage ?: "riprova"}"
+}
