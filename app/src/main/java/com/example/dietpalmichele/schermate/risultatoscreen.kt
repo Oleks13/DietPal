@@ -187,10 +187,11 @@ fun RisultatoScreen(
             Text("Sodio: ${intero(totale { it.sodio_mg })} mg")
 
             Spacer(Modifier.height(16.dp))
+            AvvisoMedico()
+            Spacer(Modifier.height(12.dp))
             Button(onClick = { onConferma(creaVoci()) }) { Text("Conferma") }
 
-            Spacer(Modifier.height(16.dp))
-            Text("DietPal è uno strumento educativo e non sostituisce un medico.")
+
         }
     }
 }

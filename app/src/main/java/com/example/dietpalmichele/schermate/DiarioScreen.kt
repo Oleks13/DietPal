@@ -9,7 +9,9 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -23,16 +25,18 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.example.dietpalmichele.dati.DietPalDatabase
+import com.example.dietpalmichele.dati.fabbisognoGiornaliero
+import com.example.dietpalmichele.dati.leggiProfilo
+import kotlinx.coroutines.launch
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
-import kotlinx.coroutines.launch
-import androidx.compose.material3.LinearProgressIndicator
-import com.example.dietpalmichele.dati.fabbisognoGiornaliero
-import com.example.dietpalmichele.dati.leggiProfilo
 
 @Composable
-fun DiarioScreen(modifier: Modifier = Modifier) {
+fun DiarioScreen(
+    modifier: Modifier = Modifier,
+    onAggiungi: (String) -> Unit = {}
+) {
     val context = LocalContext.current
     val dao = remember { DietPalDatabase.ottieni(context).diarioDao() }
     val oggi = remember { SimpleDateFormat("yyyy-MM-dd", Locale.US).format(Date()) }
@@ -69,8 +73,9 @@ fun DiarioScreen(modifier: Modifier = Modifier) {
 
         listOf("colazione", "pranzo", "cena", "spuntino").forEach { tipo ->
             val vociPasto = voci.filter { it.tipoPasto == tipo }
+            val nomePasto = tipo.replaceFirstChar { it.uppercase() }
             Text(
-                tipo.replaceFirstChar { it.uppercase() },
+                nomePasto,
                 style = MaterialTheme.typography.titleMedium,
                 fontWeight = FontWeight.Bold
             )
@@ -94,8 +99,14 @@ fun DiarioScreen(modifier: Modifier = Modifier) {
                     }
                 }
             }
-            Spacer(Modifier.height(12.dp))
+            Spacer(Modifier.height(4.dp))
+            OutlinedButton(
+                onClick = { onAggiungi(tipo) },
+                modifier = Modifier.fillMaxWidth()
+            ) {
+                Text("+ Aggiungi a $nomePasto")
+            }
+            Spacer(Modifier.height(16.dp))
         }
     }
 }
-

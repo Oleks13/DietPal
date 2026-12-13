@@ -50,6 +50,7 @@ import com.example.dietpalmichele.schermate.ProfiloScreen
 import com.example.dietpalmichele.schermate.RisultatoScreen
 import com.example.dietpalmichele.schermate.ScannerScreen
 import com.example.dietpalmichele.schermate.StatisticheScreen
+import com.example.dietpalmichele.schermate.RicercaAlimentoScreen
 import com.example.dietpalmichele.ui.theme.DietPalMicheleTheme
 import com.google.firebase.auth.FirebaseAuth
 import kotlinx.coroutines.Dispatchers
@@ -91,6 +92,7 @@ fun DietPalApp(onEsci: () -> Unit) {
     var risultato by remember { mutableStateOf<RisultatoRiconoscimento?>(null) }
     var inAttesa by remember { mutableStateOf(false) }
     var erroreServer by remember { mutableStateOf<String?>(null) }
+    var pastoRicerca by remember { mutableStateOf<String?>(null) }
 
     val context = LocalContext.current
     val database = remember { DietPalDatabase.ottieni(context) }
@@ -106,6 +108,7 @@ fun DietPalApp(onEsci: () -> Unit) {
                         onClick = {
                             selezionata = indice
                             risultato = null
+                            pastoRicerca = null
                         },
                         icon = { Icon(sezione.icona, contentDescription = sezione.titolo) },
                         label = { Text(sezione.titolo) }
@@ -117,7 +120,18 @@ fun DietPalApp(onEsci: () -> Unit) {
         val modifier = Modifier.padding(innerPadding)
         val risultatoCorrente = risultato
 
-        if (risultatoCorrente != null) {
+        val pastoCorrente = pastoRicerca
+        if (pastoCorrente != null) {
+            RicercaAlimentoScreen(
+                tipoPasto = pastoCorrente,
+                onIndietro = { pastoRicerca = null },
+                onSalvato = {
+                    pastoRicerca = null
+                    selezionata = 0
+                },
+                modifier = modifier
+            )
+        } else if (risultatoCorrente != null) {
             RisultatoScreen(
                 risultato = risultatoCorrente,
                 modifier = modifier,
@@ -129,7 +143,7 @@ fun DietPalApp(onEsci: () -> Unit) {
             )
         } else {
             when (selezionata) {
-                0 -> DiarioScreen(modifier)
+                0 -> DiarioScreen(modifier, onAggiungi = { pastoRicerca = it })
                 1 -> Box(modifier = modifier) {
                     ScannerScreen(
                         modifier = Modifier.fillMaxSize(),

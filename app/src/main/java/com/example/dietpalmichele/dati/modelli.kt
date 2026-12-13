@@ -38,3 +38,9 @@ data class RisultatoRiconoscimento(
     val alimenti: List<Voce>,
     val avvisi: List<String> = emptyList()
 )
+
+// La risposta del server alla ricerca manuale di un alimento
+data class RisultatoRicerca(
+    val q: String,
+    val risultati: List<VoceBancaDati>
+)
