@@ -37,7 +37,7 @@ import java.io.File
 @Composable
 fun ScannerScreen(
     modifier: Modifier = Modifier,
-    onFotoScattata: () -> Unit = {}
+    onFotoScattata: (File) -> Unit = {}
 ) {
     val context = LocalContext.current
 
@@ -84,7 +84,7 @@ fun ScannerScreen(
 @Composable
 fun FotocameraConScatto(
     modifier: Modifier = Modifier,
-    onFotoScattata: () -> Unit = {}
+    onFotoScattata: (File) -> Unit = {}
 ) {
     val context = LocalContext.current
     val lifecycleOwner = context as LifecycleOwner
@@ -129,7 +129,7 @@ fun FotocameraConScatto(
 private fun scattaFoto(
     context: Context,
     imageCapture: ImageCapture,
-    onFatto: () -> Unit
+    onFatto: (File) -> Unit
 ) {
     val file = File(context.cacheDir, "pasto_${System.currentTimeMillis()}.jpg")
     val opzioni = ImageCapture.OutputFileOptions.Builder(file).build()
@@ -139,7 +139,7 @@ private fun scattaFoto(
         ContextCompat.getMainExecutor(context),
         object : ImageCapture.OnImageSavedCallback {
             override fun onImageSaved(output: ImageCapture.OutputFileResults) {
-                onFatto()
+                onFatto(file)
             }
 
             override fun onError(exception: ImageCaptureException) {
