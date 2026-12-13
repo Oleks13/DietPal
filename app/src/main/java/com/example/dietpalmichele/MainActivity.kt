@@ -61,7 +61,7 @@ class MainActivity : ComponentActivity() {
                     mutableStateOf(FirebaseAuth.getInstance().currentUser != null)
                 }
                 if (utenteEntrato) {
-                    DietPalApp()
+                    DietPalApp(onEsci = { utenteEntrato = false })
                 } else {
                     AccessoScreen(onAccessoRiuscito = { utenteEntrato = true })
                 }
@@ -71,7 +71,7 @@ class MainActivity : ComponentActivity() {
 }
 
 @Composable
-fun DietPalApp() {
+fun DietPalApp(onEsci: () -> Unit) {
     var selezionata by remember { mutableIntStateOf(0) }
     var risultato by remember { mutableStateOf<RisultatoRiconoscimento?>(null) }
 
@@ -119,7 +119,7 @@ fun DietPalApp() {
                 )
                 2 -> AiChatScreen(modifier)
                 3 -> StatisticheScreen(modifier)
-                else -> ProfiloScreen(modifier)
+                else -> ProfiloScreen(modifier, onEsci)
             }
         }
     }

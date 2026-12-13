@@ -13,6 +13,8 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.OutlinedButton
+import com.google.firebase.auth.FirebaseAuth
 import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -54,7 +56,7 @@ private fun SceltaSingola(
 }
 
 @Composable
-fun ProfiloScreen(modifier: Modifier = Modifier) {
+fun ProfiloScreen(modifier: Modifier = Modifier, onEsci: () -> Unit = {}) {
     val context = LocalContext.current
     val salvato = remember { leggiProfilo(context) }
 
@@ -162,12 +164,15 @@ fun ProfiloScreen(modifier: Modifier = Modifier) {
             )
         }
 
-        Spacer(Modifier.height(16.dp))
-        Text(
-            "È una stima indicativa e non un parere medico. DietPal è uno strumento " +
-                    "educativo e non sostituisce un medico. Il conteggio delle calorie può " +
-                    "essere dannoso per chi ha o ha avuto disturbi alimentari: se senti " +
-                    "disagio, parlane con un professionista."
-        )
+
+        Spacer(Modifier.height(24.dp))
+        Text("Account: ${FirebaseAuth.getInstance().currentUser?.email ?: ""}")
+        Spacer(Modifier.height(8.dp))
+        OutlinedButton(onClick = {
+            FirebaseAuth.getInstance().signOut()
+            onEsci()
+        }) {
+            Text("Esci")
+        }
     }
 }
