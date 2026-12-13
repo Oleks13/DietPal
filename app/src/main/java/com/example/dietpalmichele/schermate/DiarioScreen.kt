@@ -9,6 +9,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
@@ -24,6 +25,9 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import androidx.compose.material3.AlertDialog
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
 import com.example.dietpalmichele.dati.DietPalDatabase
 import com.example.dietpalmichele.dati.fabbisognoGiornaliero
 import com.example.dietpalmichele.dati.leggiProfilo
@@ -43,6 +47,7 @@ fun DiarioScreen(
     val flusso = remember { dao.vociDelGiorno(oggi) }
     val voci by flusso.collectAsState(initial = emptyList())
     val scope = rememberCoroutineScope()
+    var mostraInfo by remember { mutableStateOf(false) }
     val fabbisogno = remember { leggiProfilo(context)?.let { fabbisognoGiornaliero(it) } }
 
     Column(
@@ -52,6 +57,40 @@ fun DiarioScreen(
             .padding(16.dp)
     ) {
         Text("Diario di oggi", style = MaterialTheme.typography.headlineSmall)
+        Spacer(Modifier.height(16.dp))
+        OutlinedButton(onClick = { mostraInfo = true }) {
+            Text("Informazioni e fonti dei dati")
+        }
+        if (mostraInfo) {
+            AlertDialog(
+                onDismissRequest = { mostraInfo = false },
+                title = { Text("Informazioni") },
+                text = {
+                    Column(modifier = Modifier.verticalScroll(rememberScrollState())) {
+                        Text(
+                            "Valori nutrizionali: USDA FoodData Central; " +
+                                    "CREA Centro di ricerca Alimenti e Nutrizione, " +
+                                    "Tabelle di composizione degli alimenti."
+                        )
+                        Spacer(Modifier.height(12.dp))
+                        Text(
+                            "Il riconoscimento del piatto e le porzioni sono stime indicative: " +
+                                    "puoi sempre correggerle."
+                        )
+                        Spacer(Modifier.height(12.dp))
+                        Text(
+                            "Il diario resta salvato sul tuo telefono. La foto viene inviata " +
+                                    "al server solo per il riconoscimento."
+                        )
+                        Spacer(Modifier.height(12.dp))
+                        Text("DietPal è uno strumento educativo e non sostituisce un medico.")
+                    }
+                },
+                confirmButton = {
+                    TextButton(onClick = { mostraInfo = false }) { Text("Chiudi") }
+                }
+            )
+        }
         val assunte = voci.sumOf { it.kcal }
         if (fabbisogno != null) {
             Text("Calorie: ${"%.0f".format(assunte)} / ${"%.0f".format(fabbisogno)} kcal")
