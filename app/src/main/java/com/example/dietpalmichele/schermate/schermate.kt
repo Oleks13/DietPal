@@ -21,10 +21,7 @@ fun SchermataSegnaposto(titolo: String, modifier: Modifier = Modifier) {
 
 
 
-@Composable
-fun AiChatScreen(modifier: Modifier = Modifier) {
-    SchermataSegnaposto("AI Chat", modifier)
-}
+
 
 @Composable
 fun StatisticheScreen(modifier: Modifier = Modifier) {

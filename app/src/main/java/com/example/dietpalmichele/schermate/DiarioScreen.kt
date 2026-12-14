@@ -108,6 +108,20 @@ fun DiarioScreen(
             Text("Calorie assunte: ${"%.0f".format(assunte)} kcal")
             Text("Imposta il tuo profilo per vedere il fabbisogno.")
         }
+        Spacer(Modifier.height(12.dp))
+        Text(
+            "Macronutrienti di oggi",
+            style = MaterialTheme.typography.titleSmall,
+            fontWeight = FontWeight.Bold
+        )
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.SpaceBetween
+        ) {
+            Text("Proteine: ${"%.0f".format(voci.sumOf { it.proteine })} g")
+            Text("Carboidrati: ${"%.0f".format(voci.sumOf { it.carboidrati })} g")
+            Text("Grassi: ${"%.0f".format(voci.sumOf { it.grassi })} g")
+        }
         Spacer(Modifier.height(16.dp))
 
         listOf("colazione", "pranzo", "cena", "spuntino").forEach { tipo ->

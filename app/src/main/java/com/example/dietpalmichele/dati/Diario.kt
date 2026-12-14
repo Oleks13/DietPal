@@ -44,6 +44,9 @@ interface DiarioDao {
 
     @Delete
     suspend fun elimina(voce: VoceDiario)
+
+    @Query("SELECT * FROM voci_diario WHERE data >= :da ORDER BY data, ora")
+    suspend fun vociDa(da: String): List<VoceDiario>
 }
 
 // Il database

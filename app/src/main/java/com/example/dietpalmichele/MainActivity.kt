@@ -56,6 +56,8 @@ import com.google.firebase.auth.FirebaseAuth
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import androidx.compose.runtime.DisposableEffect
+import com.example.dietpalmichele.schermate.StatoChat
 
 data class Sezione(val titolo: String, val icona: ImageVector)
 
@@ -97,6 +99,10 @@ fun DietPalApp(onEsci: () -> Unit) {
     val context = LocalContext.current
     val database = remember { DietPalDatabase.ottieni(context) }
     val scope = rememberCoroutineScope()
+    val statoChat = remember { StatoChat(scope, context.applicationContext) }
+    DisposableEffect(Unit) {
+        onDispose { statoChat.chiudi() }
+    }
 
     Scaffold(
         modifier = Modifier.fillMaxSize(),
@@ -195,7 +201,7 @@ fun DietPalApp(onEsci: () -> Unit) {
                         }
                     }
                 }
-                2 -> AiChatScreen(modifier)
+                2 -> AiChatScreen(statoChat, modifier)
                 3 -> StatisticheScreen(modifier)
                 else -> ProfiloScreen(modifier, onEsci)
             }

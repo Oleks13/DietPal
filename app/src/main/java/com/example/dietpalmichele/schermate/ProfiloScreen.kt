@@ -69,6 +69,7 @@ fun ProfiloScreen(modifier: Modifier = Modifier, onEsci: () -> Unit = {}) {
     var attivita by remember { mutableStateOf(salvato?.attivita ?: "moderata") }
     var obiettivo by remember { mutableStateOf(salvato?.obiettivo ?: "mantenere") }
     var messaggio by remember { mutableStateOf<String?>(null) }
+    var mostraInfo by remember { mutableStateOf(false) }
     var fabbisogno by remember {
         mutableStateOf(salvato?.let { fabbisognoGiornaliero(it) })
     }
