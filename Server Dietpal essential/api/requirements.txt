@@ -1,0 +1,15 @@
+# Installazione (dalla cartella api):
+#   .venv\Scripts\python.exe -m pip install --index-url https://download.pytorch.org/whl/cpu torch==2.15.0
+#   .venv\Scripts\python.exe -m pip install -r requirements.txt
+#   .venv\Scripts\python.exe -m pip uninstall -y kernels
+# "kernels" va tolto: Windows (Smart App Control) blocca la sua DLL e non serve.
+fastapi==0.165.1
+uvicorn[standard]==0.55.0
+psycopg[binary,pool]==3.3.9
+httpx==0.29.0
+slowapi==0.1.10
+python-dotenv==1.2.4
+python-multipart==0.0.34
+pillow==13.0.0
+sentence-transformers==6.3.0
+transformers==5.26.0

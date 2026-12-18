@@ -1,0 +1,859 @@
+{
+ "riepilogo": {
+  "modello": "qwen2.5vl:7b",
+  "etichetta": "P1_v5_neutro",
+  "prompt_file": "v5_neutro.txt",
+  "think": false,
+  "num_ctx": 3072,
+  "gpu": "100% in GPU, 5.3 GB",
+  "giusta": 11,
+  "approssimata": 15,
+  "sbagliata": 7,
+  "nomi_giusti": 27,
+  "senza_cibo_ok": 2,
+  "secondi_medi": 3.9,
+  "secondi_mediana": 3.9,
+  "secondi_max": 6.4
+ },
+ "prompt": "Sei un nutrizionista italiano. Analizza la porzione di cibo nella foto (in un piatto, una ciotola, una teglia, una pentola, una confezione o in mano).\n- 'osservazioni': prima di tutto, in una o due frasi, cosa vedi davvero: ingredienti riconoscibili (tipo di carne o pesce, formaggio, salsa, ripieno, forma della pasta), cottura, numero di pezzi, contenitore. Poi decidi il nome.\n- 'piatto': breve descrizione in italiano del piatto.\n- 'alimenti': le voci da registrare nel diario, seguendo queste regole:\n  1. Se il piatto è una ricetta conosciuta, italiana o straniera, usa il nome della ricetta e non l'elenco degli ingredienti. Guarda bene il condimento e gli ingredienti che distinguono una ricetta dall'altra.\n  2. Una preparazione composta (pizza, lasagna, zuppa, panino, torta, budino, piatto di pasta condita, insalata di pasta) e un piatto unico cotto o servito insieme (stufato con verdure, curry con riso, paella) vanno indicati come UNA sola voce con il loro nome e il peso totale; non elencare anche gli ingredienti.\n  3. Aggiungi voci separate solo per cibi chiaramente distinti nella stessa porzione (un contorno, il pane accanto, una salsa o un condimento servito a parte).\n  4. Considera solo il cibo della porzione principale. Ignora decorazioni e ingredienti di scena intorno (ortaggi interi sul tavolo, uova intere, tavolette di cioccolato, pezzi di formaggio, pasta cruda, frutta secca sparsa, ciotoline di condimento non usate) e i cibi tagliati dal bordo della foto o in altri piatti sullo sfondo.\n  5. Se ci sono più pezzi uguali (biscotti, ciambelle, fette, polpette), usa una sola voce, scrivi il numero di pezzi nel nome e calcola il peso come numero di pezzi per il peso di un pezzo.\n- Per ciascuna voce:\n  'nome': come lo chiamerebbe un italiano, cioè il nome della ricetta anche se è straniera (es. 'sushi', 'kebab', 'brownie'); mai una frase in inglese;\n  'nome_en': in inglese, nello stile delle banche dati nutrizionali USDA: prima il cibo principale, poi dopo una virgola il nome della ricetta o i dettagli (es. 'Chicken breast, grilled', 'Veal cutlet, saltimbocca alla romana', 'Pastry, cannoli with ricotta'). Per i cibi con un nome usato anche in inglese (pizza, lasagna, tiramisu, sushi) basta quello;\n  'grammi': peso della parte che si mangia così come è nella foto, cotto, senza gusci, ossa, torsoli o buccia non commestibile (cozze e vongole: solo il mollusco, 5-10 g ciascuna). Pesi tipici: pizza intera tonda 300-450 g, trancio di pizza 120-180 g, fetta di lasagna 250-350 g, piatto di pasta o di riso 250-350 g, scodella di zuppa 300-400 g, ciotola grande di minestra 450-600 g, hamburger completo 200-300 g, panino farcito 200-300 g, fetta di torta 80-150 g, ciambella 60-80 g, biscotto 10-25 g, pasticcino 30-80 g, budino o mousse 100-150 g, frutto medio 120-180 g, teglia piena 1-1,5 kg;\n  'confidenza': da 0 a 1 (sotto 0,7 se il piatto potrebbe essere un altro).\nSolo se nella foto non c'è nessun cibo, restituisci piatto vuoto e alimenti vuoto.",
+ "risultati": [
+  {
+   "cartella": "benchmark",
+   "foto": "3239048519.jpg",
+   "cosa": "linguine con panna e formaggio",
+   "secondi": 2.5,
+   "token": 167,
+   "esito": "approssimata",
+   "nome_ok": false,
+   "kcal_ok": true,
+   "osservazioni": "La foto mostra una porzione di spaghetti alla carbonara servita in una ciotola. I spaghetti sono conditi con una salsa crema, formaggio grattugiato, pepe nero e eventualmente un po' di olio d'oliva. La ciotola è posizionata su un tavolo con un tovagliolo a quadretti e una tazza di vetro sullo sfondo.",
+   "piatto": "Spaghetti alla carbonara",
+   "voci": [
+    {
+     "nome": "Spaghetti alla carbonara",
+     "nome_en": "Spaghetti alla carbonara",
+     "grammi": 250.0,
+     "voce_db": "Pasta alla carbonara",
+     "kcal": 612.5
+    }
+   ],
+   "totale_kcal": 612.5
+  },
+  {
+   "cartella": "benchmark",
+   "foto": "bsgrgaegfaeg.jpg",
+   "cosa": "fetta di lasagna",
+   "secondi": 4.1,
+   "token": 194,
+   "esito": "giusta",
+   "nome_ok": true,
+   "kcal_ok": true,
+   "osservazioni": "La foto mostra una porzione di lasagna con ripieno di carne macinata e salsa di pomodoro. La pasta è fatta di sfoglie di pasta sottile, il ripieno è composto da carne macinata e formaggio, e la salsa è di pomodoro. La lasagna è servita su un piatto bianco e decorata con foglie di basilico. La cottura è visibile dalla crosta dorata e croccante sulla superficie. Non si vedono pezzi separati, quindi si tratta di una porzione unica.",
+   "piatto": "Lasagna",
+   "voci": [
+    {
+     "nome": "Lasagna",
+     "nome_en": "Lasagna",
+     "grammi": 250.0,
+     "voce_db": "Lasagna",
+     "kcal": 490.0
+    }
+   ],
+   "totale_kcal": 490.0
+  },
+  {
+   "cartella": "benchmark",
+   "foto": "dgerrg.jpg",
+   "cosa": "zuppa di verza e carote",
+   "secondi": 3.6,
+   "token": 150,
+   "esito": "giusta",
+   "nome_ok": true,
+   "kcal_ok": true,
+   "osservazioni": "La foto mostra una zuppa di verdure servita in una ciotola decorata con un motivo floreale blu. La zuppa contiene broccoli, carote e cipolle, e sembra essere servita con pane tostato. Sono presenti anche due cucchiai accanto alla ciotola.",
+   "piatto": "Zuppa di verdure",
+   "voci": [
+    {
+     "nome": "Zuppa di verdure",
+     "nome_en": "Vegetable soup",
+     "grammi": 450.0,
+     "voce_db": "Vegetables as ingredient in soups",
+     "kcal": 225.0
+    }
+   ],
+   "totale_kcal": 225.0
+  },
+  {
+   "cartella": "benchmark",
+   "foto": "dgfdndfb.jpg",
+   "cosa": "budino al cioccolato intero",
+   "secondi": 3.9,
+   "token": 176,
+   "esito": "approssimata",
+   "nome_ok": true,
+   "kcal_ok": false,
+   "osservazioni": "La foto mostra una porzione di budino al cioccolato servito su un piatto grigio. Accanto al piatto vi è una ciotola di vetro con tavolette di cioccolato e noci. Il piatto è servito con una cucchiaia di metallo e un panno da tavola beige. La composizione suggerisce un dessert dolce, probabilmente appena servito.",
+   "piatto": "Budino al cioccolato",
+   "voci": [
+    {
+     "nome": "Budino al cioccolato",
+     "nome_en": "Chocolate Pudding",
+     "grammi": 150.0,
+     "voce_db": "Pudding, chocolate, NFS",
+     "kcal": 213.0
+    }
+   ],
+   "totale_kcal": 213.0
+  },
+  {
+   "cartella": "benchmark",
+   "foto": "dvcsdvsv.jpg",
+   "cosa": "5 ciambelle glassate e 4 cioccolatini",
+   "secondi": 3.9,
+   "token": 179,
+   "esito": "approssimata",
+   "nome_ok": true,
+   "kcal_ok": false,
+   "osservazioni": "La foto mostra un piatto giallo con vari tipi di ciambelle decorate con zucchero a velo, glassa colorata e caramelle. Non ci sono ingredienti riconoscibili come carne, pesce, formaggio o salsa. La cottura sembra essere quella tipica delle ciambelle, non è visibile. Il numero di pezzi è variabile, ma ci sono almeno sei pezzi distinti. Il contenitore è un piatto giallo.",
+   "piatto": "Ciambelle decorate",
+   "voci": [
+    {
+     "nome": "Ciambelle decorate",
+     "nome_en": "Donuts decorated",
+     "grammi": 300.0,
+     "voce_db": "Doughnut, chocolate",
+     "kcal": 1251.0
+    }
+   ],
+   "totale_kcal": 1251.0
+  },
+  {
+   "cartella": "benchmark",
+   "foto": "ethehet.jpg",
+   "cosa": "fetta di tiramisù",
+   "secondi": 3.9,
+   "token": 171,
+   "esito": "giusta",
+   "nome_ok": true,
+   "kcal_ok": true,
+   "osservazioni": "La foto mostra una fetta di tiramisu servita su un piatto con decorazione floreale. Il tiramisu è composto da strati di pasta di zucchero, crema al mascarpone e cioccolato in polvere sulla superficie. Non ci sono ingredienti riconoscibili come carne, pesce, formaggio o salsa. Il piatto è servito su un tavolo con un tovagliolo di lino di sfondo.",
+   "piatto": "Tiramisu",
+   "voci": [
+    {
+     "nome": "Tiramisu",
+     "nome_en": "Tiramisu",
+     "grammi": 150.0,
+     "voce_db": "Tiramisu",
+     "kcal": 529.5
+    }
+   ],
+   "totale_kcal": 529.5
+  },
+  {
+   "cartella": "benchmark",
+   "foto": "For23234no2323no2342no.jpg",
+   "cosa": "pasta al forno, teglia intera",
+   "secondi": 4.3,
+   "token": 193,
+   "esito": "giusta",
+   "nome_ok": true,
+   "kcal_ok": true,
+   "osservazioni": "La foto mostra una teglia di pasta al forno con rigatoni, salsa rossa, formaggio fuso e grattugiato. La pasta è cotta e la salsa sembra essere una bolognese o una salsa di pomodoro. Il formaggio è fuso e grattugiato sulla superficie. La teglia è bianca e ha manici laterali. Sulla tavola blu ci sono alcuni rigatoni crudi e un po' di salsa rossa.",
+   "piatto": "Pasta al forno con rigatoni",
+   "voci": [
+    {
+     "nome": "Pasta al forno con rigatoni",
+     "nome_en": "Baked Rigatoni Pasta",
+     "grammi": 1000.0,
+     "voce_db": "Pasta, cooked",
+     "kcal": 1570.0
+    }
+   ],
+   "totale_kcal": 1570.0
+  },
+  {
+   "cartella": "benchmark",
+   "foto": "fwegfwegf.jpg",
+   "cosa": "spaghetti al pomodoro",
+   "secondi": 3.8,
+   "token": 160,
+   "esito": "approssimata",
+   "nome_ok": true,
+   "kcal_ok": false,
+   "osservazioni": "La foto mostra una porzione di spaghetti alla pomodoro serviti in un piatto nero. Sulla pasta sono posizionate due foglie di basilico. Sullo sfondo sono visibili pomodorini, foglie di basilico, un pezzo di formaggio e un limone. La pasta sembra essere cotta e condita con una salsa di pomodoro.",
+   "piatto": "Spaghetti alla pomodoro",
+   "voci": [
+    {
+     "nome": "Spaghetti alla pomodoro",
+     "nome_en": "Spaghetti, pomodoro",
+     "grammi": 250.0,
+     "voce_db": "Pasta al sugo di pomodoro",
+     "kcal": 282.5
+    }
+   ],
+   "totale_kcal": 282.5
+  },
+  {
+   "cartella": "benchmark",
+   "foto": "gjkfhjfhj.jpg",
+   "cosa": "pizza alla Nutella",
+   "secondi": 3.9,
+   "token": 174,
+   "esito": "sbagliata",
+   "nome_ok": true,
+   "kcal_ok": false,
+   "osservazioni": "La foto mostra una teglia con una pizza fatta in casa, coperta di crema al cioccolato. La pizza ha un bordo lievemente bruciato e la crema al cioccolato è spalmata uniformemente sulla superficie. Si vede una mano che tiene una fetta della pizza. La teglia è posata su un tavolo coperto da un panno a quadretti.",
+   "piatto": "Pizza con crema al cioccolato",
+   "voci": [
+    {
+     "nome": "Pizza con crema al cioccolato",
+     "nome_en": "Pizza with chocolate cream",
+     "grammi": 1000.0,
+     "voce_db": "Pizza con pomodoro",
+     "kcal": 2480.0
+    }
+   ],
+   "totale_kcal": 2480.0
+  },
+  {
+   "cartella": "benchmark",
+   "foto": "gngfgnfgnn.jpg",
+   "cosa": "zuppa di fagioli con crostini",
+   "secondi": 4.6,
+   "token": 220,
+   "esito": "giusta",
+   "nome_ok": true,
+   "kcal_ok": true,
+   "osservazioni": "La foto mostra una zuppa di fagioli con salsa rossa, decorata con foglie di timo. Sono visibili anche alcuni ingredienti come carote, cipolle, pomodori e fagioli interi. La zuppa è servita in una pentola con manico arancione, su un tovagliolo a righe. Accanto alla pentola ci sono dei crostini di pane.",
+   "piatto": "Zuppa di fagioli",
+   "voci": [
+    {
+     "nome": "Zuppa di fagioli",
+     "nome_en": "Bean Soup",
+     "grammi": 450.0,
+     "voce_db": "Soup, bean",
+     "kcal": 301.5
+    },
+    {
+     "nome": "Crostini di pane",
+     "nome_en": "Bread Croutons",
+     "grammi": 100.0,
+     "voce_db": "Pane al malto",
+     "kcal": 278.0
+    }
+   ],
+   "totale_kcal": 579.5
+  },
+  {
+   "cartella": "benchmark",
+   "foto": "gwsvs.jpg",
+   "cosa": "8 dolcetti natalizi ricoperti di zucchero",
+   "secondi": 4.0,
+   "token": 181,
+   "esito": "approssimata",
+   "nome_ok": true,
+   "kcal_ok": false,
+   "osservazioni": "La foto mostra una palla di cioccolato ricoperta di zucchero a velo, con un ripieno visibile in alcuni pezzi. Sono presenti foglie di pino e un rametto di agrifoglio come decorazione. Il piatto è posto su un tavolo con un tovagliolo di lino e sfondo natalizio con luci e rami di abete.",
+   "piatto": "Palla di cioccolato con ripieno",
+   "voci": [
+    {
+     "nome": "Palla di cioccolato con ripieno",
+     "nome_en": "Chocolate truffle with filling",
+     "grammi": 100.0,
+     "voce_db": "Cioccolato, al latte",
+     "kcal": 552.0
+    }
+   ],
+   "totale_kcal": 552.0
+  },
+  {
+   "cartella": "benchmark",
+   "foto": "rgrsgsg.jpg",
+   "cosa": "patate arrosto",
+   "secondi": 3.9,
+   "token": 180,
+   "esito": "giusta",
+   "nome_ok": true,
+   "kcal_ok": true,
+   "osservazioni": "La foto mostra una porzione di patate croccanti servite su un piatto bianco con bordo nero. Le patate sono tagliate a cubetti e sembrano essere state arrostite o fritte, con una crosta croccante e un interno morbido. Sono condite con erbe aromatiche, probabilmente prezzemolo o finocchio. Il piatto è posizionato su una superficie di legno scuro.",
+   "piatto": "Patate croccanti",
+   "voci": [
+    {
+     "nome": "Patate croccanti",
+     "nome_en": "Fried or roasted potatoes",
+     "grammi": 250.0,
+     "voce_db": "Patate, fritte",
+     "kcal": 480.0
+    }
+   ],
+   "totale_kcal": 480.0
+  },
+  {
+   "cartella": "benchmark",
+   "foto": "sdvwvwv.jpg",
+   "cosa": "cheeseburger",
+   "secondi": 3.7,
+   "token": 160,
+   "esito": "giusta",
+   "nome_ok": true,
+   "kcal_ok": true,
+   "osservazioni": "La foto mostra un hamburger completo con una pagnotta di pane integrale, una patty di carne, formaggio, lattuga, pomodori, cipolla rossa e salsa di maionese. Il piatto è servito su un foglio di carta da cucina su una superficie di legno. L'hamburger sembra essere cotto e pronto a essere mangiato.",
+   "piatto": "Hamburger integrale",
+   "voci": [
+    {
+     "nome": "Hamburger integrale",
+     "nome_en": "Hamburger, whole-grain bun",
+     "grammi": 200.0,
+     "voce_db": "Hamburger, on wheat bun, 1 medium patty",
+     "kcal": 562.0
+    }
+   ],
+   "totale_kcal": 562.0
+  },
+  {
+   "cartella": "benchmark",
+   "foto": "tjybv.jpg",
+   "cosa": "pizza alle verdure intera",
+   "secondi": 3.7,
+   "token": 163,
+   "esito": "giusta",
+   "nome_ok": true,
+   "kcal_ok": true,
+   "osservazioni": "La foto mostra una pizza con vari ingredienti come zucchine, peperoni, cipolle rosse, basilico e formaggio. La pizza è tagliata in sei pezzi e si trova su una teglia di legno. Sulla tavola sono presenti anche un panno, un piatto vuoto, un contenitore di formaggio e un po' di peperoncino in polvere.",
+   "piatto": "Pizza con verdure",
+   "voci": [
+    {
+     "nome": "Pizza con verdure",
+     "nome_en": "Pizza with vegetables",
+     "grammi": 450.0,
+     "voce_db": "Pizza with beans and vegetables, thick crust",
+     "kcal": 1012.5
+    }
+   ],
+   "totale_kcal": 1012.5
+  },
+  {
+   "cartella": "benchmark",
+   "foto": "ykyk.jpg",
+   "cosa": "pizza margherita",
+   "secondi": 3.4,
+   "token": 140,
+   "esito": "giusta",
+   "nome_ok": true,
+   "kcal_ok": true,
+   "osservazioni": "La foto mostra una pizza margherita con formaggio, salsa di pomodoro e foglie di basilico. La pizza sembra essere cotta in un forno a legna, con una crosta croccante e un centro morbido. La pizza è servita su un piatto con bordo decorativo.",
+   "piatto": "Pizza margherita",
+   "voci": [
+    {
+     "nome": "Pizza margherita",
+     "nome_en": "Pizza margherita",
+     "grammi": 300.0,
+     "voce_db": "Pizza Napoletana Margherita STG",
+     "kcal": 705.0
+    }
+   ],
+   "totale_kcal": 705.0
+  },
+  {
+   "cartella": "benchmark",
+   "foto": "yukug.jpg",
+   "cosa": "pizza quattro stagioni",
+   "secondi": 3.1,
+   "token": 129,
+   "esito": "approssimata",
+   "nome_ok": true,
+   "kcal_ok": false,
+   "osservazioni": "La foto mostra una pizza con pomodoro, formaggio, olive nere, funghi e peperoni. La pizza sembra essere cotta in modo tradizionale, con una crosta dorata e un formaggio fuso. La pizza è servita su una teglia di ceramica verde.",
+   "piatto": "Pizza",
+   "voci": [
+    {
+     "nome": "Pizza",
+     "nome_en": "Pizza",
+     "grammi": 300.0,
+     "voce_db": "Pizza con pomodoro",
+     "kcal": 744.0
+    }
+   ],
+   "totale_kcal": 744.0
+  },
+  {
+   "cartella": "Foto benchmark",
+   "foto": "323rwefqe.webp",
+   "cosa": "fette di zucca al forno",
+   "secondi": 4.6,
+   "token": 227,
+   "esito": "sbagliata",
+   "nome_ok": true,
+   "kcal_ok": false,
+   "osservazioni": "La foto mostra una porzione di zucca gialla arrosto servita su un piatto bianco. La zucca è tagliata a fette e sembra essere condita con spezie e olio. Accanto al piatto di zucca, c'è un panino con formaggio e prosciutto. Sullo sfondo, c'è un tovagliolo di cucina e un cucchiaio di legno.",
+   "piatto": "Zucca arrosto",
+   "voci": [
+    {
+     "nome": "Zucca arrosto",
+     "nome_en": "Roasted pumpkin",
+     "grammi": 150.0,
+     "voce_db": "Pumpkin, cooked",
+     "kcal": 78.0
+    },
+    {
+     "nome": "Panino con formaggio e prosciutto",
+     "nome_en": "Sandwich with cheese and ham",
+     "grammi": 100.0,
+     "voce_db": "Cheese as ingredient in sandwiches",
+     "kcal": 358.0
+    }
+   ],
+   "totale_kcal": 436.0
+  },
+  {
+   "cartella": "Foto benchmark",
+   "foto": "cgjk.webp",
+   "cosa": "trofie al pesto",
+   "secondi": 4.5,
+   "token": 217,
+   "esito": "approssimata",
+   "nome_ok": true,
+   "kcal_ok": false,
+   "osservazioni": "La foto mostra una porzione di pasta con pesto verde, probabilmente di basilico, e qualche pignoli. La pasta sembra essere di forma tubolare. Non si vedono altri ingredienti o condimenti. La porzione è servita su un piatto decorato con un motivo floreale. Non si vedono pezzi separati o ingredienti di scena intorno. La pasta sembra essere cotta e condita con il pesto. Non si vedono decorazioni o ingredienti di scena intorno. La porzione è servita su un piatto decorato con un motivo floreale.",
+   "piatto": "Pasta con pesto di basilico",
+   "voci": [
+    {
+     "nome": "Pasta con pesto di basilico",
+     "nome_en": "Pasta with basil pesto",
+     "grammi": 250.0,
+     "voce_db": "Pasta al pesto alla genovese",
+     "kcal": 437.5
+    }
+   ],
+   "totale_kcal": 437.5
+  },
+  {
+   "cartella": "Foto benchmark",
+   "foto": "cyl.webp",
+   "cosa": "spaghetti alla carbonara",
+   "secondi": 3.4,
+   "token": 148,
+   "esito": "giusta",
+   "nome_ok": true,
+   "kcal_ok": true,
+   "osservazioni": "La foto mostra un piatto di spaghetti alla carbonara. Si vedono spaghetti cotti in una salsa di uova, pancetta e formaggio, decorati con pezzi di pancetta croccante e sale. Sullo sfondo si vedono uova intere in un contenitore e un asciugamano a righe.",
+   "piatto": "Spaghetti alla carbonara",
+   "voci": [
+    {
+     "nome": "Spaghetti alla carbonara",
+     "nome_en": "Spaghetti alla carbonara",
+     "grammi": 250.0,
+     "voce_db": "Pasta alla carbonara",
+     "kcal": 612.5
+    }
+   ],
+   "totale_kcal": 612.5
+  },
+  {
+   "cartella": "Foto benchmark",
+   "foto": "dgsfb.webp",
+   "cosa": "panino di focaccia con mozzarella, pomodoro, rucola e pesto",
+   "secondi": 3.7,
+   "token": 164,
+   "esito": "approssimata",
+   "nome_ok": true,
+   "kcal_ok": false,
+   "osservazioni": "La foto mostra un panino farcito con pomodori, rucola e formaggio su pane integrale. Il panino è stato tagliato in due pezzi uguali e posti uno sopra l'altro su un piatto bianco. Non ci sono ingredienti di scena intorno o cibi tagliati dal bordo della foto o in altri piatti sullo sfondo.",
+   "piatto": "Panino farcito",
+   "voci": [
+    {
+     "nome": "Panino farcito",
+     "nome_en": "Panino farcito",
+     "grammi": 200.0,
+     "voce_db": "Panino, fast food",
+     "kcal": 496.0
+    }
+   ],
+   "totale_kcal": 496.0
+  },
+  {
+   "cartella": "Foto benchmark",
+   "foto": "download.webp",
+   "cosa": "eba (o fufu) con zuppa egusi",
+   "secondi": 3.9,
+   "token": 172,
+   "esito": "sbagliata",
+   "nome_ok": false,
+   "kcal_ok": false,
+   "osservazioni": "La foto mostra una porzione di riso giallo servito con una salsa rossa e verdure. Sulla parte superiore del piatto sono presenti due pani dolci. Sullo sfondo si vedono due contenitori di salsa e un contenitore di verdure. Il piatto è servito su un piatto nero con decorazioni bianche.",
+   "piatto": "Riso giallo con salsa rossa e verdure",
+   "voci": [
+    {
+     "nome": "Riso giallo con salsa rossa e verdure",
+     "nome_en": "Yellow rice with red sauce and vegetables",
+     "grammi": 250.0,
+     "voce_db": "Yellow rice, cooked, fat added",
+     "kcal": 257.5
+    }
+   ],
+   "totale_kcal": 257.5
+  },
+  {
+   "cartella": "Foto benchmark",
+   "foto": "dtnhdf.webp",
+   "cosa": "12 lumache alla bourguignonne",
+   "secondi": 3.9,
+   "token": 172,
+   "esito": "sbagliata",
+   "nome_ok": false,
+   "kcal_ok": false,
+   "osservazioni": "La foto mostra un piatto di caracoli di vongola serviti in una pentola. I caracoli sono cotti e conditi con una salsa verde, probabilmente pesto, e sono decorati con foglie di prezzemolo. La pentola è piena di caracoli e salsa, e sembra essere servita con pane tostato in un angolo della foto.",
+   "piatto": "Caracoli di vongola al pesto",
+   "voci": [
+    {
+     "nome": "Caracoli di vongola al pesto",
+     "nome_en": "Escargots with pesto",
+     "grammi": 100.0,
+     "voce_db": "Escargot",
+     "kcal": 158.0
+    }
+   ],
+   "totale_kcal": 158.0
+  },
+  {
+   "cartella": "Foto benchmark",
+   "foto": "faed.webp",
+   "cosa": "fetta di ciambellone con cioccolato",
+   "secondi": 3.4,
+   "token": 147,
+   "esito": "approssimata",
+   "nome_ok": true,
+   "kcal_ok": false,
+   "osservazioni": "La foto mostra una fetta di torta al cioccolato su un piatto grigio. Sullo sfondo si vede il resto della torta intera, un uovo, tavolette di cioccolato e una bottiglia di vino. La torta è decorata con zucchero a velo.",
+   "piatto": "Torta al cioccolato",
+   "voci": [
+    {
+     "nome": "Torta al cioccolato",
+     "nome_en": "Chocolate cake",
+     "grammi": 80.0,
+     "voce_db": "Cake, torte",
+     "kcal": 192.8
+    }
+   ],
+   "totale_kcal": 192.8
+  },
+  {
+   "cartella": "Foto benchmark",
+   "foto": "farfallesalmoneepanna.webp",
+   "cosa": "farfalle al salmone e panna",
+   "secondi": 3.4,
+   "token": 146,
+   "esito": "approssimata",
+   "nome_ok": false,
+   "kcal_ok": true,
+   "osservazioni": "La foto mostra un piatto di pasta farfalle condita con una salsa cremosa, probabilmente di formaggio, e spezie. Sulla tavola sono visibili alcuni pezzi di pasta cruda e un utensile da cucina. Il piatto è servito su un piatto viola.",
+   "piatto": "Farfalle alla carbonara",
+   "voci": [
+    {
+     "nome": "Farfalle alla carbonara",
+     "nome_en": "Farfalle, carbonara",
+     "grammi": 250.0,
+     "voce_db": "Pasta alla carbonara",
+     "kcal": 612.5
+    }
+   ],
+   "totale_kcal": 612.5
+  },
+  {
+   "cartella": "Foto benchmark",
+   "foto": "fkugk.webp",
+   "cosa": "3 zeppole di San Giuseppe",
+   "secondi": 3.4,
+   "token": 147,
+   "esito": "sbagliata",
+   "nome_ok": true,
+   "kcal_ok": false,
+   "osservazioni": "La foto mostra tre pasticcini ripieni di crema e decorati con una gocciolina di marmellata e una ciliegina. Sono serviti su un piatto bianco. I pasticcini sembrano essere stati cotti e hanno una crosta croccante.",
+   "piatto": "Pasticcini ripieni",
+   "voci": [
+    {
+     "nome": "Pasticcini ripieni",
+     "nome_en": "Puff pastry, cream-filled",
+     "grammi": 300.0,
+     "voce_db": "Pastry, puff",
+     "kcal": 1674.0
+    }
+   ],
+   "totale_kcal": 1674.0
+  },
+  {
+   "cartella": "Foto benchmark",
+   "foto": "gjmfh.webp",
+   "cosa": "struffoli",
+   "secondi": 4.2,
+   "token": 197,
+   "esito": "sbagliata",
+   "nome_ok": false,
+   "kcal_ok": false,
+   "osservazioni": "La foto mostra una piramide di piccole sfere di pasta fritta, probabilmente zeppole di San Giuseppe, decorate con zucchero colorato e un piccolo bastoncino di carta. Sono servite su un piatto con bordo blu, e sullo sfondo si vedono ingredienti come cannella, limone e un cono di pino. La composizione suggerisce un piatto tipico di festività, come la Festa di San Giuseppe, che cade il 19 marzo.",
+   "piatto": "Zeppole di San Giuseppe",
+   "voci": [
+    {
+     "nome": "Zeppole di San Giuseppe",
+     "nome_en": "Zeppole di San Giuseppe",
+     "grammi": 100.0,
+     "voce_db": "Prosciutto crudo di San Daniele DOP",
+     "kcal": 271.0
+    }
+   ],
+   "totale_kcal": 271.0
+  },
+  {
+   "cartella": "Foto benchmark",
+   "foto": "iiv.webp",
+   "cosa": "spaghetti all'amatriciana",
+   "secondi": 3.6,
+   "token": 156,
+   "esito": "approssimata",
+   "nome_ok": false,
+   "kcal_ok": true,
+   "osservazioni": "La foto mostra una porzione di spaghetti alla carbonara servita in una ciotola bianca. I spaghetti sono conditi con una salsa di uova, pancetta e formaggio grattugiato. Sullo sfondo si vedono un barattolo di peperoncino, un pezzo di formaggio e un barattolo di olio d'oliva.",
+   "piatto": "Spaghetti alla carbonara",
+   "voci": [
+    {
+     "nome": "Spaghetti alla carbonara",
+     "nome_en": "Spaghetti alla carbonara",
+     "grammi": 250.0,
+     "voce_db": "Pasta alla carbonara",
+     "kcal": 612.5
+    }
+   ],
+   "totale_kcal": 612.5
+  },
+  {
+   "cartella": "Foto benchmark",
+   "foto": "OIP.webp",
+   "cosa": "cous cous con carne e verdure, piatto grande",
+   "secondi": 6.4,
+   "token": 347,
+   "esito": "giusta",
+   "nome_ok": true,
+   "kcal_ok": true,
+   "osservazioni": "La foto mostra una teglia di couscous con verdure e pezzi di carne. I vegetali visibili sono carote, peperoni e fagioli. La carne sembra essere di pollo o di vitello. Il couscous è cotto e ha un colore giallo-arancione, probabilmente dovuto a spezie o curry. La teglia è di forma ovale e ha un colore marrone scuro.",
+   "piatto": "Couscous con verdure e carne",
+   "voci": [
+    {
+     "nome": "Couscous",
+     "nome_en": "Couscous",
+     "grammi": 500.0,
+     "voce_db": "Couscous, cotto",
+     "kcal": 895.0
+    },
+    {
+     "nome": "Carote",
+     "nome_en": "Carrots",
+     "grammi": 100.0,
+     "voce_db": "Carote, crude",
+     "kcal": 41.0
+    },
+    {
+     "nome": "Peperoni",
+     "nome_en": "Peppers",
+     "grammi": 100.0,
+     "voce_db": "Peperoni, crudi",
+     "kcal": 26.0
+    },
+    {
+     "nome": "Fagioli",
+     "nome_en": "Chickpeas",
+     "grammi": 50.0,
+     "voce_db": "Chickpeas, NFS",
+     "kcal": 105.5
+    },
+    {
+     "nome": "Carne",
+     "nome_en": "Meat",
+     "grammi": 100.0,
+     "voce_db": "Meat, NFS",
+     "kcal": 215.0
+    }
+   ],
+   "totale_kcal": 1282.5
+  },
+  {
+   "cartella": "Foto benchmark",
+   "foto": "sfymfy.webp",
+   "cosa": "4 pannocchie grigliate e burro",
+   "secondi": 4.1,
+   "token": 192,
+   "esito": "sbagliata",
+   "nome_ok": true,
+   "kcal_ok": false,
+   "osservazioni": "La foto mostra quattro fette di mais grigliato servite su un tagliere di legno. Accanto al tagliere ci sono due fette di burro in una piccola ciotola. Il mais è grigliato con macchie brune e verdi, probabilmente erbe aromatiche. Il mais è servito con burro e erbe aromatiche.",
+   "piatto": "Mais grigliato",
+   "voci": [
+    {
+     "nome": "Mais grigliato",
+     "nome_en": "Grilled corn",
+     "grammi": 250.0,
+     "voce_db": "Mais",
+     "kcal": 892.5
+    },
+    {
+     "nome": "Burro",
+     "nome_en": "Butter",
+     "grammi": 50.0,
+     "voce_db": "Burro",
+     "kcal": 379.0
+    }
+   ],
+   "totale_kcal": 1271.5
+  },
+  {
+   "cartella": "Foto benchmark",
+   "foto": "tuk.webp",
+   "cosa": "insalata di riso con tonno",
+   "secondi": 4.1,
+   "token": 186,
+   "esito": "approssimata",
+   "nome_ok": true,
+   "kcal_ok": false,
+   "osservazioni": "La foto mostra una porzione di riso con pezzi di pesce, olive nere, peperoni rossi e gialli. Il riso sembra essere cotto e il pesce è tagliato in pezzi. Il piatto è servito su un piatto bianco con bordi decorativi. Non sono visibili altri ingredienti o cibi in scena intorno alla porzione principale.",
+   "piatto": "Insalata di riso con pesce e verdure",
+   "voci": [
+    {
+     "nome": "Insalata di riso con pesce e verdure",
+     "nome_en": "Rice salad with fish and vegetables",
+     "grammi": 250.0,
+     "voce_db": "Rice dessert or salad with fruit",
+     "kcal": 385.0
+    }
+   ],
+   "totale_kcal": 385.0
+  },
+  {
+   "cartella": "Foto benchmark",
+   "foto": "tuxzfyf.webp",
+   "cosa": "pelmeni con panna acida",
+   "secondi": 5.4,
+   "token": 278,
+   "esito": "approssimata",
+   "nome_ok": true,
+   "kcal_ok": false,
+   "osservazioni": "La foto mostra una ciotola di ravioli con salsa di yogurt, cipollotti e prezzemolo. I ravioli sembrano essere cotti e sono serviti in una ciotola bianca. La porzione è composta da circa 10 pezzi di ravioli.",
+   "piatto": "Ravioli con yogurt e cipollotti",
+   "voci": [
+    {
+     "nome": "Ravioli",
+     "nome_en": "Ravioli",
+     "grammi": 250.0,
+     "voce_db": "Ravioli al vapore",
+     "kcal": 675.0
+    },
+    {
+     "nome": "Yogurt",
+     "nome_en": "Yogurt",
+     "grammi": 50.0,
+     "voce_db": "Yogurt, liquid",
+     "kcal": 37.0
+    },
+    {
+     "nome": "Cipollotti",
+     "nome_en": "Cipollotti",
+     "grammi": 20.0,
+     "voce_db": "Capocollo",
+     "kcal": 90.0
+    },
+    {
+     "nome": "Prezzemolo",
+     "nome_en": "Parsley",
+     "grammi": 10.0,
+     "voce_db": "Prezzemolo, fresco",
+     "kcal": 3.0
+    }
+   ],
+   "totale_kcal": 805.0
+  },
+  {
+   "cartella": "Foto benchmark",
+   "foto": "yil,f.webp",
+   "cosa": "fetta di cheesecake ai lamponi",
+   "secondi": 6.0,
+   "token": 319,
+   "esito": "approssimata",
+   "nome_ok": true,
+   "kcal_ok": false,
+   "osservazioni": "La foto mostra una fetta di cheesecake con una base di biscotto, un ripieno cremoso e una cima di frutti di bosco. La cheesecake è servita su un piatto bianco e sembra essere stata tagliata con cura per mostrare la sua struttura interna. Sulla cima della cheesecake sono disposti dei frutti di bosco, probabilmente fragole, e ci sono gocce di salsa di frutti di bosco che scendono verso il bordo del piatto. Il piatto è accompagnato da una piccola porzione di salsa di frutti di bosco a parte.",
+   "piatto": "Cheesecake con base di biscotto e frutti di bosco",
+   "voci": [
+    {
+     "nome": "Cheesecake",
+     "nome_en": "Cheesecake",
+     "grammi": 150.0,
+     "voce_db": "Cheesecake, plain",
+     "kcal": 598.5
+    },
+    {
+     "nome": "Base di biscotto",
+     "nome_en": "Cookie crust",
+     "grammi": 30.0,
+     "voce_db": "Cookie, biscotti",
+     "kcal": 111.9
+    },
+    {
+     "nome": "Salsa di frutti di bosco",
+     "nome_en": "Raspberry sauce",
+     "grammi": 20.0,
+     "voce_db": "Sauce, salsa, ready-to-serve",
+     "kcal": 5.8
+    }
+   ],
+   "totale_kcal": 716.2
+  },
+  {
+   "cartella": "Foto benchmark",
+   "foto": "ztj.webp",
+   "cosa": "ramen con maiale e uova",
+   "secondi": 4.0,
+   "token": 186,
+   "esito": "approssimata",
+   "nome_ok": true,
+   "kcal_ok": false,
+   "osservazioni": "La foto mostra una ciotola di ramen con noodle, uova sode, verdure tagliate a fettine, carne e salsa. La ciotola è decorata con verdure tagliate a fettine e sembra essere servita su una superficie di legno. La salsa sembra essere una salsa di soia o di miso, tipica del ramen. La carne sembra essere di maiale o di pollo. La porzione è servita in una ciotola di ceramica con un design decorativo.",
+   "piatto": "Ramen",
+   "voci": [
+    {
+     "nome": "Ramen",
+     "nome_en": "Ramen",
+     "grammi": 300.0,
+     "voce_db": "Ramen bowl, NFS",
+     "kcal": 381.0
+    }
+   ],
+   "totale_kcal": 381.0
+  },
+  {
+   "cartella": "senza_cibo",
+   "foto": "paesaggio.jpg",
+   "cosa": "paesaggio, nessun cibo",
+   "secondi": 2.5,
+   "token": 83,
+   "esito": "giusta",
+   "nome_ok": true,
+   "kcal_ok": true,
+   "osservazioni": "La foto mostra tre immagini separate: una spiaggia con cielo blu, un ramo di fiori bianchi, e un paesaggio montano con un lago e montagne. Non ci sono ingredienti riconoscibili né cibo visibile nella foto.",
+   "piatto": "vuoto",
+   "voci": [],
+   "totale_kcal": 0.0
+  },
+  {
+   "cartella": "senza_cibo",
+   "foto": "sfondo.jpg",
+   "cosa": "sfondo di Windows, nessun cibo",
+   "secondi": 2.4,
+   "token": 73,
+   "esito": "giusta",
+   "nome_ok": true,
+   "kcal_ok": true,
+   "osservazioni": "La foto mostra un pianeta o un satellite con un'atmosfera colorata, composta da tonalità di viola, rosa e giallo. Non c'è alcun cibo visibile nella foto.",
+   "piatto": "vuoto",
+   "voci": [],
+   "totale_kcal": 0.0
+  }
+ ]
+}

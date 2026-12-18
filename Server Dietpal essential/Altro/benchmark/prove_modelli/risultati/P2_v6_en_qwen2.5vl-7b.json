@@ -1,0 +1,789 @@
+{
+ "riepilogo": {
+  "modello": "qwen2.5vl:7b",
+  "etichetta": "P2_v6_en",
+  "prompt_file": "v6_en.txt",
+  "think": false,
+  "num_ctx": 3072,
+  "gpu": "100% in GPU, 5.3 GB",
+  "giusta": 20,
+  "approssimata": 4,
+  "sbagliata": 9,
+  "nomi_giusti": 28,
+  "senza_cibo_ok": 2,
+  "secondi_medi": 3.6,
+  "secondi_mediana": 3.7,
+  "secondi_max": 4.3
+ },
+ "prompt": "You are a nutritionist working for an Italian food diary app. Analyse the food portion in the photo (on a plate, in a bowl, a baking tray, a pot, a package or in a hand).\n- 'osservazioni': first, in two or three short sentences: (a) what you really see: recognisable ingredients (type of meat or fish, cheese, sauce and its colour, filling, pasta shape), cooking method; (b) how many pieces there are and how big the portion is compared with the container and the cutlery (a dinner plate is about 26 cm, a bowl about 15 cm, a fork about 20 cm). Only then decide the name and the weight.\n- 'piatto': short description of the dish, in Italian.\n- 'alimenti': the entries to log in the diary, following these rules:\n  1. If the dish is a known recipe, Italian or foreign, use the recipe name, not a list of ingredients. Look carefully at the sauce and at the ingredients that tell one recipe from another.\n  2. A composite preparation (pizza, lasagna, soup, sandwich, cake, pudding, pasta with sauce, pasta salad) or a one-dish meal cooked or served together (stew with vegetables, curry with rice, paella) is ONE entry with its name and total weight; do not also list its ingredients.\n  3. Add separate entries only for clearly distinct foods in the same portion (a side dish, the bread next to it, a sauce or a condiment served on the side).\n  4. Consider only the food of the main portion. Ignore decorations and props around it (whole vegetables on the table, whole eggs, chocolate bars, chunks of cheese, raw pasta, scattered nuts, small condiment bowls) and food cut off by the edge of the photo or on other plates in the background.\n  5. If there are several identical pieces (cookies, doughnuts, slices, meatballs), use one entry, write the number of pieces in the name and compute the weight as number of pieces times the weight of one piece.\n- For each entry:\n  'nome': in ITALIAN, the name an Italian would use (for a foreign recipe its usual name, e.g. 'sushi', 'kebab', 'brownie'); never an English phrase;\n  'nome_en': in English, in the style of the USDA nutrition database: main food first, then after a comma the recipe name or details (e.g. 'Chicken breast, grilled', 'Veal cutlet, saltimbocca alla romana', 'Pastry, cannoli with ricotta'). For foods with a name also used in English (pizza, lasagna, tiramisu, sushi) that name is enough;\n  'grammi': weight of the edible part as it is in the photo, cooked, without shells, bones, cores or inedible peel (mussels and clams: only the mollusc, 5-10 g each). Start from the typical weights and adjust them with the size you observed. Typical weights: whole round pizza 300-450 g, pizza slice 120-180 g, lasagna portion 250-350 g, plate of pasta or rice 250-350 g, bowl of soup 300-400 g, large bowl of soup 450-600 g, complete burger 200-300 g, filled sandwich 200-300 g, slice of cake 80-150 g, whole cake 500-1000 g, doughnut 60-80 g, cookie 10-25 g, small pastry 30-80 g, single pudding or mousse 100-150 g, medium fruit 120-180 g, full baking tray 1-1.5 kg, condiment on the side (butter, oil, sauce) 10-30 g;\n  'confidenza': from 0 to 1 (below 0.7 if the dish could be something else).\nOnly if there is no food at all in the photo, return an empty 'piatto' and an empty 'alimenti'.",
+ "risultati": [
+  {
+   "cartella": "benchmark",
+   "foto": "3239048519.jpg",
+   "cosa": "linguine con panna e formaggio",
+   "secondi": 2.8,
+   "token": 186,
+   "esito": "giusta",
+   "nome_ok": true,
+   "kcal_ok": true,
+   "osservazioni": "The image shows a bowl of pasta with a creamy sauce, topped with grated cheese and black pepper. The pasta appears to be fettuccine. The sauce is light yellow, suggesting it might be a creamy Alfredo or similar sauce. The portion is large, filling the bowl almost to the brim. The cutlery (a fork) is placed next to the bowl, indicating a single serving. The size of the portion is comparable to a dinner plate, suggesting it is a substantial serving.",
+   "piatto": "Pasta con crema e formaggio",
+   "voci": [
+    {
+     "nome": "Pasta con crema e formaggio",
+     "nome_en": "Pasta with cream and cheese",
+     "grammi": 250.0,
+     "voce_db": "Pasta with cream sauce, restaurant",
+     "kcal": 510.0
+    }
+   ],
+   "totale_kcal": 510.0
+  },
+  {
+   "cartella": "benchmark",
+   "foto": "bsgrgaegfaeg.jpg",
+   "cosa": "fetta di lasagna",
+   "secondi": 3.3,
+   "token": 138,
+   "esito": "giusta",
+   "nome_ok": true,
+   "kcal_ok": true,
+   "osservazioni": "The image shows a slice of lasagna with a layer of meat sauce, melted cheese, and a golden-brown top. The lasagna is garnished with a sprig of basil. The portion is served on a white plate, and the size of the portion is comparable to a dinner plate (approximately 26 cm in diameter).",
+   "piatto": "Lasagna",
+   "voci": [
+    {
+     "nome": "Lasagna",
+     "nome_en": "Lasagna",
+     "grammi": 250.0,
+     "voce_db": "Lasagna",
+     "kcal": 490.0
+    }
+   ],
+   "totale_kcal": 490.0
+  },
+  {
+   "cartella": "benchmark",
+   "foto": "dgerrg.jpg",
+   "cosa": "zuppa di verza e carote",
+   "secondi": 3.5,
+   "token": 151,
+   "esito": "giusta",
+   "nome_ok": true,
+   "kcal_ok": true,
+   "osservazioni": "The image shows a bowl of vegetable soup with visible ingredients such as broccoli, carrots, and cabbage. The soup appears to be served in a decorative bowl with blue floral patterns. There are spoons and what looks like a piece of bread or a pastry on the side. The portion size is relatively small compared to the bowl, suggesting it is a single serving.",
+   "piatto": "Zuppa di verdure",
+   "voci": [
+    {
+     "nome": "Zuppa di verdure",
+     "nome_en": "Vegetable Soup",
+     "grammi": 300.0,
+     "voce_db": "Vegetables as ingredient in soups",
+     "kcal": 150.0
+    }
+   ],
+   "totale_kcal": 150.0
+  },
+  {
+   "cartella": "benchmark",
+   "foto": "dgfdndfb.jpg",
+   "cosa": "budino al cioccolato intero",
+   "secondi": 3.5,
+   "token": 154,
+   "esito": "giusta",
+   "nome_ok": true,
+   "kcal_ok": true,
+   "osservazioni": "La foto mostra una porzione di mousse al cioccolato servita su un piatto. Sono visibili anche alcuni pezzi di cioccolato e noci in background, ma non sono parte della porzione principale. La porzione è relativamente piccola rispetto al piatto, circa 10 cm di diametro.",
+   "piatto": "Mousse al cioccolato",
+   "voci": [
+    {
+     "nome": "Mousse al cioccolato",
+     "nome_en": "Chocolate mousse",
+     "grammi": 100.0,
+     "voce_db": "Cioccolato, al latte",
+     "kcal": 552.0
+    }
+   ],
+   "totale_kcal": 552.0
+  },
+  {
+   "cartella": "benchmark",
+   "foto": "dvcsdvsv.jpg",
+   "cosa": "5 ciambelle glassate e 4 cioccolatini",
+   "secondi": 3.8,
+   "token": 173,
+   "esito": "sbagliata",
+   "nome_ok": true,
+   "kcal_ok": false,
+   "osservazioni": "La foto mostra una piastra gialla con vari tipi di ciambelle colorate e ricoperte di zucchero a velo, glassa e caramelle. Non ci sono ingredienti riconoscibili come carne, pesce, formaggio, salsa o pasta. La porzione sembra essere piuttosto piccola per essere servita come un piatto principale, ma potrebbe essere un dessert o un snack.",
+   "piatto": "Ciambelle variopinte",
+   "voci": [
+    {
+     "nome": "Ciambelle variopinte",
+     "nome_en": "Donuts with assorted toppings",
+     "grammi": 200.0,
+     "voce_db": "Doughnut, chocolate",
+     "kcal": 834.0
+    }
+   ],
+   "totale_kcal": 834.0
+  },
+  {
+   "cartella": "benchmark",
+   "foto": "ethehet.jpg",
+   "cosa": "fetta di tiramisù",
+   "secondi": 3.3,
+   "token": 136,
+   "esito": "giusta",
+   "nome_ok": true,
+   "kcal_ok": true,
+   "osservazioni": "The image shows a slice of tiramisu on a plate. The tiramisu consists of layers of ladyfinger cookies soaked in coffee and mascarpone cream, topped with cocoa powder. The plate is white with blue floral patterns. The portion is a single slice, which is approximately the size of a dinner plate.",
+   "piatto": "Tiramisu",
+   "voci": [
+    {
+     "nome": "Tiramisu",
+     "nome_en": "Tiramisu",
+     "grammi": 150.0,
+     "voce_db": "Tiramisu",
+     "kcal": 529.5
+    }
+   ],
+   "totale_kcal": 529.5
+  },
+  {
+   "cartella": "benchmark",
+   "foto": "For23234no2323no2342no.jpg",
+   "cosa": "pasta al forno, teglia intera",
+   "secondi": 3.8,
+   "token": 164,
+   "esito": "giusta",
+   "nome_ok": true,
+   "kcal_ok": true,
+   "osservazioni": "The image shows a baked pasta dish in a white rectangular baking tray. The pasta appears to be rigatoni, and the dish is covered with a tomato-based sauce, melted cheese, and grated Parmesan. The cooking method is baking. The portion is large, filling the entire tray, and the size of the tray suggests it is a single serving. The pasta is not cut into smaller pieces, indicating it is a whole serving.",
+   "piatto": "Pasta al forno",
+   "voci": [
+    {
+     "nome": "Pasta al forno",
+     "nome_en": "Baked pasta",
+     "grammi": 1000.0,
+     "voce_db": "Pasta, cooked",
+     "kcal": 1570.0
+    }
+   ],
+   "totale_kcal": 1570.0
+  },
+  {
+   "cartella": "benchmark",
+   "foto": "fwegfwegf.jpg",
+   "cosa": "spaghetti al pomodoro",
+   "secondi": 3.5,
+   "token": 147,
+   "esito": "approssimata",
+   "nome_ok": true,
+   "kcal_ok": false,
+   "osservazioni": "The image shows a plate of spaghetti with tomato sauce, garnished with fresh basil leaves. The sauce appears to be a classic tomato sauce, likely made with fresh tomatoes. The pasta is cooked al dente and is served on a black plate. The background includes fresh tomatoes and a block of cheese, suggesting a traditional Italian meal setting.",
+   "piatto": "Spaghetti al pomodoro",
+   "voci": [
+    {
+     "nome": "Spaghetti al pomodoro",
+     "nome_en": "Spaghetti with tomato sauce",
+     "grammi": 250.0,
+     "voce_db": "Pasta al sugo di pomodoro",
+     "kcal": 282.5
+    }
+   ],
+   "totale_kcal": 282.5
+  },
+  {
+   "cartella": "benchmark",
+   "foto": "gjkfhjfhj.jpg",
+   "cosa": "pizza alla Nutella",
+   "secondi": 3.5,
+   "token": 155,
+   "esito": "giusta",
+   "nome_ok": true,
+   "kcal_ok": true,
+   "osservazioni": "The image shows a pizza with a thick layer of chocolate spread on top. The pizza crust appears to be cooked and slightly charred in some areas. The chocolate spread is glossy and spread unevenly across the pizza. The portion is large, covering the entire pizza, and there is a hand holding a slice, indicating it is ready to be eaten.",
+   "piatto": "Pizza con crema al cioccolato",
+   "voci": [
+    {
+     "nome": "Pizza con crema al cioccolato",
+     "nome_en": "Pizza with chocolate spread",
+     "grammi": 400.0,
+     "voce_db": "Pizza con pomodoro",
+     "kcal": 992.0
+    }
+   ],
+   "totale_kcal": 992.0
+  },
+  {
+   "cartella": "benchmark",
+   "foto": "gngfgnfgnn.jpg",
+   "cosa": "zuppa di fagioli con crostini",
+   "secondi": 4.1,
+   "token": 187,
+   "esito": "sbagliata",
+   "nome_ok": true,
+   "kcal_ok": false,
+   "osservazioni": "The image shows a bowl of bean soup with a tomato-based sauce. The soup contains beans, possibly kidney beans, and is garnished with a bay leaf. The bowl is placed on a striped cloth, and there are some ingredients around, such as carrots, onions, and a tomato. The portion appears to be a single serving, as the bowl is small and the soup is served in a way that suggests it is meant for one person. The cutlery is a spoon, which is placed on the cloth next to the bowl.",
+   "piatto": "Zuppa di fagioli",
+   "voci": [
+    {
+     "nome": "Zuppa di fagioli",
+     "nome_en": "Bean Soup",
+     "grammi": 300.0,
+     "voce_db": "Soup, bean",
+     "kcal": 201.0
+    }
+   ],
+   "totale_kcal": 201.0
+  },
+  {
+   "cartella": "benchmark",
+   "foto": "gwsvs.jpg",
+   "cosa": "8 dolcetti natalizi ricoperti di zucchero",
+   "secondi": 3.9,
+   "token": 173,
+   "esito": "giusta",
+   "nome_ok": true,
+   "kcal_ok": true,
+   "osservazioni": "The image shows a plate of chocolate truffles coated in a red sugar glaze. The truffles are garnished with small green leaves. The plate is decorated with holly leaves and pine branches, suggesting a festive setting. The truffles appear to be bite-sized and are neatly arranged on the plate. The portion size is small, suitable for a single serving.",
+   "piatto": "Piatto di cioccolatini al cioccolato con gocce di zucchero rosso",
+   "voci": [
+    {
+     "nome": "Cioccolatini al cioccolato",
+     "nome_en": "Chocolate truffles",
+     "grammi": 150.0,
+     "voce_db": "Cioccolato, al latte",
+     "kcal": 828.0
+    }
+   ],
+   "totale_kcal": 828.0
+  },
+  {
+   "cartella": "benchmark",
+   "foto": "rgrsgsg.jpg",
+   "cosa": "patate arrosto",
+   "secondi": 3.7,
+   "token": 164,
+   "esito": "sbagliata",
+   "nome_ok": true,
+   "kcal_ok": false,
+   "osservazioni": "The image shows a plate of roasted potatoes garnished with fresh herbs. The potatoes appear to be seasoned and cooked in a way that gives them a golden-brown color. The plate is white with a dark rim and is placed on a wooden surface. The portion size is relatively small, and the potatoes are cut into bite-sized pieces. The herbs on top suggest a fresh garnish, possibly dill or parsley.",
+   "piatto": "Pomodori al forno",
+   "voci": [
+    {
+     "nome": "Pomodori al forno",
+     "nome_en": "Roasted Potatoes",
+     "grammi": 200.0,
+     "voce_db": "Potato, cooked, as ingredient",
+     "kcal": 162.0
+    }
+   ],
+   "totale_kcal": 162.0
+  },
+  {
+   "cartella": "benchmark",
+   "foto": "sdvwvwv.jpg",
+   "cosa": "cheeseburger",
+   "secondi": 3.6,
+   "token": 152,
+   "esito": "giusta",
+   "nome_ok": true,
+   "kcal_ok": true,
+   "osservazioni": "La foto mostra un hamburger con una pagnotta di pane integrale, un filetto di carne di manzo, formaggio, lattuga, pomodori, cipolla rossa e salsa di maionese. Il hamburger è servito su un foglio di carta da cucina su una superficie di legno. Non ci sono utensili da tavola visibili nella foto.",
+   "piatto": "Hamburger",
+   "voci": [
+    {
+     "nome": "Hamburger",
+     "nome_en": "Hamburger",
+     "grammi": 250.0,
+     "voce_db": "Hamburger, fast food",
+     "kcal": 627.5
+    }
+   ],
+   "totale_kcal": 627.5
+  },
+  {
+   "cartella": "benchmark",
+   "foto": "tjybv.jpg",
+   "cosa": "pizza alle verdure intera",
+   "secondi": 3.9,
+   "token": 179,
+   "esito": "giusta",
+   "nome_ok": true,
+   "kcal_ok": true,
+   "osservazioni": "The image shows a freshly baked pizza with a variety of vegetables, including zucchini, red onions, bell peppers, and basil leaves. The pizza is cut into slices and placed on a wooden board. The background includes a red tiled surface, a bowl of grated cheese, a plate, a napkin, and a small bowl of red pepper flakes. The pizza appears to be cooked in a traditional oven, as indicated by the slightly charred crust. The portion size is large, with each slice being substantial in size.",
+   "piatto": "Pizza con verdure",
+   "voci": [
+    {
+     "nome": "Pizza con verdure",
+     "nome_en": "Vegetable Pizza",
+     "grammi": 450.0,
+     "voce_db": "Pizza with beans and vegetables, thick crust",
+     "kcal": 1012.5
+    }
+   ],
+   "totale_kcal": 1012.5
+  },
+  {
+   "cartella": "benchmark",
+   "foto": "ykyk.jpg",
+   "cosa": "pizza margherita",
+   "secondi": 3.4,
+   "token": 135,
+   "esito": "giusta",
+   "nome_ok": true,
+   "kcal_ok": true,
+   "osservazioni": "The image shows a single Margherita pizza with a thin crust, topped with tomato sauce, melted mozzarella cheese, and fresh basil leaves. The pizza appears to be freshly baked, with a slightly charred crust. The portion is large enough to be considered a single serving on a dinner plate.",
+   "piatto": "Pizza Margherita",
+   "voci": [
+    {
+     "nome": "Pizza Margherita",
+     "nome_en": "Pizza Margherita",
+     "grammi": 300.0,
+     "voce_db": "Pizza Napoletana Margherita STG",
+     "kcal": 705.0
+    }
+   ],
+   "totale_kcal": 705.0
+  },
+  {
+   "cartella": "benchmark",
+   "foto": "yukug.jpg",
+   "cosa": "pizza quattro stagioni",
+   "secondi": 3.1,
+   "token": 124,
+   "esito": "giusta",
+   "nome_ok": true,
+   "kcal_ok": true,
+   "osservazioni": "The image shows a pizza with a thin crust, topped with tomato sauce, melted cheese, mushrooms, and black olives. The pizza appears to be cooked and served on a green plate. The portion size is large, covering the entire plate, and the pizza is not cut into slices.",
+   "piatto": "Pizza",
+   "voci": [
+    {
+     "nome": "Pizza",
+     "nome_en": "Pizza",
+     "grammi": 400.0,
+     "voce_db": "Pizza con pomodoro",
+     "kcal": 992.0
+    }
+   ],
+   "totale_kcal": 992.0
+  },
+  {
+   "cartella": "Foto benchmark",
+   "foto": "323rwefqe.webp",
+   "cosa": "fette di zucca al forno",
+   "secondi": 4.3,
+   "token": 207,
+   "esito": "giusta",
+   "nome_ok": true,
+   "kcal_ok": true,
+   "osservazioni": "The image shows a plate with slices of roasted acorn squash. The squash is seasoned with herbs and spices. There is also a piece of bread with a spread on the side. The portion is small, with a few slices of squash and a small piece of bread. The plate is a dinner plate, approximately 26 cm in diameter.",
+   "piatto": "Piatto con pezzi di zucca acorno arrosto",
+   "voci": [
+    {
+     "nome": "Zucca acorno arrosto",
+     "nome_en": "Roasted acorn squash",
+     "grammi": 100.0,
+     "voce_db": "Squash, winter, acorn, cooked, baked, with salt",
+     "kcal": 56.0
+    },
+    {
+     "nome": "Pagnotta con impasto",
+     "nome_en": "Bread with spread",
+     "grammi": 50.0,
+     "voce_db": "Bread, wheat",
+     "kcal": 137.0
+    }
+   ],
+   "totale_kcal": 193.0
+  },
+  {
+   "cartella": "Foto benchmark",
+   "foto": "cgjk.webp",
+   "cosa": "trofie al pesto",
+   "secondi": 3.7,
+   "token": 160,
+   "esito": "giusta",
+   "nome_ok": true,
+   "kcal_ok": true,
+   "osservazioni": "The image shows a plate of pasta with a green pesto sauce. The pasta appears to be a type of fusilli or similar spiral shape. The sauce is evenly distributed, and there are some pine nuts sprinkled on top. The portion is large, filling the plate, and the fork suggests it is ready to be eaten. The dish is served on a decorative plate, and the portion size is substantial.",
+   "piatto": "Pasta con pesto",
+   "voci": [
+    {
+     "nome": "Pasta con pesto",
+     "nome_en": "Pasta with pesto",
+     "grammi": 350.0,
+     "voce_db": "Pasta al pesto alla genovese",
+     "kcal": 612.5
+    }
+   ],
+   "totale_kcal": 612.5
+  },
+  {
+   "cartella": "Foto benchmark",
+   "foto": "cyl.webp",
+   "cosa": "spaghetti alla carbonara",
+   "secondi": 3.6,
+   "token": 164,
+   "esito": "giusta",
+   "nome_ok": true,
+   "kcal_ok": true,
+   "osservazioni": "The dish consists of spaghetti carbonara, recognizable by the creamy sauce, bacon, and grated cheese. The pasta is cooked al dente, and the sauce appears to be made with eggs and cheese. The bacon is crispy and fried. The portion is served on a dinner plate, which is about 26 cm in diameter. The portion size is approximately 250 grams, which is a typical serving size for a plate of pasta.",
+   "piatto": "Spaghetti carbonara",
+   "voci": [
+    {
+     "nome": "Spaghetti carbonara",
+     "nome_en": "Spaghetti carbonara",
+     "grammi": 250.0,
+     "voce_db": "Pasta alla carbonara",
+     "kcal": 612.5
+    }
+   ],
+   "totale_kcal": 612.5
+  },
+  {
+   "cartella": "Foto benchmark",
+   "foto": "dgsfb.webp",
+   "cosa": "panino di focaccia con mozzarella, pomodoro, rucola e pesto",
+   "secondi": 3.1,
+   "token": 127,
+   "esito": "approssimata",
+   "nome_ok": true,
+   "kcal_ok": false,
+   "osservazioni": "The image shows a sandwich made with whole grain bread, filled with arugula, sliced tomatoes, and what appears to be mozzarella cheese. The sandwich is cut into two halves and stacked on a white plate. The sandwich looks fresh and appetizing, with a focus on fresh ingredients.",
+   "piatto": "Sandwich",
+   "voci": [
+    {
+     "nome": "Sandwich",
+     "nome_en": "Sandwich",
+     "grammi": 200.0,
+     "voce_db": "Sandwich, NFS",
+     "kcal": 574.0
+    }
+   ],
+   "totale_kcal": 574.0
+  },
+  {
+   "cartella": "Foto benchmark",
+   "foto": "download.webp",
+   "cosa": "eba (o fufu) con zuppa egusi",
+   "secondi": 3.8,
+   "token": 175,
+   "esito": "sbagliata",
+   "nome_ok": false,
+   "kcal_ok": false,
+   "osservazioni": "The image shows a plate with two pieces of polenta, a portion of sauce, and a side dish that appears to be a mix of vegetables and possibly some type of meat or fish. The sauce is red and thick, and the side dish is green and appears to be cooked. The polenta is golden yellow and smooth. The portion size is relatively small, and the polenta pieces are about the size of a dinner plate (26 cm).",
+   "piatto": "Polenta con salsa e verdure",
+   "voci": [
+    {
+     "nome": "Polenta con salsa e verdure",
+     "nome_en": "Polenta with sauce and vegetables",
+     "grammi": 250.0,
+     "voce_db": "Polenta al sugo di pomodoro",
+     "kcal": 182.5
+    }
+   ],
+   "totale_kcal": 182.5
+  },
+  {
+   "cartella": "Foto benchmark",
+   "foto": "dtnhdf.webp",
+   "cosa": "12 lumache alla bourguignonne",
+   "secondi": 3.8,
+   "token": 169,
+   "esito": "giusta",
+   "nome_ok": true,
+   "kcal_ok": true,
+   "osservazioni": "The image shows a dish of escargots (snails) in a pan. The snails are cooked and served in their shells, garnished with herbs and a green sauce. The portion appears to be large, filling the pan almost completely. The cooking method seems to be steaming or boiling, as the shells are open and the snails are cooked. The pan is small, suggesting a single serving. The cutlery is not visible in the image.",
+   "piatto": "Escargots in a pan",
+   "voci": [
+    {
+     "nome": "Escargots",
+     "nome_en": "Escargots",
+     "grammi": 200.0,
+     "voce_db": "Escargot",
+     "kcal": 316.0
+    }
+   ],
+   "totale_kcal": 316.0
+  },
+  {
+   "cartella": "Foto benchmark",
+   "foto": "faed.webp",
+   "cosa": "fetta di ciambellone con cioccolato",
+   "secondi": 3.9,
+   "token": 180,
+   "esito": "giusta",
+   "nome_ok": true,
+   "kcal_ok": true,
+   "osservazioni": "La foto mostra una fetta di torta al cioccolato su un piatto grigio. Sullo sfondo si vede il resto della torta intera, un uovo, un pezzo di cioccolato e altri ingredienti. La torta sembra essere una torta al cioccolato con una crosta croccante e un interno morbido. La fetta è abbastanza grande per essere una porzione normale di torta.",
+   "piatto": "Torta al cioccolato",
+   "voci": [
+    {
+     "nome": "Torta al cioccolato",
+     "nome_en": "Chocolate cake",
+     "grammi": 150.0,
+     "voce_db": "Cake, torte",
+     "kcal": 361.5
+    }
+   ],
+   "totale_kcal": 361.5
+  },
+  {
+   "cartella": "Foto benchmark",
+   "foto": "farfallesalmoneepanna.webp",
+   "cosa": "farfalle al salmone e panna",
+   "secondi": 3.6,
+   "token": 157,
+   "esito": "approssimata",
+   "nome_ok": false,
+   "kcal_ok": true,
+   "osservazioni": "The image shows a plate of bow-tie pasta (farfalle) coated in a creamy sauce, likely a carbonara, with visible pieces of bacon or pancetta. The pasta is garnished with black pepper. The portion is large, filling the plate, and the cutlery suggests a single serving. The background shows scattered pasta pieces and a fork, indicating a casual dining setting.",
+   "piatto": "Pasta alla carbonara",
+   "voci": [
+    {
+     "nome": "Pasta alla carbonara",
+     "nome_en": "Pasta alla carbonara",
+     "grammi": 250.0,
+     "voce_db": "Pasta alla carbonara",
+     "kcal": 612.5
+    }
+   ],
+   "totale_kcal": 612.5
+  },
+  {
+   "cartella": "Foto benchmark",
+   "foto": "fkugk.webp",
+   "cosa": "3 zeppole di San Giuseppe",
+   "secondi": 3.3,
+   "token": 137,
+   "esito": "sbagliata",
+   "nome_ok": false,
+   "kcal_ok": false,
+   "osservazioni": "The image shows three pastries on a white plate. Each pastry appears to be a puff pastry filled with a creamy filling and topped with a dollop of jam and a blueberry. The pastries are golden brown and have a flaky texture. The plate is round and the pastries are evenly spaced.",
+   "piatto": "Tartufini",
+   "voci": [
+    {
+     "nome": "Tartufini",
+     "nome_en": "Tartufini",
+     "grammi": 240.0,
+     "voce_db": "Pinoli",
+     "kcal": 1449.6
+    }
+   ],
+   "totale_kcal": 1449.6
+  },
+  {
+   "cartella": "Foto benchmark",
+   "foto": "gjmfh.webp",
+   "cosa": "struffoli",
+   "secondi": 4.0,
+   "token": 183,
+   "esito": "sbagliata",
+   "nome_ok": false,
+   "kcal_ok": false,
+   "osservazioni": "The image shows a plate of zeppole di San Giuseppe, a traditional Italian pastry. The zeppole are golden brown, fried dough balls stacked in a pyramid shape and topped with colorful sprinkles. The plate is placed on a wooden surface with decorative elements like a lemon half, cinnamon sticks, and a small bowl of sprinkles in the background. The portion appears to be a single serving, as the size of the plate and the number of zeppole suggest a single serving.",
+   "piatto": "Zeppole di San Giuseppe",
+   "voci": [
+    {
+     "nome": "Zeppole di San Giuseppe",
+     "nome_en": "Zeppole di San Giuseppe",
+     "grammi": 200.0,
+     "voce_db": "Prosciutto crudo di San Daniele DOP",
+     "kcal": 542.0
+    }
+   ],
+   "totale_kcal": 542.0
+  },
+  {
+   "cartella": "Foto benchmark",
+   "foto": "iiv.webp",
+   "cosa": "spaghetti all'amatriciana",
+   "secondi": 3.8,
+   "token": 166,
+   "esito": "sbagliata",
+   "nome_ok": false,
+   "kcal_ok": false,
+   "osservazioni": "The image shows a bowl of spaghetti with a tomato-based sauce, likely containing sun-dried tomatoes and possibly some meat or sausage. The pasta is garnished with grated cheese. The dish appears to be cooked and served in a white bowl, which is placed on a woven placemat. The background includes a block of cheese, a jar of sun-dried tomatoes, and a bottle of olive oil, suggesting a traditional Italian setting.",
+   "piatto": "Spaghetti al pomodoro",
+   "voci": [
+    {
+     "nome": "Spaghetti al pomodoro",
+     "nome_en": "Spaghetti with tomato sauce",
+     "grammi": 250.0,
+     "voce_db": "Pasta al sugo di pomodoro",
+     "kcal": 282.5
+    }
+   ],
+   "totale_kcal": 282.5
+  },
+  {
+   "cartella": "Foto benchmark",
+   "foto": "OIP.webp",
+   "cosa": "cous cous con carne e verdure, piatto grande",
+   "secondi": 4.1,
+   "token": 198,
+   "esito": "sbagliata",
+   "nome_ok": true,
+   "kcal_ok": false,
+   "osservazioni": "The dish appears to be a couscous with various vegetables and possibly meat. The couscous is light yellow, and the vegetables include carrots, potatoes, and possibly chickpeas. The dish is served in a clay bowl, and the portion size is large, filling the bowl almost to the brim. The cooking method seems to be steaming or boiling, as the couscous is fluffy and the vegetables are soft. The portion size is approximately 250 grams, which is a typical serving size for a main dish.",
+   "piatto": "Couscous con verdure e carne",
+   "voci": [
+    {
+     "nome": "Couscous con verdure e carne",
+     "nome_en": "Couscous with vegetables and meat",
+     "grammi": 250.0,
+     "voce_db": "Dressing with meat and vegetables",
+     "kcal": 607.5
+    }
+   ],
+   "totale_kcal": 607.5
+  },
+  {
+   "cartella": "Foto benchmark",
+   "foto": "sfymfy.webp",
+   "cosa": "4 pannocchie grigliate e burro",
+   "secondi": 4.2,
+   "token": 198,
+   "esito": "approssimata",
+   "nome_ok": true,
+   "kcal_ok": false,
+   "osservazioni": "The image shows grilled corn on the cob with butter and herbs. The corn appears to be cooked on a grill, as indicated by the charred spots. There are four pieces of corn on a wooden cutting board. The butter is in a small white bowl, and there are some herbs sprinkled on the corn. The portion is large, with each piece of corn being substantial in size.",
+   "piatto": "Cob of grilled corn",
+   "voci": [
+    {
+     "nome": "Cob of grilled corn",
+     "nome_en": "Grilled corn on the cob",
+     "grammi": 400.0,
+     "voce_db": "Corn, sweet, white, frozen, kernels on cob, cooked, boiled, drained, with salt",
+     "kcal": 376.0
+    },
+    {
+     "nome": "Butter",
+     "nome_en": "Butter",
+     "grammi": 50.0,
+     "voce_db": "Butter, NFS",
+     "kcal": 371.5
+    }
+   ],
+   "totale_kcal": 747.5
+  },
+  {
+   "cartella": "Foto benchmark",
+   "foto": "tuk.webp",
+   "cosa": "insalata di riso con tonno",
+   "secondi": 3.9,
+   "token": 170,
+   "esito": "giusta",
+   "nome_ok": true,
+   "kcal_ok": true,
+   "osservazioni": "The dish appears to be a rice salad with ingredients such as tuna, black olives, red and yellow bell peppers, and possibly some herbs. The rice is cooked and mixed with these ingredients, and there is a light sauce coating the mixture. The portion is served on a plate, and the size of the portion is approximately the size of a dinner plate (26 cm).",
+   "piatto": "Insalata di riso con tonno e olive",
+   "voci": [
+    {
+     "nome": "Insalata di riso con tonno e olive",
+     "nome_en": "Rice salad with tuna and olives",
+     "grammi": 250.0,
+     "voce_db": "Macaroni or pasta salad with tuna",
+     "kcal": 500.0
+    }
+   ],
+   "totale_kcal": 500.0
+  },
+  {
+   "cartella": "Foto benchmark",
+   "foto": "tuxzfyf.webp",
+   "cosa": "pelmeni con panna acida",
+   "secondi": 3.7,
+   "token": 169,
+   "esito": "sbagliata",
+   "nome_ok": true,
+   "kcal_ok": false,
+   "osservazioni": "The image shows a bowl of dumplings garnished with chopped green onions and a dollop of sour cream. The dumplings appear to be cooked and are served in a light broth. The portion is small, with about 8 dumplings visible in the bowl. The bowl is white and the dumplings are light in color, suggesting they might be filled with a savory mixture. The dish is likely a soup or a broth-based dish.",
+   "piatto": "Dumplings in Broth",
+   "voci": [
+    {
+     "nome": "Dumplings in Broth",
+     "nome_en": "Dumplings in Broth",
+     "grammi": 200.0,
+     "voce_db": "Fish broth",
+     "kcal": 32.0
+    }
+   ],
+   "totale_kcal": 32.0
+  },
+  {
+   "cartella": "Foto benchmark",
+   "foto": "yil,f.webp",
+   "cosa": "fetta di cheesecake ai lamponi",
+   "secondi": 4.0,
+   "token": 184,
+   "esito": "giusta",
+   "nome_ok": true,
+   "kcal_ok": true,
+   "osservazioni": "The image shows a slice of cheesecake with a graham cracker crust, topped with fresh raspberries and a raspberry sauce. The cheesecake appears to be smooth and creamy, and the raspberries are fresh and vibrant. The portion is on a white plate, and there is a fork next to it. The cheesecake slice is approximately 10 cm in diameter and 3 cm in height.",
+   "piatto": "Cheesecake con crema di formaggio e frutti di bosco",
+   "voci": [
+    {
+     "nome": "Cheesecake con crema di formaggio e frutti di bosco",
+     "nome_en": "Cheesecake with cream cheese and berries",
+     "grammi": 150.0,
+     "voce_db": "Cheesecake, fruit",
+     "kcal": 580.5
+    }
+   ],
+   "totale_kcal": 580.5
+  },
+  {
+   "cartella": "Foto benchmark",
+   "foto": "ztj.webp",
+   "cosa": "ramen con maiale e uova",
+   "secondi": 4.1,
+   "token": 194,
+   "esito": "giusta",
+   "nome_ok": true,
+   "kcal_ok": true,
+   "osservazioni": "The image shows a bowl of ramen with a clear broth, noodles, a slice of boiled egg, green onions, and what appears to be a slice of meat. The dish is served in a ceramic bowl, and the portion is large, filling the bowl almost to the brim. The noodles are thick and appear to be of the chuka variety. The broth is light brown, suggesting it might be a miso or soy-based broth. The meat slice is dark, possibly pork or beef, and is placed on top of the noodles. The green onions are finely chopped and sprinkled on top of the dish.",
+   "piatto": "Ramen",
+   "voci": [
+    {
+     "nome": "Ramen",
+     "nome_en": "Ramen",
+     "grammi": 400.0,
+     "voce_db": "Ramen bowl, NFS",
+     "kcal": 508.0
+    }
+   ],
+   "totale_kcal": 508.0
+  },
+  {
+   "cartella": "senza_cibo",
+   "foto": "paesaggio.jpg",
+   "cosa": "paesaggio, nessun cibo",
+   "secondi": 2.3,
+   "token": 68,
+   "esito": "giusta",
+   "nome_ok": true,
+   "kcal_ok": true,
+   "osservazioni": "The image shows a collage of three different scenes: a beach with a clear blue sky, a close-up of cherry blossoms, and a serene lake with mountains in the background. There is no food portion visible in the photo.",
+   "piatto": "",
+   "voci": [],
+   "totale_kcal": 0.0
+  },
+  {
+   "cartella": "senza_cibo",
+   "foto": "sfondo.jpg",
+   "cosa": "sfondo di Windows, nessun cibo",
+   "secondi": 2.4,
+   "token": 79,
+   "esito": "giusta",
+   "nome_ok": true,
+   "kcal_ok": true,
+   "osservazioni": "The image shows a close-up of a spherical object with a gradient of colors ranging from purple to red and yellow at the bottom. There are no recognizable ingredients, cooking method, or container visible. The object appears to be a single, isolated sphere with no additional context or food items.",
+   "piatto": "",
+   "voci": [],
+   "totale_kcal": 0.0
+  }
+ ]
+}

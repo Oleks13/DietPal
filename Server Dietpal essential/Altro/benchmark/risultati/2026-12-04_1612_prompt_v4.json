@@ -1,0 +1,214 @@
+{
+ "modello": "qwen3-vl:8b-instruct",
+ "prompt": "Sei un nutrizionista italiano. Analizza la porzione di cibo nella foto (in un piatto, una ciotola, una teglia, una confezione o in mano).\n- 'piatto': breve descrizione in italiano di ciò che vedi (es. 'riso con verdure grigliate').\n- 'alimenti': le voci da registrare nel diario, seguendo queste regole:\n  1. Una preparazione composta (pizza, lasagna, zuppa, panino, torta, dolce al cucchiaio, piatto di pasta condita) va indicata come UNA sola voce con il suo nome e il peso totale; non elencare anche i suoi ingredienti.\n  2. Aggiungi voci separate solo per cibi chiaramente distinti nella stessa porzione (un contorno, il pane accanto, una salsa servita a parte).\n  3. Ignora gli ingredienti di decorazione o di scena intorno al piatto (ortaggi interi sul tavolo, tavolette di cioccolato, frutta secca sparsa, ciotoline di condimento non usate).\n  4. Se ci sono più pezzi uguali (biscotti, ciambelle, fette), usa una sola voce con il peso totale e scrivi il numero di pezzi nel nome.\n- Per ciascuna voce:\n  'nome': solo in italiano;\n  'nome_en': nome inglese generico come in una banca dati nutrizionale (per i piatti composti il nome del piatto, es. 'rice with vegetables');\n  'grammi': peso stimato così come è nella foto, cotto. Pesi tipici: pizza intera tonda 300-450 g, trancio di pizza 120-180 g, fetta di lasagna 250-350 g, piatto di pasta 250-350 g, scodella di zuppa 300-400 g, hamburger completo 200-300 g, ciambella 60-80 g, biscotto 10-25 g, porzione di dolce al cucchiaio 100-150 g, teglia piena 1-1,5 kg;\n  'confidenza': da 0 a 1.\nSolo se nella foto non c'è nessun cibo, restituisci piatto vuoto e alimenti vuoto.\n",
+ "risultati": [
+  {
+   "foto": "3239048519.jpg",
+   "secondi": 10.1,
+   "piatto": "ERRORE",
+   "alimenti": [],
+   "grezzo": "{'error': 'llama-server process has terminated: exit status 0xc0000409: The system detected an overrun of a stack-based buffer in this application. This overrun could potentially allow a malicious user to gain control of this application.: CUDA error: shared object initialization failed'}"
+  },
+  {
+   "foto": "bsgrgaegfaeg.jpg",
+   "secondi": 9.1,
+   "piatto": "lasagna",
+   "alimenti": [
+    {
+     "nome": "lasagna",
+     "nome_en": "lasagna",
+     "grammi": 350,
+     "confidenza": 0.95
+    }
+   ]
+  },
+  {
+   "foto": "dgerrg.jpg",
+   "secondi": 3.4,
+   "piatto": "zuppa di cavolo e carote",
+   "alimenti": [
+    {
+     "nome": "zuppa di cavolo e carote",
+     "nome_en": "kale and carrot soup",
+     "grammi": 350,
+     "confidenza": 0.95
+    }
+   ]
+  },
+  {
+   "foto": "dgfdndfb.jpg",
+   "secondi": 3.5,
+   "piatto": "dolce al cucchiaio al cioccolato",
+   "alimenti": [
+    {
+     "nome": "dolce al cucchiaio al cioccolato",
+     "nome_en": "chocolate pudding",
+     "grammi": 140,
+     "confidenza": 0.95
+    }
+   ]
+  },
+  {
+   "foto": "dvcsdvsv.jpg",
+   "secondi": 3.5,
+   "piatto": "Ciambelle colorate con glassa e granella",
+   "alimenti": [
+    {
+     "nome": "Ciambella con glassa e granella",
+     "nome_en": "Donut with icing and sprinkles",
+     "grammi": 500,
+     "confidenza": 0.95
+    }
+   ]
+  },
+  {
+   "foto": "ethehet.jpg",
+   "secondi": 3.1,
+   "piatto": "Tiramisù",
+   "alimenti": [
+    {
+     "nome": "Tiramisù",
+     "nome_en": "Tiramisu",
+     "grammi": 200,
+     "confidenza": 0.95
+    }
+   ]
+  },
+  {
+   "foto": "For23234no2323no2342no.jpg",
+   "secondi": 3.6,
+   "piatto": "pasta al forno con sugo e formaggio",
+   "alimenti": [
+    {
+     "nome": "pasta al forno con sugo e formaggio",
+     "nome_en": "baked pasta with tomato sauce and cheese",
+     "grammi": 500,
+     "confidenza": 0.95
+    }
+   ]
+  },
+  {
+   "foto": "fwegfwegf.jpg",
+   "secondi": 3.5,
+   "piatto": "spaghetti con sugo di pomodoro e basilico",
+   "alimenti": [
+    {
+     "nome": "spaghetti con sugo di pomodoro e basilico",
+     "nome_en": "spaghetti with tomato sauce",
+     "grammi": 300,
+     "confidenza": 0.95
+    }
+   ]
+  },
+  {
+   "foto": "gjkfhjfhj.jpg",
+   "secondi": 3.4,
+   "piatto": "pizza con crema di cioccolato",
+   "alimenti": [
+    {
+     "nome": "pizza con crema di cioccolato",
+     "nome_en": "chocolate cream pizza",
+     "grammi": 350,
+     "confidenza": 0.95
+    }
+   ]
+  },
+  {
+   "foto": "gngfgnfgnn.jpg",
+   "secondi": 4.5,
+   "piatto": "zuppa di fagioli",
+   "alimenti": [
+    {
+     "nome": "zuppa di fagioli",
+     "nome_en": "bean soup",
+     "grammi": 400,
+     "confidenza": 0.95
+    },
+    {
+     "nome": "fette di pane tostato",
+     "nome_en": "toasted bread slices",
+     "grammi": 120,
+     "confidenza": 0.9
+    }
+   ]
+  },
+  {
+   "foto": "gwsvs.jpg",
+   "secondi": 3.8,
+   "piatto": "dolci al cucchiaio coperti di zucchero a velo",
+   "alimenti": [
+    {
+     "nome": "dolci al cucchiaio coperti di zucchero a velo (8 pezzi)",
+     "nome_en": "Christmas candy balls",
+     "grammi": 400,
+     "confidenza": 0.9
+    }
+   ]
+  },
+  {
+   "foto": "rgrsgsg.jpg",
+   "secondi": 3.4,
+   "piatto": "patate arrosto con erbe",
+   "alimenti": [
+    {
+     "nome": "patate arrosto con erbe",
+     "nome_en": "roasted potatoes with herbs",
+     "grammi": 450,
+     "confidenza": 0.95
+    }
+   ]
+  },
+  {
+   "foto": "sdvwvwv.jpg",
+   "secondi": 3.3,
+   "piatto": "hamburger con formaggio e pomodoro",
+   "alimenti": [
+    {
+     "nome": "hamburger completo",
+     "nome_en": "hamburger",
+     "grammi": 250,
+     "confidenza": 0.95
+    }
+   ]
+  },
+  {
+   "foto": "tjybv.jpg",
+   "secondi": 3.4,
+   "piatto": "pizza con verdure grigliate",
+   "alimenti": [
+    {
+     "nome": "pizza con verdure grigliate",
+     "nome_en": "pizza with grilled vegetables",
+     "grammi": 400,
+     "confidenza": 0.95
+    }
+   ]
+  },
+  {
+   "foto": "ykyk.jpg",
+   "secondi": 3.1,
+   "piatto": "pizza margherita",
+   "alimenti": [
+    {
+     "nome": "pizza margherita",
+     "nome_en": "pizza margherita",
+     "grammi": 380,
+     "confidenza": 0.95
+    }
+   ]
+  },
+  {
+   "foto": "yukug.jpg",
+   "secondi": 3.5,
+   "piatto": "pizza con funghi, olive e carote",
+   "alimenti": [
+    {
+     "nome": "pizza con funghi, olive e carote",
+     "nome_en": "pizza with mushrooms, olives and carrots",
+     "grammi": 400,
+     "confidenza": 0.95
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,782 @@
+{
+ "riepilogo": {
+  "modello": "minicpm-v4.5",
+  "etichetta": "P1_v5_neutro",
+  "prompt_file": "v5_neutro.txt",
+  "think": false,
+  "num_ctx": 3072,
+  "gpu": "91% in GPU, 5.7 GB",
+  "giusta": 14,
+  "approssimata": 13,
+  "sbagliata": 6,
+  "nomi_giusti": 28,
+  "senza_cibo_ok": 2,
+  "secondi_medi": 3.5,
+  "secondi_mediana": 3.6,
+  "secondi_max": 4.5
+ },
+ "prompt": "Sei un nutrizionista italiano. Analizza la porzione di cibo nella foto (in un piatto, una ciotola, una teglia, una pentola, una confezione o in mano).\n- 'osservazioni': prima di tutto, in una o due frasi, cosa vedi davvero: ingredienti riconoscibili (tipo di carne o pesce, formaggio, salsa, ripieno, forma della pasta), cottura, numero di pezzi, contenitore. Poi decidi il nome.\n- 'piatto': breve descrizione in italiano del piatto.\n- 'alimenti': le voci da registrare nel diario, seguendo queste regole:\n  1. Se il piatto è una ricetta conosciuta, italiana o straniera, usa il nome della ricetta e non l'elenco degli ingredienti. Guarda bene il condimento e gli ingredienti che distinguono una ricetta dall'altra.\n  2. Una preparazione composta (pizza, lasagna, zuppa, panino, torta, budino, piatto di pasta condita, insalata di pasta) e un piatto unico cotto o servito insieme (stufato con verdure, curry con riso, paella) vanno indicati come UNA sola voce con il loro nome e il peso totale; non elencare anche gli ingredienti.\n  3. Aggiungi voci separate solo per cibi chiaramente distinti nella stessa porzione (un contorno, il pane accanto, una salsa o un condimento servito a parte).\n  4. Considera solo il cibo della porzione principale. Ignora decorazioni e ingredienti di scena intorno (ortaggi interi sul tavolo, uova intere, tavolette di cioccolato, pezzi di formaggio, pasta cruda, frutta secca sparsa, ciotoline di condimento non usate) e i cibi tagliati dal bordo della foto o in altri piatti sullo sfondo.\n  5. Se ci sono più pezzi uguali (biscotti, ciambelle, fette, polpette), usa una sola voce, scrivi il numero di pezzi nel nome e calcola il peso come numero di pezzi per il peso di un pezzo.\n- Per ciascuna voce:\n  'nome': come lo chiamerebbe un italiano, cioè il nome della ricetta anche se è straniera (es. 'sushi', 'kebab', 'brownie'); mai una frase in inglese;\n  'nome_en': in inglese, nello stile delle banche dati nutrizionali USDA: prima il cibo principale, poi dopo una virgola il nome della ricetta o i dettagli (es. 'Chicken breast, grilled', 'Veal cutlet, saltimbocca alla romana', 'Pastry, cannoli with ricotta'). Per i cibi con un nome usato anche in inglese (pizza, lasagna, tiramisu, sushi) basta quello;\n  'grammi': peso della parte che si mangia così come è nella foto, cotto, senza gusci, ossa, torsoli o buccia non commestibile (cozze e vongole: solo il mollusco, 5-10 g ciascuna). Pesi tipici: pizza intera tonda 300-450 g, trancio di pizza 120-180 g, fetta di lasagna 250-350 g, piatto di pasta o di riso 250-350 g, scodella di zuppa 300-400 g, ciotola grande di minestra 450-600 g, hamburger completo 200-300 g, panino farcito 200-300 g, fetta di torta 80-150 g, ciambella 60-80 g, biscotto 10-25 g, pasticcino 30-80 g, budino o mousse 100-150 g, frutto medio 120-180 g, teglia piena 1-1,5 kg;\n  'confidenza': da 0 a 1 (sotto 0,7 se il piatto potrebbe essere un altro).\nSolo se nella foto non c'è nessun cibo, restituisci piatto vuoto e alimenti vuoto.",
+ "risultati": [
+  {
+   "cartella": "benchmark",
+   "foto": "3239048519.jpg",
+   "cosa": "linguine con panna e formaggio",
+   "secondi": 3.6,
+   "token": 176,
+   "esito": "approssimata",
+   "nome_ok": false,
+   "kcal_ok": true,
+   "osservazioni": "Piatto di pasta (spaghetti) in una ciotola, coperto da una salsa bianca cremosa (probabilmente burro e prezzemolo) e spolverata di grana padano. La porzione è generosa, con spaghetti ben mescolati e salsa uniformemente distribuita. Il contenitore è una ciotola blu scuro. Non vengono visti altri ingredienti distinti o contorni.",
+   "piatto": "Pasta al burro e prezzemolo",
+   "voci": [
+    {
+     "nome": "Pasta al burro e prezzemolo",
+     "nome_en": "Pasta, spaghetti with butter and parsley",
+     "grammi": 300.0,
+     "voce_db": "Pasta burro e parmigiano",
+     "kcal": 552.0
+    }
+   ],
+   "totale_kcal": 552.0
+  },
+  {
+   "cartella": "benchmark",
+   "foto": "bsgrgaegfaeg.jpg",
+   "cosa": "fetta di lasagna",
+   "secondi": 4.5,
+   "token": 210,
+   "esito": "giusta",
+   "nome_ok": true,
+   "kcal_ok": true,
+   "osservazioni": "Piatto di lasagna al forno, con sfoglia dorata, ripieno di carne macinata e pomodoro, interstrati di mozzarella, servito in una ciotola bianca. Il numero di strati è circa 5-6, con carne ben distribuita tra le sfoglie. La salsa è cremosa e rossa, la mozzarella è fusa e dorata in superficie. Il piatto è intero, senza pezzi separati o condimenti a parte.",
+   "piatto": "Lasagna al forno: tradizionale piatto italiano a base di strati di pasta, carne macinata, pomodoro e mozzarella, cotto al forno.",
+   "voci": [
+    {
+     "nome": "Lasagna al forno",
+     "nome_en": "Lasagna, baked",
+     "grammi": 350.0,
+     "voce_db": "Lasagna with meat",
+     "kcal": 486.5
+    }
+   ],
+   "totale_kcal": 486.5
+  },
+  {
+   "cartella": "benchmark",
+   "foto": "dgerrg.jpg",
+   "cosa": "zuppa di verza e carote",
+   "secondi": 4.4,
+   "token": 203,
+   "esito": "giusta",
+   "nome_ok": true,
+   "kcal_ok": true,
+   "osservazioni": "Minestra con verdure leggere (broccolo, cavolfiore, carote) in brodo chiaro, in una ciotola a manico con decorazione blu e bianca. Pezzi di verdure tagliati a pezzetti, brodo coprente. Il contenitore è una ciotola con manico, non un piatto da tavola. Il brodo è chiaro, non denso, con verdure leggere in pezzetti. Il peso totale è stimato a 400 g per una porzione singola.",
+   "piatto": "Minestra di verdura in brodo chiaro, servita in ciotola.",
+   "voci": [
+    {
+     "nome": "minestra verdura",
+     "nome_en": "Vegetable soup",
+     "grammi": 400.0,
+     "voce_db": "Soup, vegetable",
+     "kcal": 108.0
+    }
+   ],
+   "totale_kcal": 108.0
+  },
+  {
+   "cartella": "benchmark",
+   "foto": "dgfdndfb.jpg",
+   "cosa": "budino al cioccolato intero",
+   "secondi": 4.2,
+   "token": 198,
+   "esito": "approssimata",
+   "nome_ok": true,
+   "kcal_ok": false,
+   "osservazioni": "Un budino di cioccolato in forma di budella, cotto, sulla piatto, con un cucchiaio accanto. Il budino è denso, cremoso, con una superficie liscia e brillante, tipica della cottura a bain-marie o al forno. Il contenitore è un piatto bianco, e il budino è intero, senza tagli o pezzi separati.",
+   "piatto": "Budino di cioccolato, dolce dolce, preparato con cioccolato fondente, uova, zucchero e latte, servito freddo in forma di budella.",
+   "voci": [
+    {
+     "nome": "budino di cioccolato",
+     "nome_en": "Chocolate pudding",
+     "grammi": 150.0,
+     "voce_db": "Pudding, chocolate, NFS",
+     "kcal": 213.0
+    }
+   ],
+   "totale_kcal": 213.0
+  },
+  {
+   "cartella": "benchmark",
+   "foto": "dvcsdvsv.jpg",
+   "cosa": "5 ciambelle glassate e 4 cioccolatini",
+   "secondi": 4.1,
+   "token": 186,
+   "esito": "giusta",
+   "nome_ok": true,
+   "kcal_ok": true,
+   "osservazioni": "Piatto giallo con 5 donuts colorati (con glassa, cioccolato, stracci colorati) e 4 cioccolatini fondenti. Tutti i dolci sono cotti e pronti da mangiare, senza elementi distinti come ripieno o condimento separato.",
+   "piatto": "Piatto di dolci (donuts e cioccolatini)",
+   "voci": [
+    {
+     "nome": "Dolci, pasticcini",
+     "nome_en": "Donuts, assorted",
+     "grammi": 300.0,
+     "voce_db": "Doughnut, chocolate",
+     "kcal": 1251.0
+    },
+    {
+     "nome": "Cioccolato, fondente",
+     "nome_en": "Chocolate, dark",
+     "grammi": 50.0,
+     "voce_db": "Cioccolato, fondente",
+     "kcal": 265.5
+    }
+   ],
+   "totale_kcal": 1516.5
+  },
+  {
+   "cartella": "benchmark",
+   "foto": "ethehet.jpg",
+   "cosa": "fetta di tiramisù",
+   "secondi": 3.2,
+   "token": 155,
+   "esito": "giusta",
+   "nome_ok": true,
+   "kcal_ok": true,
+   "osservazioni": "Un dolce a strati, con crema bianca, biscotti bagnati e cacao in polvere, in una tazza bianca con decorazioni blu. Il dolce è tagliato in due pezzi, ciascuno pesa circa 120 grammi.",
+   "piatto": "Tiramisù: dolce a strati di biscotti bagnati, crema di mascarpone e cacao in polvere.",
+   "voci": [
+    {
+     "nome": "Tiramisù",
+     "nome_en": "Tiramisù",
+     "grammi": 120.0,
+     "voce_db": "Tiramisu",
+     "kcal": 423.6
+    }
+   ],
+   "totale_kcal": 423.6
+  },
+  {
+   "cartella": "benchmark",
+   "foto": "For23234no2323no2342no.jpg",
+   "cosa": "pasta al forno, teglia intera",
+   "secondi": 3.2,
+   "token": 143,
+   "esito": "sbagliata",
+   "nome_ok": true,
+   "kcal_ok": false,
+   "osservazioni": "Teglia di pasta al forno (rigatoni) con salsa rossa, formaggio fuso (grana o parmigiano) e crosta dorata. Il contenitore è una teglia bianca. Il numero di pezzi è troppo grande per contare, ma è una porzione intera.",
+   "piatto": "Teglia di pasta al forno con salsa e formaggio",
+   "voci": [
+    {
+     "nome": "Lasagna al forno",
+     "nome_en": "Lasagna, baked",
+     "grammi": 600.0,
+     "voce_db": "Lasagna with meat",
+     "kcal": 834.0
+    }
+   ],
+   "totale_kcal": 834.0
+  },
+  {
+   "cartella": "benchmark",
+   "foto": "fwegfwegf.jpg",
+   "cosa": "spaghetti al pomodoro",
+   "secondi": 3.2,
+   "token": 141,
+   "esito": "giusta",
+   "nome_ok": true,
+   "kcal_ok": true,
+   "osservazioni": "Spaghetti conditi con salsa di pomodoro, con foglie di basilico fresco, in un piatto nero. La salsa è rossa, densa, copre bene la pasta. Il numero di spaghetti è tale da formare una bella palla, il peso totale è medio per una porzione singola.",
+   "piatto": "Spaghetti al pomodoro",
+   "voci": [
+    {
+     "nome": "Spaghetti al pomodoro",
+     "nome_en": "Pasta, spaghetti with tomato sauce",
+     "grammi": 300.0,
+     "voce_db": "Pasta al sugo di pomodoro",
+     "kcal": 339.0
+    }
+   ],
+   "totale_kcal": 339.0
+  },
+  {
+   "cartella": "benchmark",
+   "foto": "gjkfhjfhj.jpg",
+   "cosa": "pizza alla Nutella",
+   "secondi": 4.2,
+   "token": 195,
+   "esito": "approssimata",
+   "nome_ok": true,
+   "kcal_ok": false,
+   "osservazioni": "Una pizza rotonda, fatta in casa, con una generosa spessa copertura di cioccolato fondente fluido, quasi a neve, copre tutta la superficie. Una fetta è stata tolta e tenuta in mano, mostrando la consistenza cremosa del cioccolato. Il contorno è dorato e leggermente bruciato in alcune parti. Il contenitore è una teglia rotonda in legno. Il numero di pezzi non è visibile, ma è presumibilmente una pizza intera.",
+   "piatto": "Pizza al cioccolato fondente",
+   "voci": [
+    {
+     "nome": "Pizza al cioccolato fondente",
+     "nome_en": "Pizza, chocolate fondue",
+     "grammi": 350.0,
+     "voce_db": "Pizza con pomodoro",
+     "kcal": 868.0
+    }
+   ],
+   "totale_kcal": 868.0
+  },
+  {
+   "cartella": "benchmark",
+   "foto": "gngfgnfgnn.jpg",
+   "cosa": "zuppa di fagioli con crostini",
+   "secondi": 3.7,
+   "token": 168,
+   "esito": "approssimata",
+   "nome_ok": true,
+   "kcal_ok": false,
+   "osservazioni": "Minestra in teglia rotonda nera con manici, contenente fagioli borlotti, salsa cremosa arancione, pezzi di verdure (peperoni, carote, foglie di basilico), calda. Il contenitore è una teglia rotonda con manici rosse. Il numero di pezzi non è visibile, ma è una porzione singola.",
+   "piatto": "Minestra di fagioli borlotti",
+   "voci": [
+    {
+     "nome": "Minestra di fagioli borlotti",
+     "nome_en": "Borlotti beans soup",
+     "grammi": 450.0,
+     "voce_db": "Soup, bean",
+     "kcal": 301.5
+    }
+   ],
+   "totale_kcal": 301.5
+  },
+  {
+   "cartella": "benchmark",
+   "foto": "gwsvs.jpg",
+   "cosa": "8 dolcetti natalizi ricoperti di zucchero",
+   "secondi": 3.9,
+   "token": 179,
+   "esito": "sbagliata",
+   "nome_ok": true,
+   "kcal_ok": false,
+   "osservazioni": "Sono bocconcini dolci, rotondi, coperti di zucchero a velo, con una crema color crema all'interno e una sfumatura rossa esterna. Sono presenti in una ciotola bianca decorata, con foglioline di menta come decorazione. Il numero di pezzi è di 9 (8 interi + 1 tagliato a metà per mostrare la crema all'interno).",
+   "piatto": "Bocconcini dolci in ciotola",
+   "voci": [
+    {
+     "nome": "Bocconcini dolci",
+     "nome_en": "Dessert balls, coated with sugar",
+     "grammi": 250.0,
+     "voce_db": "Dessert sauce",
+     "kcal": 375.0
+    }
+   ],
+   "totale_kcal": 375.0
+  },
+  {
+   "cartella": "benchmark",
+   "foto": "rgrsgsg.jpg",
+   "cosa": "patate arrosto",
+   "secondi": 4.5,
+   "token": 211,
+   "esito": "approssimata",
+   "nome_ok": true,
+   "kcal_ok": false,
+   "osservazioni": "Piatto in ciotola bianca con bordo nero. Sul tavolo di legno. Il piatto contiene piccoli pezzi di patate, dorati e croccanti, cotti a fiamma alta (fritte o saltate), con foglie di erbe aromatiche (probabilmente prezzemolo o erba lucente) sparpaggiate sopra. Il numero di pezzi è alto, ma non è possibile determinare il totale esatto. La cottura è fritta o saltata, non cruda o al forno. Il contenitore è una ciotola.",
+   "piatto": "Patate fritte con erbe aromatiche",
+   "voci": [
+    {
+     "nome": "Patate, fritte con erbe aromatiche",
+     "nome_en": "Potatoes, fried with herbs",
+     "grammi": 400.0,
+     "voce_db": "Patate, fritte",
+     "kcal": 768.0
+    }
+   ],
+   "totale_kcal": 768.0
+  },
+  {
+   "cartella": "benchmark",
+   "foto": "sdvwvwv.jpg",
+   "cosa": "cheeseburger",
+   "secondi": 3.8,
+   "token": 170,
+   "esito": "giusta",
+   "nome_ok": true,
+   "kcal_ok": true,
+   "osservazioni": "Un hamburger completo in una confezione aperta, con panino intero, carne, formaggio, lattuga, pomodoro, cipolla viola, maionese e condimento bianco (probabilmente tartufo o mostarda). Il hamburger è singolo, intero, cotto, con tutti gli ingredienti distinti visibili. Il contenitore è un foglio di carta o carta da forno sotto il hamburger.",
+   "piatto": "Hamburger, piatto unico con condimenti e contorni integrati.",
+   "voci": [
+    {
+     "nome": "Hamburger",
+     "nome_en": "Hamburger, complete",
+     "grammi": 250.0,
+     "voce_db": "Hamburger, fast food",
+     "kcal": 627.5
+    }
+   ],
+   "totale_kcal": 627.5
+  },
+  {
+   "cartella": "benchmark",
+   "foto": "tjybv.jpg",
+   "cosa": "pizza alle verdure intera",
+   "secondi": 4.2,
+   "token": 193,
+   "esito": "approssimata",
+   "nome_ok": true,
+   "kcal_ok": false,
+   "osservazioni": "Pizza rotonda tagliata in 8 pezzi, con impasto leggermente dorato, coperta da salsa rossa, mozzarella grattugiata, verdure (melanzane, peperoni, zucchine), cipolle rosse, basilico fresco, e spezie. Servita in una teglia rossa. Il numero di pezzi e le verdure tagliate in strisce sono chiaramente visibili.",
+   "piatto": "Pizza con verdure (melanzane, peperoni, zucchine, cipolle rosse) e basilico, tagliata in 8 pezzi.",
+   "voci": [
+    {
+     "nome": "Pizza",
+     "nome_en": "Pizza, vegetable toppings",
+     "grammi": 450.0,
+     "voce_db": "Topping from vegetable pizza",
+     "kcal": 1111.5
+    }
+   ],
+   "totale_kcal": 1111.5
+  },
+  {
+   "cartella": "benchmark",
+   "foto": "ykyk.jpg",
+   "cosa": "pizza margherita",
+   "secondi": 3.1,
+   "token": 149,
+   "esito": "giusta",
+   "nome_ok": true,
+   "kcal_ok": true,
+   "osservazioni": "Una pizza intera, tagliata in 4 pezzi, con sfumatura di mozzarella, salsa rossa e foglie di basilico fresco. La crosta è dorata e leggermente carbonizzata in alcune zone. Il contenitore è un piatto bianco.",
+   "piatto": "Pizza margherita: pizza con mozzarella, salsa di pomodoro e basilico, crosta leggermente carbonizzata.",
+   "voci": [
+    {
+     "nome": "Pizza",
+     "nome_en": "Pizza, margherita",
+     "grammi": 350.0,
+     "voce_db": "Pizza Napoletana Margherita STG",
+     "kcal": 822.5
+    }
+   ],
+   "totale_kcal": 822.5
+  },
+  {
+   "cartella": "benchmark",
+   "foto": "yukug.jpg",
+   "cosa": "pizza quattro stagioni",
+   "secondi": 3.0,
+   "token": 130,
+   "esito": "giusta",
+   "nome_ok": true,
+   "kcal_ok": true,
+   "osservazioni": "Una pizza intera, cotta, con salsa di pomodoro, mozzarella, funghi, olive nere e altri ingredienti, su una teglia verde. Il numero di pezzi non è visibile, ma è una porzione singola.",
+   "piatto": "Pizza con funghi e olive",
+   "voci": [
+    {
+     "nome": "Pizza",
+     "nome_en": "Pizza, with tomato sauce, mozzarella, mushrooms, olives, and cheese",
+     "grammi": 350.0,
+     "voce_db": "Pizza con pomodoro e mozzarella",
+     "kcal": 892.5
+    }
+   ],
+   "totale_kcal": 892.5
+  },
+  {
+   "cartella": "Foto benchmark",
+   "foto": "323rwefqe.webp",
+   "cosa": "fette di zucca al forno",
+   "secondi": 4.3,
+   "token": 214,
+   "esito": "giusta",
+   "nome_ok": true,
+   "kcal_ok": true,
+   "osservazioni": "Sul piatto ci sono fettine di zucca arrosto, tagliate a cerchio, con crosta dorata e croccante. A fianco c'è un panino (probabilmente di pane integrale o whole wheat, con farcia non visibile). La zucca è cotta, forse saltata o lessata, con foglie di salvia o timo come spezie. Il contenitore è un piatto bianco. Il numero di pezzi di zucca è circa 5-6.",
+   "piatto": "Minestra di zucca o zuppe di verdure con zucca arrosto, servita con un panino.",
+   "voci": [
+    {
+     "nome": "Zuppe di verdure, minestra di zucca",
+     "nome_en": "Vegetable soup, pumpkin minestrone",
+     "grammi": 250.0,
+     "voce_db": "Vegetables as ingredient in soups",
+     "kcal": 125.0
+    }
+   ],
+   "totale_kcal": 125.0
+  },
+  {
+   "cartella": "Foto benchmark",
+   "foto": "cgjk.webp",
+   "cosa": "trofie al pesto",
+   "secondi": 3.2,
+   "token": 156,
+   "esito": "giusta",
+   "nome_ok": true,
+   "kcal_ok": true,
+   "osservazioni": "Penne rigate (pasta a noda) cotta al dente, condita con una generosa quantità di pesto al basilico, con semi di sesamo tostati. Il piatto è servito in un piatto bianco con decorazioni, con una forchetta dorata a fianco. La cottura sembra perfetta, senza troppo grasso in eccesso.",
+   "piatto": "Penne al pesto",
+   "voci": [
+    {
+     "nome": "Penne al pesto",
+     "nome_en": "Penne, with pesto sauce",
+     "grammi": 350.0,
+     "voce_db": "Pasta al pesto alla genovese",
+     "kcal": 612.5
+    }
+   ],
+   "totale_kcal": 612.5
+  },
+  {
+   "cartella": "Foto benchmark",
+   "foto": "cyl.webp",
+   "cosa": "spaghetti alla carbonara",
+   "secondi": 2.9,
+   "token": 124,
+   "esito": "giusta",
+   "nome_ok": true,
+   "kcal_ok": true,
+   "osservazioni": "Piatti di spaghetti con salsa gialla (carbonara) e bacon cotto in pezzi. Il contenitore è un piatto bianco. Il numero di spaghetti e di bacon è tale da formare un piatto singolo.",
+   "piatto": "Spaghetti alla carbonara in un piatto",
+   "voci": [
+    {
+     "nome": "Spaghetti carbonara",
+     "nome_en": "Pasta, spaghetti with carbonara sauce",
+     "grammi": 350.0,
+     "voce_db": "Pasta alla carbonara",
+     "kcal": 857.5
+    }
+   ],
+   "totale_kcal": 857.5
+  },
+  {
+   "cartella": "Foto benchmark",
+   "foto": "dgsfb.webp",
+   "cosa": "panino di focaccia con mozzarella, pomodoro, rucola e pesto",
+   "secondi": 3.0,
+   "token": 146,
+   "esito": "giusta",
+   "nome_ok": true,
+   "kcal_ok": true,
+   "osservazioni": "Due panini tagliati a metà, con farina integrale, ripieni di rucola, pomodoro, pesto e formaggio, su un piatto bianco.",
+   "piatto": "Sandwich con farina integrale, rucola, pomodoro, pesto e formaggio",
+   "voci": [
+    {
+     "nome": "Sandwich, panini con farina integrale",
+     "nome_en": "Bread, sandwich with whole wheat, panini with arugula, tomato, pesto, cheese",
+     "grammi": 300.0,
+     "voce_db": "Wheat bread as ingredient in sandwiches",
+     "kcal": 792.0
+    }
+   ],
+   "totale_kcal": 792.0
+  },
+  {
+   "cartella": "Foto benchmark",
+   "foto": "download.webp",
+   "cosa": "eba (o fufu) con zuppa egusi",
+   "secondi": 4.1,
+   "token": 203,
+   "esito": "sbagliata",
+   "nome_ok": true,
+   "kcal_ok": false,
+   "osservazioni": "Due polpette di fufu (pulpe di mais) su un piatto, accompagnate da una salsa rossa densa e una salsa più leggera, probabilmente una salsa di pesce o di verdure. Le polpette sono tonde e compresse, la salsa rossa è densa e cremosa, la salsa leggera è più sospesa. Il contenitore è un piatto nero. Il numero di pezzi di fufu è 2.",
+   "piatto": "Fufu con sauce (piatto tradizionale africano, tipicamente con pesce o carne)",
+   "voci": [
+    {
+     "nome": "Pulpe di mais, fufu con sauce",
+     "nome_en": "Cornmeal dough, fufu with sauce",
+     "grammi": 450.0,
+     "voce_db": "Mais",
+     "kcal": 1606.5
+    }
+   ],
+   "totale_kcal": 1606.5
+  },
+  {
+   "cartella": "Foto benchmark",
+   "foto": "dtnhdf.webp",
+   "cosa": "12 lumache alla bourguignonne",
+   "secondi": 3.6,
+   "token": 174,
+   "esito": "sbagliata",
+   "nome_ok": false,
+   "kcal_ok": false,
+   "osservazioni": "In una teglia metallica, gamberi in crostacei (con guscio) coti, con salsa verde aromatizzata (probabilmente pesto o salsa al prezzemolo e erbe aromatiche), cotta in padella. Numero di pezzi: 12-14 gamberi. Il contenitore è una teglia da cucina.",
+   "piatto": "Gamberi in crostacei con salsa verde, serviti in teglia.",
+   "voci": [
+    {
+     "nome": "Gamberi in crostacei, con salsa verde",
+     "nome_en": "Shrimp, cooked, with green herb sauce",
+     "grammi": 450.0,
+     "voce_db": "Shrimp with lobster sauce",
+     "kcal": 679.5
+    }
+   ],
+   "totale_kcal": 679.5
+  },
+  {
+   "cartella": "Foto benchmark",
+   "foto": "faed.webp",
+   "cosa": "fetta di ciambellone con cioccolato",
+   "secondi": 4.0,
+   "token": 185,
+   "esito": "giusta",
+   "nome_ok": true,
+   "kcal_ok": true,
+   "osservazioni": "Una fetta di torta al cioccolato, con impasto lievitato, ripieno di cioccolato fondente, cotta e polverizzata di zucchero a velo, su un piatto blu. Sul tavolo, in secondo piano, c'è una torta intera dello stesso tipo, polverizzata di zucchero a velo, e alcuni pezzi di cioccolato fondente. Il pezzo principale è unico, sulla porzione centrale del piatto.",
+   "piatto": "Torta al cioccolato",
+   "voci": [
+    {
+     "nome": "Torta al cioccolato",
+     "nome_en": "Cake, chocolate",
+     "grammi": 120.0,
+     "voce_db": "Cake, torte",
+     "kcal": 289.2
+    }
+   ],
+   "totale_kcal": 289.2
+  },
+  {
+   "cartella": "Foto benchmark",
+   "foto": "farfallesalmoneepanna.webp",
+   "cosa": "farfalle al salmone e panna",
+   "secondi": 3.4,
+   "token": 167,
+   "esito": "approssimata",
+   "nome_ok": false,
+   "kcal_ok": true,
+   "osservazioni": "Piatto di pasta (penne) con salsa bianca cremosa, crostini di pancetta o pancetta affumicata, crostini di pesce (pesce spada o tonno), spezie (pepe nero), servito in un piatto viola. Ciotola grande di minestra o zuppa, circa 450-600 g.",
+   "piatto": "Penne alla carbonara con crostini di pesce e pancetta affumicata",
+   "voci": [
+    {
+     "nome": "Penne alla carbonara",
+     "nome_en": "Penne, carbonara",
+     "grammi": 300.0,
+     "voce_db": "Pasta alla carbonara",
+     "kcal": 735.0
+    }
+   ],
+   "totale_kcal": 735.0
+  },
+  {
+   "cartella": "Foto benchmark",
+   "foto": "fkugk.webp",
+   "cosa": "3 zeppole di San Giuseppe",
+   "secondi": 3.2,
+   "token": 156,
+   "esito": "approssimata",
+   "nome_ok": true,
+   "kcal_ok": false,
+   "osservazioni": "Tre pasticcini dolci, cotti, con crema bianca e lampani rossi, posizionati su un piatto bianco. Il pasticcino ha una forma rotonda, leggermente sfumata, con la crema centrata e un lampano sulla crema.",
+   "piatto": "Pasticcini dolci con crema e lampani su piatto",
+   "voci": [
+    {
+     "nome": "Pasticcini con crema e lampani",
+     "nome_en": "Pastry, pastries with cream and blueberries",
+     "grammi": 200.0,
+     "voce_db": "Pastry, puff",
+     "kcal": 1116.0
+    }
+   ],
+   "totale_kcal": 1116.0
+  },
+  {
+   "cartella": "Foto benchmark",
+   "foto": "gjmfh.webp",
+   "cosa": "struffoli",
+   "secondi": 3.7,
+   "token": 181,
+   "esito": "sbagliata",
+   "nome_ok": false,
+   "kcal_ok": false,
+   "osservazioni": "Un piatto con una piramide di bignè dolci, cotti, dorati, ricoperti da glassa e spezie colorate, con un bastoncino a striscia. Il contenitore è un piatto bianco con bordo azzurro. Il numero di pezzi è molto alto, difficilmente contabili, ma la porzione visibile è una piramide intera.",
+   "piatto": "Bignè dolci in piramide con glassa e spezie",
+   "voci": [
+    {
+     "nome": "Bignè con glassa e spezie",
+     "nome_en": "Doughnut holes, filled with cream and topped with icing and sprinkles",
+     "grammi": 300.0,
+     "voce_db": "Doughnut holes",
+     "kcal": 1278.0
+    }
+   ],
+   "totale_kcal": 1278.0
+  },
+  {
+   "cartella": "Foto benchmark",
+   "foto": "iiv.webp",
+   "cosa": "spaghetti all'amatriciana",
+   "secondi": 2.8,
+   "token": 133,
+   "esito": "approssimata",
+   "nome_ok": false,
+   "kcal_ok": true,
+   "osservazioni": "Spaghetti con salsa di pancetta e pomodoro, grattugiato di formaggio, in una ciotola bianca. Cucinato, 1 porzione.",
+   "piatto": "Spaghetti alla carbonara: spaghetti con salsa di pancetta e uova, grattugiato di formaggio, condita con pomodoro.",
+   "voci": [
+    {
+     "nome": "Spaghetti alla carbonara",
+     "nome_en": "Pasta, spaghetti, carbonara",
+     "grammi": 350.0,
+     "voce_db": "Pasta alla carbonara",
+     "kcal": 857.5
+    }
+   ],
+   "totale_kcal": 857.5
+  },
+  {
+   "cartella": "Foto benchmark",
+   "foto": "OIP.webp",
+   "cosa": "cous cous con carne e verdure, piatto grande",
+   "secondi": 3.9,
+   "token": 188,
+   "esito": "approssimata",
+   "nome_ok": true,
+   "kcal_ok": false,
+   "osservazioni": "Cuscus in una teglia, coperto da verdure (carote, cavolfiore, peperoni, melanzane) e legumi (fave, ceci). La cottura è al forno o a vapore, con un aspetto croccante per il cuscus e un ripieno di legumi e verdure cotti. Il contenitore è una teglia rossa. Il numero di pezzi non è chiaro, ma è una porzione singola.",
+   "piatto": "Cuscus con verdure e legumi",
+   "voci": [
+    {
+     "nome": "Cuscus con verdure e legumi",
+     "nome_en": "Couscous, with vegetables and chickpeas",
+     "grammi": 500.0,
+     "voce_db": "Couscous, cotto",
+     "kcal": 895.0
+    }
+   ],
+   "totale_kcal": 895.0
+  },
+  {
+   "cartella": "Foto benchmark",
+   "foto": "sfymfy.webp",
+   "cosa": "4 pannocchie grigliate e burro",
+   "secondi": 3.4,
+   "token": 158,
+   "esito": "approssimata",
+   "nome_ok": true,
+   "kcal_ok": false,
+   "osservazioni": "Quattro ears of corn grigliati, ciascuno con spine, su un taglio di legno. Accanto una ciotola piccola con una salsa bianca (probabilmente burro o crema di burro). La cottura è grigliata, i cornelli sono dorati e carbonizzati in alcune parti. Il contenitore è un taglio di legno.",
+   "piatto": "Corn on the cob, grilled",
+   "voci": [
+    {
+     "nome": "Corn on the cob, grilled",
+     "nome_en": "Corn on the cob, grilled",
+     "grammi": 400.0,
+     "voce_db": "Corn, sweet, white, frozen, kernels on cob, cooked, boiled, drained, with salt",
+     "kcal": 376.0
+    }
+   ],
+   "totale_kcal": 376.0
+  },
+  {
+   "cartella": "Foto benchmark",
+   "foto": "tuk.webp",
+   "cosa": "insalata di riso con tonno",
+   "secondi": 3.6,
+   "token": 175,
+   "esito": "approssimata",
+   "nome_ok": true,
+   "kcal_ok": false,
+   "osservazioni": "Un piatto di riso a piatto, con tonno in pezzetti, olive nere e verdi, peperoni rossi e gialli, in una ciotola bianca. Il riso è a grano medio, cotto al dente, il tonno è in pezzetti piccoli, le verdure sono tagliate a cubetti. Il contenitore è una ciotola bianca.",
+   "piatto": "Insalata di riso con tonno e verdure",
+   "voci": [
+    {
+     "nome": "Insalata di riso con tonno e verdure",
+     "nome_en": "Rice salad with tuna and vegetables",
+     "grammi": 350.0,
+     "voce_db": "Macaroni or pasta salad with tuna",
+     "kcal": 700.0
+    }
+   ],
+   "totale_kcal": 700.0
+  },
+  {
+   "cartella": "Foto benchmark",
+   "foto": "tuxzfyf.webp",
+   "cosa": "pelmeni con panna acida",
+   "secondi": 3.2,
+   "token": 155,
+   "esito": "sbagliata",
+   "nome_ok": true,
+   "kcal_ok": false,
+   "osservazioni": "Piatto di gnocchi o dumpling in brodo, con una generosa porzione di crema acidula al centro, decorati con prezzemolo fresco. Il brodo è chiaro e copre i gnocchi. Il contenitore è una ciotola bianca. Il numero di gnocchi è circa 12-15.",
+   "piatto": "Dumplings in broth with sour cream",
+   "voci": [
+    {
+     "nome": "Dumplings in broth with sour cream",
+     "nome_en": "Dumplings, soup, with sour cream",
+     "grammi": 450.0,
+     "voce_db": "Soup, broth",
+     "kcal": 27.0
+    }
+   ],
+   "totale_kcal": 27.0
+  },
+  {
+   "cartella": "Foto benchmark",
+   "foto": "yil,f.webp",
+   "cosa": "fetta di cheesecake ai lamponi",
+   "secondi": 2.8,
+   "token": 135,
+   "esito": "giusta",
+   "nome_ok": true,
+   "kcal_ok": true,
+   "osservazioni": "Una fetta di torta di ricotta con crema bianca e fragole fresche. La torta ha una base croccante, una crema bianca densa e fragole rosse fresche sulla crema.",
+   "piatto": "Torta di ricotta con crema chantilly e fragole",
+   "voci": [
+    {
+     "nome": "Torta di ricotta con crema chantilly e fragole",
+     "nome_en": "Cheesecake with whipped cream and strawberries",
+     "grammi": 150.0,
+     "voce_db": "Cheesecake, plain",
+     "kcal": 598.5
+    }
+   ],
+   "totale_kcal": 598.5
+  },
+  {
+   "cartella": "Foto benchmark",
+   "foto": "ztj.webp",
+   "cosa": "ramen con maiale e uova",
+   "secondi": 3.9,
+   "token": 191,
+   "esito": "approssimata",
+   "nome_ok": true,
+   "kcal_ok": false,
+   "osservazioni": "Piatto in ciotola: ramen giapponese, con pasta a spago, salsa cremosa, due pezzi di carne (probabilmente maiale), due uova sode tagliate a metà, cipolle verdi tritate, tutto in un brodo denso. Il contenitore è una ciotola di ceramica con decorazioni decorative. Il numero di pezzi distinti è 1 (una porzione intera di ramen).",
+   "piatto": "Ramen giapponese in ciotola con pasta, carne, uova e verdure",
+   "voci": [
+    {
+     "nome": "Ramen",
+     "nome_en": "Ramen, bowl with noodles, pork, egg, green onions",
+     "grammi": 350.0,
+     "voce_db": "Ramen bowl with meat and egg",
+     "kcal": 444.5
+    }
+   ],
+   "totale_kcal": 444.5
+  },
+  {
+   "cartella": "senza_cibo",
+   "foto": "paesaggio.jpg",
+   "cosa": "paesaggio, nessun cibo",
+   "secondi": 1.7,
+   "token": 81,
+   "esito": "giusta",
+   "nome_ok": true,
+   "kcal_ok": true,
+   "osservazioni": "Nella foto non c'è nessun cibo. Sono presenti tre immagini di paesaggi: una spiaggia, una ramaglia di fiori, una montagna e un lago. Nessuna porzione di cibo è visibile.",
+   "piatto": "piatto vuoto",
+   "voci": [],
+   "totale_kcal": 0.0
+  },
+  {
+   "cartella": "senza_cibo",
+   "foto": "sfondo.jpg",
+   "cosa": "sfondo di Windows, nessun cibo",
+   "secondi": 1.4,
+   "token": 53,
+   "esito": "giusta",
+   "nome_ok": true,
+   "kcal_ok": true,
+   "osservazioni": "Nella foto non c'è alcun cibo. Sono presenti solo colori e luci, senza elementi alimentari.",
+   "piatto": "piatto vuoto",
+   "voci": [],
+   "totale_kcal": 0.0
+  }
+ ]
+}

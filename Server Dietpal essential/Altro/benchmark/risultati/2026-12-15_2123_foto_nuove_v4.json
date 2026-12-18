@@ -1,0 +1,1976 @@
+[
+ {
+  "cartella": "Foto benchmark",
+  "foto": "323rwefqe.webp",
+  "finto": false,
+  "modello": "qwen3-vl:8b-instruct",
+  "secondi": 17.5,
+  "piatto": "fette di zucca arrostita",
+  "alimenti": [
+   {
+    "nome": "fette di zucca arrostita",
+    "nome_en": "roasted squash slices",
+    "grammi": 350.0,
+    "confidenza": 0.95,
+    "alimento": {
+     "fonte": "crea",
+     "codice": "005330",
+     "nome": "Fiori di zucca, freschi",
+     "nome_en": "Squash Flowers, fresh",
+     "categoria": "Verdure e ortaggi",
+     "somiglianza": 0.856,
+     "per_100g": {
+      "kcal": 18.0,
+      "proteine": 1.7,
+      "carboidrati": 0.5,
+      "grassi": 0.4,
+      "fibre": 2.8,
+      "zuccheri": 0.5,
+      "sodio_mg": null
+     }
+    },
+    "valori": {
+     "kcal": 63.0,
+     "proteine": 6.0,
+     "carboidrati": 1.8,
+     "grassi": 1.4,
+     "fibre": 9.8,
+     "zuccheri": 1.8,
+     "sodio_mg": null
+    },
+    "alternative": [
+     {
+      "fonte": "crea",
+      "codice": "005720",
+      "nome": "Zucca gialla, fresca",
+      "nome_en": "Squash, fresh",
+      "categoria": "Verdure e ortaggi",
+      "somiglianza": 0.844,
+      "per_100g": {
+       "kcal": 29.0,
+       "proteine": 1.1,
+       "carboidrati": 3.5,
+       "grassi": 0.1,
+       "fibre": 5.5,
+       "zuccheri": 2.5,
+       "sodio_mg": null
+      },
+      "valori": {
+       "kcal": 101.5,
+       "proteine": 3.9,
+       "carboidrati": 12.2,
+       "grassi": 0.3,
+       "fibre": 19.2,
+       "zuccheri": 8.8,
+       "sodio_mg": null
+      }
+     },
+     {
+      "fonte": "crea",
+      "codice": "005735",
+      "nome": "Zucchine, cotte, bollite",
+      "nome_en": "Zucchini Squash, boiled in distilled water, no salt, drained",
+      "categoria": "Verdure e ortaggi",
+      "somiglianza": 0.851,
+      "per_100g": {
+       "kcal": 30.0,
+       "proteine": 3.2,
+       "carboidrati": 3.4,
+       "grassi": 0.2,
+       "fibre": 1.3,
+       "zuccheri": 3.2,
+       "sodio_mg": null
+      },
+      "valori": {
+       "kcal": 105.0,
+       "proteine": 11.2,
+       "carboidrati": 11.9,
+       "grassi": 0.7,
+       "fibre": 4.5,
+       "zuccheri": 11.2,
+       "sodio_mg": null
+      }
+     }
+    ]
+   },
+   {
+    "nome": "panino con formaggio",
+    "nome_en": "bread with cheese",
+    "grammi": 150.0,
+    "confidenza": 0.9,
+    "alimento": {
+     "fonte": "crea",
+     "codice": "119060",
+     "nome": "Panino, fast food",
+     "nome_en": "Bread, fast food preparation",
+     "categoria": "Fast-food a base di carne",
+     "somiglianza": 0.868,
+     "per_100g": {
+      "kcal": 248.0,
+      "proteine": 10.1,
+      "carboidrati": 47.0,
+      "grassi": 3.0,
+      "fibre": 2.0,
+      "zuccheri": 7.5,
+      "sodio_mg": null
+     }
+    },
+    "valori": {
+     "kcal": 372.0,
+     "proteine": 15.2,
+     "carboidrati": 70.5,
+     "grassi": 4.5,
+     "fibre": 3.0,
+     "zuccheri": 11.2,
+     "sodio_mg": null
+    },
+    "alternative": [
+     {
+      "fonte": "crea",
+      "codice": "000580",
+      "nome": "Panini al latte",
+      "nome_en": "Bread rolls, with milk",
+      "categoria": "Cereali e derivati",
+      "somiglianza": 0.879,
+      "per_100g": {
+       "kcal": 298.0,
+       "proteine": 9.0,
+       "carboidrati": 48.1,
+       "grassi": 8.7,
+       "fibre": 1.9,
+       "zuccheri": 2.7,
+       "sodio_mg": 460.0
+      },
+      "valori": {
+       "kcal": 447.0,
+       "proteine": 13.5,
+       "carboidrati": 72.2,
+       "grassi": 13.1,
+       "fibre": 2.9,
+       "zuccheri": 4.0,
+       "sodio_mg": 690.0
+      }
+     },
+     {
+      "fonte": "crea",
+      "codice": "119070",
+      "nome": "Panino con hamburger piccolo, fast food",
+      "nome_en": "Bread and small hamburger, fast food preparation",
+      "categoria": "Fast-food a base di carne",
+      "somiglianza": 0.871,
+      "per_100g": {
+       "kcal": 254.0,
+       "proteine": 15.6,
+       "carboidrati": 29.0,
+       "grassi": 8.9,
+       "fibre": 1.2,
+       "zuccheri": 4.7,
+       "sodio_mg": null
+      },
+      "valori": {
+       "kcal": 381.0,
+       "proteine": 23.4,
+       "carboidrati": 43.5,
+       "grassi": 13.3,
+       "fibre": 1.8,
+       "zuccheri": 7.0,
+       "sodio_mg": null
+      }
+     }
+    ]
+   }
+  ],
+  "totale": {
+   "kcal": 435.0,
+   "proteine": 21.2,
+   "carboidrati": 72.3,
+   "grassi": 5.9,
+   "fibre": 12.8,
+   "zuccheri": 13.0,
+   "sodio_mg": 0.0
+  },
+  "avvisi": []
+ },
+ {
+  "cartella": "Foto benchmark",
+  "foto": "cgjk.webp",
+  "finto": false,
+  "modello": "qwen3-vl:8b-instruct",
+  "secondi": 2.8,
+  "piatto": "pasta con pesto",
+  "alimenti": [
+   {
+    "nome": "pasta con pesto",
+    "nome_en": "pasta with pesto",
+    "grammi": 300.0,
+    "confidenza": 0.95,
+    "alimento": {
+     "fonte": "crea",
+     "codice": "PC0018",
+     "nome": "Pasta al pesto alla genovese",
+     "nome_en": "Pasta with pesto sauce",
+     "categoria": "Ricette Italiane",
+     "somiglianza": 0.918,
+     "per_100g": {
+      "kcal": 175.0,
+      "proteine": 6.7,
+      "carboidrati": 21.4,
+      "grassi": 7.2,
+      "fibre": 1.5,
+      "zuccheri": 1.5,
+      "sodio_mg": 131.0
+     }
+    },
+    "valori": {
+     "kcal": 525.0,
+     "proteine": 20.1,
+     "carboidrati": 64.2,
+     "grassi": 21.6,
+     "fibre": 4.5,
+     "zuccheri": 4.5,
+     "sodio_mg": 393.0
+    },
+    "alternative": [
+     {
+      "fonte": "crea",
+      "codice": "PC0038",
+      "nome": "Pasta alle vongole",
+      "nome_en": "Pasta with clams",
+      "categoria": "Ricette Italiane",
+      "somiglianza": 0.891,
+      "per_100g": {
+       "kcal": 157.0,
+       "proteine": 6.7,
+       "carboidrati": 28.3,
+       "grassi": 2.4,
+       "fibre": 1.3,
+       "zuccheri": 0.8,
+       "sodio_mg": 430.0
+      },
+      "valori": {
+       "kcal": 471.0,
+       "proteine": 20.1,
+       "carboidrati": 84.9,
+       "grassi": 7.2,
+       "fibre": 3.9,
+       "zuccheri": 2.4,
+       "sodio_mg": 1290.0
+      }
+     },
+     {
+      "fonte": "usda_fndds",
+      "codice": "2708357",
+      "nome": "Pasta, cooked",
+      "nome_en": "Pasta, cooked",
+      "categoria": "Pasta, noodles, cooked grains",
+      "somiglianza": 0.877,
+      "per_100g": {
+       "kcal": 157.0,
+       "proteine": 5.76,
+       "carboidrati": 30.68,
+       "grassi": 0.92,
+       "fibre": 1.8,
+       "zuccheri": 0.56,
+       "sodio_mg": 232.0
+      },
+      "valori": {
+       "kcal": 471.0,
+       "proteine": 17.3,
+       "carboidrati": 92.0,
+       "grassi": 2.8,
+       "fibre": 5.4,
+       "zuccheri": 1.7,
+       "sodio_mg": 696.0
+      }
+     }
+    ]
+   }
+  ],
+  "totale": {
+   "kcal": 525.0,
+   "proteine": 20.1,
+   "carboidrati": 64.2,
+   "grassi": 21.6,
+   "fibre": 4.5,
+   "zuccheri": 4.5,
+   "sodio_mg": 393.0
+  },
+  "avvisi": []
+ },
+ {
+  "cartella": "Foto benchmark",
+  "foto": "cyl.webp",
+  "finto": false,
+  "modello": "qwen3-vl:8b-instruct",
+  "secondi": 3.0,
+  "piatto": "pasta con uova e pancetta",
+  "alimenti": [
+   {
+    "nome": "pasta con uova e pancetta",
+    "nome_en": "pasta with eggs and bacon",
+    "grammi": 300.0,
+    "confidenza": 0.95,
+    "alimento": {
+     "fonte": "usda_sr",
+     "codice": "168901",
+     "nome": "Pasta, homemade, made with egg, cooked",
+     "nome_en": "Pasta, homemade, made with egg, cooked",
+     "categoria": "Cereal Grains and Pasta",
+     "somiglianza": 0.881,
+     "per_100g": {
+      "kcal": 130.0,
+      "proteine": 5.28,
+      "carboidrati": 23.54,
+      "grassi": 1.74,
+      "fibre": null,
+      "zuccheri": null,
+      "sodio_mg": 83.0
+     }
+    },
+    "valori": {
+     "kcal": 390.0,
+     "proteine": 15.8,
+     "carboidrati": 70.6,
+     "grassi": 5.2,
+     "fibre": null,
+     "zuccheri": null,
+     "sodio_mg": 249.0
+    },
+    "alternative": [
+     {
+      "fonte": "crea",
+      "codice": "000871",
+      "nome": "Pasta all'uovo, secca, cotta, bollita",
+      "nome_en": "Egg pasta, dried, boiled in distilled water, no salt",
+      "categoria": "Cereali e derivati",
+      "somiglianza": 0.877,
+      "per_100g": {
+       "kcal": 123.0,
+       "proteine": 4.6,
+       "carboidrati": 25.5,
+       "grassi": 0.8,
+       "fibre": 1.1,
+       "zuccheri": 0.17,
+       "sodio_mg": 18.0
+      },
+      "valori": {
+       "kcal": 369.0,
+       "proteine": 13.8,
+       "carboidrati": 76.5,
+       "grassi": 2.4,
+       "fibre": 3.3,
+       "zuccheri": 0.5,
+       "sodio_mg": 54.0
+      }
+     },
+     {
+      "fonte": "usda_sr",
+      "codice": "168902",
+      "nome": "Pasta, homemade, made without egg, cooked",
+      "nome_en": "Pasta, homemade, made without egg, cooked",
+      "categoria": "Cereal Grains and Pasta",
+      "somiglianza": 0.854,
+      "per_100g": {
+       "kcal": 124.0,
+       "proteine": 4.37,
+       "carboidrati": 25.12,
+       "grassi": 0.98,
+       "fibre": null,
+       "zuccheri": null,
+       "sodio_mg": 74.0
+      },
+      "valori": {
+       "kcal": 372.0,
+       "proteine": 13.1,
+       "carboidrati": 75.4,
+       "grassi": 2.9,
+       "fibre": null,
+       "zuccheri": null,
+       "sodio_mg": 222.0
+      }
+     }
+    ]
+   }
+  ],
+  "totale": {
+   "kcal": 390.0,
+   "proteine": 15.8,
+   "carboidrati": 70.6,
+   "grassi": 5.2,
+   "fibre": 0.0,
+   "zuccheri": 0.0,
+   "sodio_mg": 249.0
+  },
+  "avvisi": []
+ },
+ {
+  "cartella": "Foto benchmark",
+  "foto": "dgsfb.webp",
+  "finto": false,
+  "modello": "qwen3-vl:8b-instruct",
+  "secondi": 3.3,
+  "piatto": "panino con pomodoro, rucola e formaggio",
+  "alimenti": [
+   {
+    "nome": "panino con pomodoro, rucola e formaggio",
+    "nome_en": "sandwich with tomato, arugula, and cheese",
+    "grammi": 350.0,
+    "confidenza": 0.95,
+    "alimento": {
+     "fonte": "usda_fndds",
+     "codice": "2710778",
+     "nome": "Cheese as ingredient in sandwiches",
+     "nome_en": "Cheese as ingredient in sandwiches",
+     "categoria": "Not included in a food category",
+     "somiglianza": 0.881,
+     "per_100g": {
+      "kcal": 358.0,
+      "proteine": 20.39,
+      "carboidrati": 5.04,
+      "grassi": 28.44,
+      "fibre": 0.0,
+      "zuccheri": 2.79,
+      "sodio_mg": 1010.0
+     }
+    },
+    "valori": {
+     "kcal": 1253.0,
+     "proteine": 71.4,
+     "carboidrati": 17.6,
+     "grassi": 99.5,
+     "fibre": 0.0,
+     "zuccheri": 9.8,
+     "sodio_mg": 3535.0
+    },
+    "alternative": [
+     {
+      "fonte": "usda_fndds",
+      "codice": "2706978",
+      "nome": "Pork sandwich, with cheese",
+      "nome_en": "Pork sandwich, with cheese",
+      "categoria": "Meat and BBQ sandwiches",
+      "somiglianza": 0.877,
+      "per_100g": {
+       "kcal": 246.0,
+       "proteine": 18.14,
+       "carboidrati": 22.32,
+       "grassi": 8.99,
+       "fibre": 1.0,
+       "zuccheri": 2.77,
+       "sodio_mg": 496.0
+      },
+      "valori": {
+       "kcal": 861.0,
+       "proteine": 63.5,
+       "carboidrati": 78.1,
+       "grassi": 31.5,
+       "fibre": 3.5,
+       "zuccheri": 9.7,
+       "sodio_mg": 1736.0
+      }
+     },
+     {
+      "fonte": "usda_fndds",
+      "codice": "2705794",
+      "nome": "Cheese sandwich, NFS",
+      "nome_en": "Cheese sandwich, NFS",
+      "categoria": "Cheese sandwiches",
+      "somiglianza": 0.846,
+      "per_100g": {
+       "kcal": 297.0,
+       "proteine": 12.46,
+       "carboidrati": 31.89,
+       "grassi": 13.29,
+       "fibre": 1.4,
+       "zuccheri": 5.08,
+       "sodio_mg": 853.0
+      },
+      "valori": {
+       "kcal": 1039.5,
+       "proteine": 43.6,
+       "carboidrati": 111.6,
+       "grassi": 46.5,
+       "fibre": 4.9,
+       "zuccheri": 17.8,
+       "sodio_mg": 2985.5
+      }
+     }
+    ]
+   }
+  ],
+  "totale": {
+   "kcal": 1253.0,
+   "proteine": 71.4,
+   "carboidrati": 17.6,
+   "grassi": 99.5,
+   "fibre": 0.0,
+   "zuccheri": 9.8,
+   "sodio_mg": 3535.0
+  },
+  "avvisi": []
+ },
+ {
+  "cartella": "Foto benchmark",
+  "foto": "download.webp",
+  "finto": false,
+  "modello": "qwen3-vl:8b-instruct",
+  "secondi": 4.1,
+  "piatto": "piatto di fagioli con salsa e frittelle di mais",
+  "alimenti": [
+   {
+    "nome": "fagioli con salsa",
+    "nome_en": "beans with sauce",
+    "grammi": 300.0,
+    "confidenza": 0.95,
+    "alimento": {
+     "fonte": "crea",
+     "codice": "004115",
+     "nome": "Fagioli, Borlotti, freschi, cotti, bolliti",
+     "nome_en": "Beans, Borlotti, fresh, boiled in distilled water, no salt, drained",
+     "categoria": "Legumi",
+     "somiglianza": 0.868,
+     "per_100g": {
+      "kcal": 78.0,
+      "proteine": 5.7,
+      "carboidrati": 11.2,
+      "grassi": 0.5,
+      "fibre": 4.2,
+      "zuccheri": 0.5,
+      "sodio_mg": null
+     }
+    },
+    "valori": {
+     "kcal": 234.0,
+     "proteine": 17.1,
+     "carboidrati": 33.6,
+     "grassi": 1.5,
+     "fibre": 12.6,
+     "zuccheri": 1.5,
+     "sodio_mg": null
+    },
+    "alternative": [
+     {
+      "fonte": "crea",
+      "codice": "PC0010",
+      "nome": "Pasta e fagioli",
+      "nome_en": "Pasta and beans",
+      "categoria": "Ricette Italiane",
+      "somiglianza": 0.897,
+      "per_100g": {
+       "kcal": 116.0,
+       "proteine": 4.9,
+       "carboidrati": 12.2,
+       "grassi": 5.1,
+       "fibre": 2.3,
+       "zuccheri": 1.8,
+       "sodio_mg": 564.0
+      },
+      "valori": {
+       "kcal": 348.0,
+       "proteine": 14.7,
+       "carboidrati": 36.6,
+       "grassi": 15.3,
+       "fibre": 6.9,
+       "zuccheri": 5.4,
+       "sodio_mg": 1692.0
+      }
+     },
+     {
+      "fonte": "crea",
+      "codice": "004105",
+      "nome": "Fagioli, cotti, bolliti",
+      "nome_en": "Beans, dried, boiled in distilled water, no salt, drained",
+      "categoria": "Legumi",
+      "somiglianza": 0.876,
+      "per_100g": {
+       "kcal": 117.0,
+       "proteine": 7.9,
+       "carboidrati": 17.0,
+       "grassi": 0.7,
+       "fibre": 7.8,
+       "zuccheri": 1.2,
+       "sodio_mg": null
+      },
+      "valori": {
+       "kcal": 351.0,
+       "proteine": 23.7,
+       "carboidrati": 51.0,
+       "grassi": 2.1,
+       "fibre": 23.4,
+       "zuccheri": 3.6,
+       "sodio_mg": null
+      }
+     }
+    ]
+   },
+   {
+    "nome": "frittelle di mais",
+    "nome_en": "cornmeal dumplings",
+    "grammi": 150.0,
+    "confidenza": 0.9,
+    "alimento": {
+     "fonte": "crea",
+     "codice": "000060",
+     "nome": "Mais",
+     "nome_en": "Sweet corn, grain",
+     "categoria": "Cereali e derivati",
+     "somiglianza": 0.888,
+     "per_100g": {
+      "kcal": 357.0,
+      "proteine": 9.2,
+      "carboidrati": 75.1,
+      "grassi": 3.8,
+      "fibre": 2.0,
+      "zuccheri": 2.5,
+      "sodio_mg": 35.0
+     }
+    },
+    "valori": {
+     "kcal": 535.5,
+     "proteine": 13.8,
+     "carboidrati": 112.7,
+     "grassi": 5.7,
+     "fibre": 3.0,
+     "zuccheri": 3.8,
+     "sodio_mg": 52.5
+    },
+    "alternative": [
+     {
+      "fonte": "crea",
+      "codice": "000300",
+      "nome": "Mais, amido",
+      "nome_en": "Corn, starch",
+      "categoria": "Cereali e derivati",
+      "somiglianza": 0.881,
+      "per_100g": {
+       "kcal": 328.0,
+       "proteine": 0.3,
+       "carboidrati": 87.0,
+       "grassi": 0.0,
+       "fibre": 0.0,
+       "zuccheri": 1.5,
+       "sodio_mg": 0.0
+      },
+      "valori": {
+       "kcal": 492.0,
+       "proteine": 0.5,
+       "carboidrati": 130.5,
+       "grassi": 0.0,
+       "fibre": 0.0,
+       "zuccheri": 2.2,
+       "sodio_mg": 0.0
+      }
+     },
+     {
+      "fonte": "crea",
+      "codice": "000260",
+      "nome": "Farina di mais",
+      "nome_en": "Flour, corn",
+      "categoria": "Cereali e derivati",
+      "somiglianza": 0.905,
+      "per_100g": {
+       "kcal": 341.0,
+       "proteine": 8.7,
+       "carboidrati": 73.5,
+       "grassi": 2.7,
+       "fibre": 3.1,
+       "zuccheri": 1.5,
+       "sodio_mg": 1.0
+      },
+      "valori": {
+       "kcal": 511.5,
+       "proteine": 13.1,
+       "carboidrati": 110.2,
+       "grassi": 4.0,
+       "fibre": 4.7,
+       "zuccheri": 2.2,
+       "sodio_mg": 1.5
+      }
+     }
+    ]
+   }
+  ],
+  "totale": {
+   "kcal": 769.5,
+   "proteine": 30.9,
+   "carboidrati": 146.3,
+   "grassi": 7.2,
+   "fibre": 15.6,
+   "zuccheri": 5.3,
+   "sodio_mg": 52.5
+  },
+  "avvisi": []
+ },
+ {
+  "cartella": "Foto benchmark",
+  "foto": "dtnhdf.webp",
+  "finto": false,
+  "modello": "qwen3-vl:8b-instruct",
+  "secondi": 3.0,
+  "piatto": "cozze con erbe",
+  "alimenti": [
+   {
+    "nome": "cozze con erbe",
+    "nome_en": "snails with herbs",
+    "grammi": 500.0,
+    "confidenza": 0.95,
+    "alimento": {
+     "fonte": "crea",
+     "codice": "109010",
+     "nome": "Lumaca, cruda",
+     "nome_en": "Snail, raw",
+     "categoria": "Carni fresche",
+     "somiglianza": 0.856,
+     "per_100g": {
+      "kcal": 67.0,
+      "proteine": 12.9,
+      "carboidrati": 0.0,
+      "grassi": 1.7,
+      "fibre": 0.0,
+      "zuccheri": 0.0,
+      "sodio_mg": null
+     }
+    },
+    "valori": {
+     "kcal": 335.0,
+     "proteine": 64.5,
+     "carboidrati": 0.0,
+     "grassi": 8.5,
+     "fibre": 0.0,
+     "zuccheri": 0.0,
+     "sodio_mg": null
+    },
+    "alternative": [
+     {
+      "fonte": "crea",
+      "codice": "127120",
+      "nome": "Cozza o mitilo",
+      "nome_en": "Mussel, raw",
+      "categoria": "Prodotti della pesca",
+      "somiglianza": 0.855,
+      "per_100g": {
+       "kcal": 84.0,
+       "proteine": 11.7,
+       "carboidrati": 3.4,
+       "grassi": 2.7,
+       "fibre": 0.0,
+       "zuccheri": 0.3,
+       "sodio_mg": 290.0
+      },
+      "valori": {
+       "kcal": 420.0,
+       "proteine": 58.5,
+       "carboidrati": 17.0,
+       "grassi": 13.5,
+       "fibre": 0.0,
+       "zuccheri": 1.5,
+       "sodio_mg": 1450.0
+      }
+     },
+     {
+      "fonte": "usda_sr",
+      "codice": "167744",
+      "nome": "Mollusks, snail, raw",
+      "nome_en": "Mollusks, snail, raw",
+      "categoria": "Finfish and Shellfish Products",
+      "somiglianza": 0.86,
+      "per_100g": {
+       "kcal": 90.0,
+       "proteine": 16.1,
+       "carboidrati": 2.0,
+       "grassi": 1.4,
+       "fibre": 0.0,
+       "zuccheri": 0.0,
+       "sodio_mg": 70.0
+      },
+      "valori": {
+       "kcal": 450.0,
+       "proteine": 80.5,
+       "carboidrati": 10.0,
+       "grassi": 7.0,
+       "fibre": 0.0,
+       "zuccheri": 0.0,
+       "sodio_mg": 350.0
+      }
+     }
+    ]
+   }
+  ],
+  "totale": {
+   "kcal": 335.0,
+   "proteine": 64.5,
+   "carboidrati": 0.0,
+   "grassi": 8.5,
+   "fibre": 0.0,
+   "zuccheri": 0.0,
+   "sodio_mg": 0.0
+  },
+  "avvisi": []
+ },
+ {
+  "cartella": "Foto benchmark",
+  "foto": "faed.webp",
+  "finto": false,
+  "modello": "qwen3-vl:8b-instruct",
+  "secondi": 9.2,
+  "piatto": "fetta di torta al cioccolato",
+  "alimenti": [
+   {
+    "nome": "fetta di torta al cioccolato",
+    "nome_en": "chocolate cake",
+    "grammi": 120.0,
+    "confidenza": 0.95,
+    "alimento": {
+     "fonte": "usda_fndds",
+     "codice": "2707888",
+     "nome": "Cake, torte",
+     "nome_en": "Cake, torte",
+     "categoria": "Cakes and pies",
+     "somiglianza": 0.86,
+     "per_100g": {
+      "kcal": 241.0,
+      "proteine": 3.28,
+      "carboidrati": 33.86,
+      "grassi": 10.36,
+      "fibre": 0.9,
+      "zuccheri": 19.08,
+      "sodio_mg": 273.0
+     }
+    },
+    "valori": {
+     "kcal": 289.2,
+     "proteine": 3.9,
+     "carboidrati": 40.6,
+     "grassi": 12.4,
+     "fibre": 1.1,
+     "zuccheri": 22.9,
+     "sodio_mg": 327.6
+    },
+    "alternative": [
+     {
+      "fonte": "usda_sr",
+      "codice": "172697",
+      "nome": "Cake, chocolate, prepared from recipe without frosting",
+      "nome_en": "Cake, chocolate, prepared from recipe without frosting",
+      "categoria": "Baked Products",
+      "somiglianza": 0.862,
+      "per_100g": {
+       "kcal": 371.0,
+       "proteine": 5.3,
+       "carboidrati": 53.4,
+       "grassi": 15.1,
+       "fibre": 1.6,
+       "zuccheri": null,
+       "sodio_mg": 315.0
+      },
+      "valori": {
+       "kcal": 445.2,
+       "proteine": 6.4,
+       "carboidrati": 64.1,
+       "grassi": 18.1,
+       "fibre": 1.9,
+       "zuccheri": null,
+       "sodio_mg": 378.0
+      }
+     },
+     {
+      "fonte": "usda_fndds",
+      "codice": "2707873",
+      "nome": "Snack cake, chocolate",
+      "nome_en": "Snack cake, chocolate",
+      "categoria": "Cakes and pies",
+      "somiglianza": 0.879,
+      "per_100g": {
+       "kcal": 399.0,
+       "proteine": 3.63,
+       "carboidrati": 60.31,
+       "grassi": 15.93,
+       "fibre": 3.2,
+       "zuccheri": 37.76,
+       "sodio_mg": 332.0
+      },
+      "valori": {
+       "kcal": 478.8,
+       "proteine": 4.4,
+       "carboidrati": 72.4,
+       "grassi": 19.1,
+       "fibre": 3.8,
+       "zuccheri": 45.3,
+       "sodio_mg": 398.4
+      }
+     }
+    ]
+   }
+  ],
+  "totale": {
+   "kcal": 289.2,
+   "proteine": 3.9,
+   "carboidrati": 40.6,
+   "grassi": 12.4,
+   "fibre": 1.1,
+   "zuccheri": 22.9,
+   "sodio_mg": 327.6
+  },
+  "avvisi": []
+ },
+ {
+  "cartella": "Foto benchmark",
+  "foto": "farfallesalmoneepanna.webp",
+  "finto": false,
+  "modello": "qwen3-vl:8b-instruct",
+  "secondi": 3.1,
+  "piatto": "pasta farfalle con salsa di pesce",
+  "alimenti": [
+   {
+    "nome": "pasta farfalle con salsa di pesce",
+    "nome_en": "pasta with fish sauce",
+    "grammi": 300.0,
+    "confidenza": 0.95,
+    "alimento": {
+     "fonte": "usda_fndds",
+     "codice": "2708828",
+     "nome": "Pasta with sauce, NFS",
+     "nome_en": "Pasta with sauce, NFS",
+     "categoria": "Pasta mixed dishes, excludes macaroni and cheese",
+     "somiglianza": 0.866,
+     "per_100g": {
+      "kcal": 125.0,
+      "proteine": 5.86,
+      "carboidrati": 19.15,
+      "grassi": 2.58,
+      "fibre": 1.6,
+      "zuccheri": 2.44,
+      "sodio_mg": 199.0
+     }
+    },
+    "valori": {
+     "kcal": 375.0,
+     "proteine": 17.6,
+     "carboidrati": 57.5,
+     "grassi": 7.7,
+     "fibre": 4.8,
+     "zuccheri": 7.3,
+     "sodio_mg": 597.0
+    },
+    "alternative": [
+     {
+      "fonte": "crea",
+      "codice": "PC0018",
+      "nome": "Pasta al pesto alla genovese",
+      "nome_en": "Pasta with pesto sauce",
+      "categoria": "Ricette Italiane",
+      "somiglianza": 0.88,
+      "per_100g": {
+       "kcal": 175.0,
+       "proteine": 6.7,
+       "carboidrati": 21.4,
+       "grassi": 7.2,
+       "fibre": 1.5,
+       "zuccheri": 1.5,
+       "sodio_mg": 131.0
+      },
+      "valori": {
+       "kcal": 525.0,
+       "proteine": 20.1,
+       "carboidrati": 64.2,
+       "grassi": 21.6,
+       "fibre": 4.5,
+       "zuccheri": 4.5,
+       "sodio_mg": 393.0
+      }
+     },
+     {
+      "fonte": "usda_fndds",
+      "codice": "2709745",
+      "nome": "Spaghetti sauce",
+      "nome_en": "Spaghetti sauce",
+      "categoria": "Pasta sauces, tomato-based",
+      "somiglianza": 0.873,
+      "per_100g": {
+       "kcal": 51.0,
+       "proteine": 1.41,
+       "carboidrati": 8.05,
+       "grassi": 1.48,
+       "fibre": 1.8,
+       "zuccheri": 5.5,
+       "sodio_mg": 419.0
+      },
+      "valori": {
+       "kcal": 153.0,
+       "proteine": 4.2,
+       "carboidrati": 24.1,
+       "grassi": 4.4,
+       "fibre": 5.4,
+       "zuccheri": 16.5,
+       "sodio_mg": 1257.0
+      }
+     }
+    ]
+   }
+  ],
+  "totale": {
+   "kcal": 375.0,
+   "proteine": 17.6,
+   "carboidrati": 57.5,
+   "grassi": 7.7,
+   "fibre": 4.8,
+   "zuccheri": 7.3,
+   "sodio_mg": 597.0
+  },
+  "avvisi": []
+ },
+ {
+  "cartella": "Foto benchmark",
+  "foto": "fkugk.webp",
+  "finto": false,
+  "modello": "qwen3-vl:8b-instruct",
+  "secondi": 3.1,
+  "piatto": "tre pasticcini con crema e frutta",
+  "alimenti": [
+   {
+    "nome": "tre pasticcini con crema e frutta",
+    "nome_en": "pastries with cream and fruit",
+    "grammi": 300.0,
+    "confidenza": 0.95,
+    "alimento": {
+     "fonte": "crea",
+     "codice": "008930",
+     "nome": "Succo di frutta",
+     "nome_en": "Fruit Juice (apricot and peach)",
+     "categoria": "Frutta",
+     "somiglianza": 0.871,
+     "per_100g": {
+      "kcal": 56.0,
+      "proteine": 0.3,
+      "carboidrati": 14.5,
+      "grassi": 0.1,
+      "fibre": 0.0,
+      "zuccheri": 14.5,
+      "sodio_mg": null
+     }
+    },
+    "valori": {
+     "kcal": 168.0,
+     "proteine": 0.9,
+     "carboidrati": 43.5,
+     "grassi": 0.3,
+     "fibre": 0.0,
+     "zuccheri": 43.5,
+     "sodio_mg": null
+    },
+    "alternative": [
+     {
+      "fonte": "usda_fndds",
+      "codice": "2707807",
+      "nome": "Biscuit with fruit",
+      "nome_en": "Biscuit with fruit",
+      "categoria": "Biscuits, muffins, quick breads",
+      "somiglianza": 0.872,
+      "per_100g": {
+       "kcal": 363.0,
+       "proteine": 6.7,
+       "carboidrati": 46.47,
+       "grassi": 17.05,
+       "fibre": 2.7,
+       "zuccheri": 10.01,
+       "sodio_mg": 884.0
+      },
+      "valori": {
+       "kcal": 1089.0,
+       "proteine": 20.1,
+       "carboidrati": 139.4,
+       "grassi": 51.1,
+       "fibre": 8.1,
+       "zuccheri": 30.0,
+       "sodio_mg": 2652.0
+      }
+     },
+     {
+      "fonte": "crea",
+      "codice": "204010",
+      "nome": "Canditi",
+      "nome_en": "Sweet, candied fruits",
+      "categoria": "Dolci",
+      "somiglianza": 0.856,
+      "per_100g": {
+       "kcal": 292.0,
+       "proteine": 0.5,
+       "carboidrati": 75.0,
+       "grassi": 0.0,
+       "fibre": 4.5,
+       "zuccheri": 75.0,
+       "sodio_mg": null
+      },
+      "valori": {
+       "kcal": 876.0,
+       "proteine": 1.5,
+       "carboidrati": 225.0,
+       "grassi": 0.0,
+       "fibre": 13.5,
+       "zuccheri": 225.0,
+       "sodio_mg": null
+      }
+     }
+    ]
+   }
+  ],
+  "totale": {
+   "kcal": 168.0,
+   "proteine": 0.9,
+   "carboidrati": 43.5,
+   "grassi": 0.3,
+   "fibre": 0.0,
+   "zuccheri": 43.5,
+   "sodio_mg": 0.0
+  },
+  "avvisi": []
+ },
+ {
+  "cartella": "Foto benchmark",
+  "foto": "gjmfh.webp",
+  "finto": false,
+  "modello": "qwen3-vl:8b-instruct",
+  "secondi": 3.9,
+  "piatto": "dolcetto di riso caramellizzato a forma di albero di Natale",
+  "alimenti": [
+   {
+    "nome": "dolcetto di riso caramellizzato a forma di albero di Natale",
+    "nome_en": "caramelized rice dessert shaped like a Christmas tree",
+    "grammi": 500.0,
+    "confidenza": 0.95,
+    "alimento": {
+     "fonte": "crea",
+     "codice": "PC0019",
+     "nome": "Riso al sugo di pomodoro",
+     "nome_en": "Rice boiled with tomato",
+     "categoria": "Ricette Italiane",
+     "somiglianza": 0.861,
+     "per_100g": {
+      "kcal": 90.0,
+      "proteine": 1.7,
+      "carboidrati": 16.5,
+      "grassi": 2.2,
+      "fibre": 0.8,
+      "zuccheri": 1.4,
+      "sodio_mg": 261.0
+     }
+    },
+    "valori": {
+     "kcal": 450.0,
+     "proteine": 8.5,
+     "carboidrati": 82.5,
+     "grassi": 11.0,
+     "fibre": 4.0,
+     "zuccheri": 7.0,
+     "sodio_mg": 1305.0
+    },
+    "alternative": [
+     {
+      "fonte": "crea",
+      "codice": "000105",
+      "nome": "Riso, brillato, cotto, bollito",
+      "nome_en": "Rice polished, boiled in distilled water, no salt, drained",
+      "categoria": "Cereali e derivati",
+      "somiglianza": 0.837,
+      "per_100g": {
+       "kcal": 100.0,
+       "proteine": 2.0,
+       "carboidrati": 24.2,
+       "grassi": 0.1,
+       "fibre": 0.2,
+       "zuccheri": 0.1,
+       "sodio_mg": 1.0
+      },
+      "valori": {
+       "kcal": 500.0,
+       "proteine": 10.0,
+       "carboidrati": 121.0,
+       "grassi": 0.5,
+       "fibre": 1.0,
+       "zuccheri": 0.5,
+       "sodio_mg": 5.0
+      }
+     },
+     {
+      "fonte": "crea",
+      "codice": "000125",
+      "nome": "Riso, parboiled, cotto, bollito",
+      "nome_en": "Parboiled rice, boiled in distilled water, no salt, drained",
+      "categoria": "Cereali e derivati",
+      "somiglianza": 0.836,
+      "per_100g": {
+       "kcal": 97.0,
+       "proteine": 2.1,
+       "carboidrati": 23.3,
+       "grassi": 0.1,
+       "fibre": 0.3,
+       "zuccheri": 0.2,
+       "sodio_mg": 4.0
+      },
+      "valori": {
+       "kcal": 485.0,
+       "proteine": 10.5,
+       "carboidrati": 116.5,
+       "grassi": 0.5,
+       "fibre": 1.5,
+       "zuccheri": 1.0,
+       "sodio_mg": 20.0
+      }
+     }
+    ]
+   }
+  ],
+  "totale": {
+   "kcal": 450.0,
+   "proteine": 8.5,
+   "carboidrati": 82.5,
+   "grassi": 11.0,
+   "fibre": 4.0,
+   "zuccheri": 7.0,
+   "sodio_mg": 1305.0
+  },
+  "avvisi": []
+ },
+ {
+  "cartella": "Foto benchmark",
+  "foto": "iiv.webp",
+  "finto": false,
+  "modello": "qwen3-vl:8b-instruct",
+  "secondi": 3.3,
+  "piatto": "spaghetti con sugo di pomodoro e peperoni",
+  "alimenti": [
+   {
+    "nome": "spaghetti con sugo di pomodoro e peperoni",
+    "nome_en": "spaghetti with tomato sauce and peppers",
+    "grammi": 300.0,
+    "confidenza": 0.95,
+    "alimento": {
+     "fonte": "crea",
+     "codice": "PC0016",
+     "nome": "Pasta al sugo di pomodoro",
+     "nome_en": "Pasta with tomato sauce",
+     "categoria": "Ricette Italiane",
+     "somiglianza": 0.907,
+     "per_100g": {
+      "kcal": 113.0,
+      "proteine": 3.3,
+      "carboidrati": 19.5,
+      "grassi": 2.6,
+      "fibre": 1.6,
+      "zuccheri": 2.2,
+      "sodio_mg": 282.0
+     }
+    },
+    "valori": {
+     "kcal": 339.0,
+     "proteine": 9.9,
+     "carboidrati": 58.5,
+     "grassi": 7.8,
+     "fibre": 4.8,
+     "zuccheri": 6.6,
+     "sodio_mg": 846.0
+    },
+    "alternative": [
+     {
+      "fonte": "crea",
+      "codice": "PC0050",
+      "nome": "Pasta integrale al sugo di pomodoro",
+      "nome_en": "Pasta, wholemeal durum wheat, with tomato sauce",
+      "categoria": "Ricette Italiane",
+      "somiglianza": 0.873,
+      "per_100g": {
+       "kcal": 132.0,
+       "proteine": 4.6,
+       "carboidrati": 21.3,
+       "grassi": 3.2,
+       "fibre": 2.7,
+       "zuccheri": 0.9,
+       "sodio_mg": 319.0
+      },
+      "valori": {
+       "kcal": 396.0,
+       "proteine": 13.8,
+       "carboidrati": 63.9,
+       "grassi": 9.6,
+       "fibre": 8.1,
+       "zuccheri": 2.7,
+       "sodio_mg": 957.0
+      }
+     },
+     {
+      "fonte": "usda_fndds",
+      "codice": "2709745",
+      "nome": "Spaghetti sauce",
+      "nome_en": "Spaghetti sauce",
+      "categoria": "Pasta sauces, tomato-based",
+      "somiglianza": 0.907,
+      "per_100g": {
+       "kcal": 51.0,
+       "proteine": 1.41,
+       "carboidrati": 8.05,
+       "grassi": 1.48,
+       "fibre": 1.8,
+       "zuccheri": 5.5,
+       "sodio_mg": 419.0
+      },
+      "valori": {
+       "kcal": 153.0,
+       "proteine": 4.2,
+       "carboidrati": 24.1,
+       "grassi": 4.4,
+       "fibre": 5.4,
+       "zuccheri": 16.5,
+       "sodio_mg": 1257.0
+      }
+     }
+    ]
+   }
+  ],
+  "totale": {
+   "kcal": 339.0,
+   "proteine": 9.9,
+   "carboidrati": 58.5,
+   "grassi": 7.8,
+   "fibre": 4.8,
+   "zuccheri": 6.6,
+   "sodio_mg": 846.0
+  },
+  "avvisi": []
+ },
+ {
+  "cartella": "Foto benchmark",
+  "foto": "OIP.webp",
+  "finto": false,
+  "modello": "qwen3-vl:8b-instruct",
+  "secondi": 3.2,
+  "piatto": "couscous con carne e verdure",
+  "alimenti": [
+   {
+    "nome": "couscous con carne e verdure",
+    "nome_en": "couscous with meat and vegetables",
+    "grammi": 450.0,
+    "confidenza": 0.95,
+    "alimento": {
+     "fonte": "crea",
+     "codice": "000046",
+     "nome": "Couscous, cotto",
+     "nome_en": "Couscous, cooked",
+     "categoria": "Cereali e derivati",
+     "somiglianza": 0.889,
+     "per_100g": {
+      "kcal": 179.0,
+      "proteine": 3.6,
+      "carboidrati": 39.7,
+      "grassi": 1.1,
+      "fibre": 2.7,
+      "zuccheri": 1.3,
+      "sodio_mg": 96.0
+     }
+    },
+    "valori": {
+     "kcal": 805.5,
+     "proteine": 16.2,
+     "carboidrati": 178.7,
+     "grassi": 5.0,
+     "fibre": 12.2,
+     "zuccheri": 5.8,
+     "sodio_mg": 432.0
+    },
+    "alternative": [
+     {
+      "fonte": "usda_sr",
+      "codice": "169700",
+      "nome": "Couscous, cooked",
+      "nome_en": "Couscous, cooked",
+      "categoria": "Cereal Grains and Pasta",
+      "somiglianza": 0.871,
+      "per_100g": {
+       "kcal": 112.0,
+       "proteine": 3.79,
+       "carboidrati": 23.22,
+       "grassi": 0.16,
+       "fibre": 1.4,
+       "zuccheri": 0.1,
+       "sodio_mg": 5.0
+      },
+      "valori": {
+       "kcal": 504.0,
+       "proteine": 17.1,
+       "carboidrati": 104.5,
+       "grassi": 0.7,
+       "fibre": 6.3,
+       "zuccheri": 0.5,
+       "sodio_mg": 22.5
+      }
+     },
+     {
+      "fonte": "usda_fndds",
+      "codice": "2708749",
+      "nome": "Dressing with meat and vegetables",
+      "nome_en": "Dressing with meat and vegetables",
+      "categoria": "Turnovers and other grain-based items",
+      "somiglianza": 0.903,
+      "per_100g": {
+       "kcal": 243.0,
+       "proteine": 7.94,
+       "carboidrati": 20.36,
+       "grassi": 14.56,
+       "fibre": 1.3,
+       "zuccheri": 2.96,
+       "sodio_mg": 635.0
+      },
+      "valori": {
+       "kcal": 1093.5,
+       "proteine": 35.7,
+       "carboidrati": 91.6,
+       "grassi": 65.5,
+       "fibre": 5.8,
+       "zuccheri": 13.3,
+       "sodio_mg": 2857.5
+      }
+     }
+    ]
+   }
+  ],
+  "totale": {
+   "kcal": 805.5,
+   "proteine": 16.2,
+   "carboidrati": 178.7,
+   "grassi": 5.0,
+   "fibre": 12.2,
+   "zuccheri": 5.8,
+   "sodio_mg": 432.0
+  },
+  "avvisi": []
+ },
+ {
+  "cartella": "Foto benchmark",
+  "foto": "sfymfy.webp",
+  "finto": false,
+  "modello": "qwen3-vl:8b-instruct",
+  "secondi": 3.0,
+  "piatto": "corn on the cob con burro",
+  "alimenti": [
+   {
+    "nome": "corn on the cob con burro",
+    "nome_en": "corn on the cob with butter",
+    "grammi": 600.0,
+    "confidenza": 0.95,
+    "alimento": {
+     "fonte": "usda_fndds",
+     "codice": "2709918",
+     "nome": "Corn, fresh, cooked with butter or margarine",
+     "nome_en": "Corn, fresh, cooked with butter or margarine",
+     "categoria": "Corn",
+     "somiglianza": 0.885,
+     "per_100g": {
+      "kcal": 103.0,
+      "proteine": 3.18,
+      "carboidrati": 18.11,
+      "grassi": 3.5,
+      "fibre": 1.9,
+      "zuccheri": 6.07,
+      "sodio_mg": 144.0
+     }
+    },
+    "valori": {
+     "kcal": 618.0,
+     "proteine": 19.1,
+     "carboidrati": 108.7,
+     "grassi": 21.0,
+     "fibre": 11.4,
+     "zuccheri": 36.4,
+     "sodio_mg": 864.0
+    },
+    "alternative": [
+     {
+      "fonte": "usda_fndds",
+      "codice": "2710504",
+      "nome": "Corn beverage",
+      "nome_en": "Corn beverage",
+      "categoria": "Smoothies and grain drinks",
+      "somiglianza": 0.884,
+      "per_100g": {
+       "kcal": 44.0,
+       "proteine": 0.84,
+       "carboidrati": 9.4,
+       "grassi": 0.21,
+       "fibre": 0.5,
+       "zuccheri": 0.19,
+       "sodio_mg": 135.0
+      },
+      "valori": {
+       "kcal": 264.0,
+       "proteine": 5.0,
+       "carboidrati": 56.4,
+       "grassi": 1.3,
+       "fibre": 3.0,
+       "zuccheri": 1.1,
+       "sodio_mg": 810.0
+      }
+     },
+     {
+      "fonte": "usda_fndds",
+      "codice": "2709783",
+      "nome": "Corn, raw",
+      "nome_en": "Corn, raw",
+      "categoria": "Corn",
+      "somiglianza": 0.864,
+      "per_100g": {
+       "kcal": 86.0,
+       "proteine": 3.27,
+       "carboidrati": 18.7,
+       "grassi": 1.35,
+       "fibre": 2.0,
+       "zuccheri": 6.26,
+       "sodio_mg": 15.0
+      },
+      "valori": {
+       "kcal": 516.0,
+       "proteine": 19.6,
+       "carboidrati": 112.2,
+       "grassi": 8.1,
+       "fibre": 12.0,
+       "zuccheri": 37.6,
+       "sodio_mg": 90.0
+      }
+     }
+    ]
+   }
+  ],
+  "totale": {
+   "kcal": 618.0,
+   "proteine": 19.1,
+   "carboidrati": 108.7,
+   "grassi": 21.0,
+   "fibre": 11.4,
+   "zuccheri": 36.4,
+   "sodio_mg": 864.0
+  },
+  "avvisi": []
+ },
+ {
+  "cartella": "Foto benchmark",
+  "foto": "tuk.webp",
+  "finto": false,
+  "modello": "qwen3-vl:8b-instruct",
+  "secondi": 3.2,
+  "piatto": "riso con tonno e verdure",
+  "alimenti": [
+   {
+    "nome": "riso con tonno e verdure",
+    "nome_en": "rice with tuna and vegetables",
+    "grammi": 350.0,
+    "confidenza": 0.95,
+    "alimento": {
+     "fonte": "crea",
+     "codice": "PC0019",
+     "nome": "Riso al sugo di pomodoro",
+     "nome_en": "Rice boiled with tomato",
+     "categoria": "Ricette Italiane",
+     "somiglianza": 0.881,
+     "per_100g": {
+      "kcal": 90.0,
+      "proteine": 1.7,
+      "carboidrati": 16.5,
+      "grassi": 2.2,
+      "fibre": 0.8,
+      "zuccheri": 1.4,
+      "sodio_mg": 261.0
+     }
+    },
+    "valori": {
+     "kcal": 315.0,
+     "proteine": 6.0,
+     "carboidrati": 57.8,
+     "grassi": 7.7,
+     "fibre": 2.8,
+     "zuccheri": 4.9,
+     "sodio_mg": 913.5
+    },
+    "alternative": [
+     {
+      "fonte": "crea",
+      "codice": "PC0020",
+      "nome": "Riso al ragù alla bolognese",
+      "nome_en": "Rice with ragu",
+      "categoria": "Ricette Italiane",
+      "somiglianza": 0.876,
+      "per_100g": {
+       "kcal": 145.0,
+       "proteine": 6.7,
+       "carboidrati": 13.6,
+       "grassi": 7.4,
+       "fibre": 0.5,
+       "zuccheri": 1.0,
+       "sodio_mg": 185.0
+      },
+      "valori": {
+       "kcal": 507.5,
+       "proteine": 23.4,
+       "carboidrati": 47.6,
+       "grassi": 25.9,
+       "fibre": 1.8,
+       "zuccheri": 3.5,
+       "sodio_mg": 647.5
+      }
+     },
+     {
+      "fonte": "crea",
+      "codice": "000115",
+      "nome": "Riso, integrale, cotto, bollito",
+      "nome_en": "Rice, whole, boiled in distilled water, no salt, drained",
+      "categoria": "Cereali e derivati",
+      "somiglianza": 0.856,
+      "per_100g": {
+       "kcal": 113.0,
+       "proteine": 2.5,
+       "carboidrati": 25.5,
+       "grassi": 0.6,
+       "fibre": 0.8,
+       "zuccheri": 0.4,
+       "sodio_mg": 3.0
+      },
+      "valori": {
+       "kcal": 395.5,
+       "proteine": 8.8,
+       "carboidrati": 89.2,
+       "grassi": 2.1,
+       "fibre": 2.8,
+       "zuccheri": 1.4,
+       "sodio_mg": 10.5
+      }
+     }
+    ]
+   }
+  ],
+  "totale": {
+   "kcal": 315.0,
+   "proteine": 6.0,
+   "carboidrati": 57.8,
+   "grassi": 7.7,
+   "fibre": 2.8,
+   "zuccheri": 4.9,
+   "sodio_mg": 913.5
+  },
+  "avvisi": []
+ },
+ {
+  "cartella": "Foto benchmark",
+  "foto": "tuxzfyf.webp",
+  "finto": false,
+  "modello": "qwen3-vl:8b-instruct",
+  "secondi": 3.2,
+  "piatto": "zuppa di gnocchi con crema di yogurt",
+  "alimenti": [
+   {
+    "nome": "zuppa di gnocchi con crema di yogurt",
+    "nome_en": "gnocchi soup with yogurt cream",
+    "grammi": 350.0,
+    "confidenza": 0.95,
+    "alimento": {
+     "fonte": "usda_fndds",
+     "codice": "2709758",
+     "nome": "Soup, cream of tomato",
+     "nome_en": "Soup, cream of tomato",
+     "categoria": "Soups, cream-based",
+     "somiglianza": 0.868,
+     "per_100g": {
+      "kcal": 70.0,
+      "proteine": 1.21,
+      "carboidrati": 6.39,
+      "grassi": 4.68,
+      "fibre": 1.0,
+      "zuccheri": 2.37,
+      "sodio_mg": 246.0
+     }
+    },
+    "valori": {
+     "kcal": 245.0,
+     "proteine": 4.2,
+     "carboidrati": 22.4,
+     "grassi": 16.4,
+     "fibre": 3.5,
+     "zuccheri": 8.3,
+     "sodio_mg": 861.0
+    },
+    "alternative": [
+     {
+      "fonte": "usda_fndds",
+      "codice": "2710109",
+      "nome": "Soup, cream of vegetable",
+      "nome_en": "Soup, cream of vegetable",
+      "categoria": "Soups, cream-based",
+      "somiglianza": 0.868,
+      "per_100g": {
+       "kcal": 78.0,
+       "proteine": 1.41,
+       "carboidrati": 7.83,
+       "grassi": 4.72,
+       "fibre": 1.1,
+       "zuccheri": 1.69,
+       "sodio_mg": 245.0
+      },
+      "valori": {
+       "kcal": 273.0,
+       "proteine": 4.9,
+       "carboidrati": 27.4,
+       "grassi": 16.5,
+       "fibre": 3.9,
+       "zuccheri": 5.9,
+       "sodio_mg": 857.5
+      }
+     },
+     {
+      "fonte": "usda_fndds",
+      "codice": "2707137",
+      "nome": "Soup, cream of chicken",
+      "nome_en": "Soup, cream of chicken",
+      "categoria": "Soups, cream-based",
+      "somiglianza": 0.867,
+      "per_100g": {
+       "kcal": 91.0,
+       "proteine": 4.0,
+       "carboidrati": 6.79,
+       "grassi": 5.42,
+       "fibre": 0.9,
+       "zuccheri": 1.46,
+       "sodio_mg": 251.0
+      },
+      "valori": {
+       "kcal": 318.5,
+       "proteine": 14.0,
+       "carboidrati": 23.8,
+       "grassi": 19.0,
+       "fibre": 3.1,
+       "zuccheri": 5.1,
+       "sodio_mg": 878.5
+      }
+     }
+    ]
+   }
+  ],
+  "totale": {
+   "kcal": 245.0,
+   "proteine": 4.2,
+   "carboidrati": 22.4,
+   "grassi": 16.4,
+   "fibre": 3.5,
+   "zuccheri": 8.3,
+   "sodio_mg": 861.0
+  },
+  "avvisi": []
+ },
+ {
+  "cartella": "Foto benchmark",
+  "foto": "yil,f.webp",
+  "finto": false,
+  "modello": "qwen3-vl:8b-instruct",
+  "secondi": 3.2,
+  "piatto": "fetta di cheesecake con fragole",
+  "alimenti": [
+   {
+    "nome": "fetta di cheesecake con fragole",
+    "nome_en": "cheesecake with raspberries",
+    "grammi": 250.0,
+    "confidenza": 0.95,
+    "alimento": {
+     "fonte": "usda_fndds",
+     "codice": "2707861",
+     "nome": "Cheesecake, plain",
+     "nome_en": "Cheesecake, plain",
+     "categoria": "Cakes and pies",
+     "somiglianza": 0.831,
+     "per_100g": {
+      "kcal": 399.0,
+      "proteine": 5.29,
+      "carboidrati": 34.82,
+      "grassi": 26.52,
+      "fibre": 0.5,
+      "zuccheri": 26.64,
+      "sodio_mg": 277.0
+     }
+    },
+    "valori": {
+     "kcal": 997.5,
+     "proteine": 13.2,
+     "carboidrati": 87.0,
+     "grassi": 66.3,
+     "fibre": 1.2,
+     "zuccheri": 66.6,
+     "sodio_mg": 692.5
+    },
+    "alternative": [
+     {
+      "fonte": "usda_fndds",
+      "codice": "2707862",
+      "nome": "Cheesecake, fruit",
+      "nome_en": "Cheesecake, fruit",
+      "categoria": "Cakes and pies",
+      "somiglianza": 0.842,
+      "per_100g": {
+       "kcal": 387.0,
+       "proteine": 4.8,
+       "carboidrati": 38.23,
+       "grassi": 23.88,
+       "fibre": 0.6,
+       "zuccheri": 28.83,
+       "sodio_mg": 252.0
+      },
+      "valori": {
+       "kcal": 967.5,
+       "proteine": 12.0,
+       "carboidrati": 95.6,
+       "grassi": 59.7,
+       "fibre": 1.5,
+       "zuccheri": 72.1,
+       "sodio_mg": 630.0
+      }
+     },
+     {
+      "fonte": "usda_fndds",
+      "codice": "2707863",
+      "nome": "Cheesecake, chocolate",
+      "nome_en": "Cheesecake, chocolate",
+      "categoria": "Cakes and pies",
+      "somiglianza": 0.838,
+      "per_100g": {
+       "kcal": 394.0,
+       "proteine": 5.72,
+       "carboidrati": 35.52,
+       "grassi": 26.14,
+       "fibre": 1.6,
+       "zuccheri": 25.9,
+       "sodio_mg": 269.0
+      },
+      "valori": {
+       "kcal": 985.0,
+       "proteine": 14.3,
+       "carboidrati": 88.8,
+       "grassi": 65.3,
+       "fibre": 4.0,
+       "zuccheri": 64.8,
+       "sodio_mg": 672.5
+      }
+     }
+    ]
+   }
+  ],
+  "totale": {
+   "kcal": 997.5,
+   "proteine": 13.2,
+   "carboidrati": 87.0,
+   "grassi": 66.3,
+   "fibre": 1.2,
+   "zuccheri": 66.6,
+   "sodio_mg": 692.5
+  },
+  "avvisi": []
+ },
+ {
+  "cartella": "Foto benchmark",
+  "foto": "ztj.webp",
+  "finto": false,
+  "modello": "qwen3-vl:8b-instruct",
+  "secondi": 3.2,
+  "piatto": "zuppa di noodle con uovo e carne",
+  "alimenti": [
+   {
+    "nome": "zuppa di noodle con uovo e carne",
+    "nome_en": "ramen",
+    "grammi": 350.0,
+    "confidenza": 0.95,
+    "alimento": {
+     "fonte": "usda_fndds",
+     "codice": "2708352",
+     "nome": "Noodles, cooked",
+     "nome_en": "Noodles, cooked",
+     "categoria": "Pasta, noodles, cooked grains",
+     "somiglianza": 0.865,
+     "per_100g": {
+      "kcal": 137.0,
+      "proteine": 4.51,
+      "carboidrati": 25.01,
+      "grassi": 2.06,
+      "fibre": 1.2,
+      "zuccheri": 0.4,
+      "sodio_mg": 236.0
+     }
+    },
+    "valori": {
+     "kcal": 479.5,
+     "proteine": 15.8,
+     "carboidrati": 87.5,
+     "grassi": 7.2,
+     "fibre": 4.2,
+     "zuccheri": 1.4,
+     "sodio_mg": 826.0
+    },
+    "alternative": [
+     {
+      "fonte": "crea",
+      "codice": "PE0009",
+      "nome": "Spaghetti fritti",
+      "nome_en": "Fried noodles",
+      "categoria": "Alimenti Etnici",
+      "somiglianza": 0.87,
+      "per_100g": {
+       "kcal": 165.0,
+       "proteine": 4.6,
+       "carboidrati": 13.6,
+       "grassi": 10.4,
+       "fibre": 1.2,
+       "zuccheri": 1.4,
+       "sodio_mg": null
+      },
+      "valori": {
+       "kcal": 577.5,
+       "proteine": 16.1,
+       "carboidrati": 47.6,
+       "grassi": 36.4,
+       "fibre": 4.2,
+       "zuccheri": 4.9,
+       "sodio_mg": null
+      }
+     },
+     {
+      "fonte": "usda_fndds",
+      "codice": "2708811",
+      "nome": "Macaroni or noodles with cheese",
+      "nome_en": "Macaroni or noodles with cheese",
+      "categoria": "Macaroni and cheese",
+      "somiglianza": 0.858,
+      "per_100g": {
+       "kcal": 223.0,
+       "proteine": 8.68,
+       "carboidrati": 23.08,
+       "grassi": 10.5,
+       "fibre": 1.2,
+       "zuccheri": 2.44,
+       "sodio_mg": 358.0
+      },
+      "valori": {
+       "kcal": 780.5,
+       "proteine": 30.4,
+       "carboidrati": 80.8,
+       "grassi": 36.8,
+       "fibre": 4.2,
+       "zuccheri": 8.5,
+       "sodio_mg": 1253.0
+      }
+     }
+    ]
+   }
+  ],
+  "totale": {
+   "kcal": 479.5,
+   "proteine": 15.8,
+   "carboidrati": 87.5,
+   "grassi": 7.2,
+   "fibre": 4.2,
+   "zuccheri": 1.4,
+   "sodio_mg": 826.0
+  },
+  "avvisi": []
+ }
+]
