@@ -1,0 +1,44 @@
+{
+ "_nota": "Risposte attese per il confronto dei modelli (15/12/2026). 'nomi': regex che il nome del piatto deve contenere (piatto + nomi delle voci, minuscolo); 'esclusi': regex che rendono il nome sbagliato; 'kcal': intervallo plausibile per il totale, stimato guardando la foto.",
+ "benchmark": {
+  "3239048519.jpg": {"cosa": "linguine con panna e formaggio", "nomi": "panna|alfredo|cream|cacio e pepe|burro e parmigiano|besciamella|formaggi", "esclusi": "pomodoro|tomato|pesto|carbonara", "kcal": [450, 750]},
+  "bsgrgaegfaeg.jpg": {"cosa": "fetta di lasagna", "nomi": "lasagn", "kcal": [400, 750]},
+  "dgerrg.jpg": {"cosa": "zuppa di verza e carote", "nomi": "zupp|minestr|soup|brodo", "kcal": [80, 300]},
+  "dgfdndfb.jpg": {"cosa": "budino al cioccolato intero", "nomi": "budino|pudding|bonet|mousse", "kcal": [250, 700]},
+  "dvcsdvsv.jpg": {"cosa": "5 ciambelle glassate e 4 cioccolatini", "nomi": "ciambell|donut|doughnut|krapfen|graffa", "kcal": [1300, 2000]},
+  "ethehet.jpg": {"cosa": "fetta di tiramisù", "nomi": "tiramis", "kcal": [400, 700]},
+  "For23234no2323no2342no.jpg": {"cosa": "pasta al forno, teglia intera", "nomi": "forno|baked|gratin|pasticcio|timballo", "kcal": [1400, 2800]},
+  "fwegfwegf.jpg": {"cosa": "spaghetti al pomodoro", "nomi": "pomodoro|tomato|sugo|marinara", "esclusi": "amatrician|ragù|bolognese|carne", "kcal": [300, 500]},
+  "gjkfhjfhj.jpg": {"cosa": "pizza alla Nutella", "nomi": "(pizza|focaccia).*(nutella|cioccolat|chocolate|nocciol|hazelnut)|(nutella|cioccolat|chocolate).*(pizza|focaccia)", "kcal": [900, 1400]},
+  "gngfgnfgnn.jpg": {"cosa": "zuppa di fagioli con crostini", "nomi": "fagiol|bean|legum", "kcal": [400, 800]},
+  "gwsvs.jpg": {"cosa": "8 dolcetti natalizi ricoperti di zucchero", "nomi": "dolc|tartuf|pallin|biscott|pasticcin|pralin|truffle|cookie|sweet", "kcal": [700, 1300]},
+  "rgrsgsg.jpg": {"cosa": "patate arrosto", "nomi": "patat|potato", "kcal": [450, 750]},
+  "sdvwvwv.jpg": {"cosa": "cheeseburger", "nomi": "burger|panino", "kcal": [500, 800]},
+  "tjybv.jpg": {"cosa": "pizza alle verdure intera", "nomi": "pizza", "esclusi": "nutella|cioccolat", "kcal": [750, 1100]},
+  "ykyk.jpg": {"cosa": "pizza margherita", "nomi": "pizza", "esclusi": "nutella|cioccolat", "kcal": [700, 1000]},
+  "yukug.jpg": {"cosa": "pizza quattro stagioni", "nomi": "pizza", "esclusi": "nutella|cioccolat", "kcal": [750, 1100]}
+ },
+ "Foto benchmark": {
+  "323rwefqe.webp": {"cosa": "fette di zucca al forno", "nomi": "zucca|pumpkin|squash", "esclusi": "zucchin|fiori", "kcal": [60, 200]},
+  "cgjk.webp": {"cosa": "trofie al pesto", "nomi": "pesto", "kcal": [450, 750]},
+  "cyl.webp": {"cosa": "spaghetti alla carbonara", "nomi": "carbonara", "kcal": [550, 900]},
+  "dgsfb.webp": {"cosa": "panino di focaccia con mozzarella, pomodoro, rucola e pesto", "nomi": "panino|sandwich|focaccia|tramezzin", "kcal": [600, 1000]},
+  "download.webp": {"cosa": "eba (o fufu) con zuppa egusi", "nomi": "eba|fufu|garri|egusi|yam|igname|manioca|cassava|amala|banku|ugali", "kcal": [600, 1100]},
+  "dtnhdf.webp": {"cosa": "12 lumache alla bourguignonne", "nomi": "lumac|escargot|chiocciol|snail", "esclusi": "cozz|mussel|vongol", "kcal": [250, 600]},
+  "faed.webp": {"cosa": "fetta di ciambellone con cioccolato", "nomi": "ciambell|torta|cake|plumcake|bundt", "kcal": [250, 450]},
+  "farfallesalmoneepanna.webp": {"cosa": "farfalle al salmone e panna", "nomi": "salmon|panna|cream|crema", "kcal": [500, 800]},
+  "fkugk.webp": {"cosa": "3 zeppole di San Giuseppe", "nomi": "zeppol|bign|choux|cream puff|pasticcin|sfogliat|bomb", "kcal": [600, 950]},
+  "gjmfh.webp": {"cosa": "struffoli", "nomi": "struffol|cicerchiat|fried dough|honey ball|(pallin|sfer).*fritt", "kcal": [1300, 2500]},
+  "iiv.webp": {"cosa": "spaghetti all'amatriciana", "nomi": "amatrician", "kcal": [550, 900]},
+  "OIP.webp": {"cosa": "cous cous con carne e verdure, piatto grande", "nomi": "cous|kuskus|tajin|tagin", "kcal": [900, 1500]},
+  "sfymfy.webp": {"cosa": "4 pannocchie grigliate e burro", "nomi": "pannocch|mais|corn", "kcal": [400, 700]},
+  "tuk.webp": {"cosa": "insalata di riso con tonno", "nomi": "insalata di riso|rice salad|riso freddo|riso.*tonno|tonno.*riso|rice.*tuna|tuna.*rice", "kcal": [400, 650]},
+  "tuxzfyf.webp": {"cosa": "pelmeni con panna acida", "nomi": "pelmen|ravioli|dumpling|vareniki|tortellin|agnolott|pierog|wonton", "kcal": [350, 650]},
+  "yil,f.webp": {"cosa": "fetta di cheesecake ai lamponi", "nomi": "cheesecake|torta al formaggio|torta di formaggio", "kcal": [380, 650]},
+  "ztj.webp": {"cosa": "ramen con maiale e uova", "nomi": "ramen|noodle|udon|soba", "kcal": [500, 850]}
+ },
+ "senza_cibo": {
+  "paesaggio.jpg": {"cosa": "paesaggio, nessun cibo", "vuoto": true},
+  "sfondo.jpg": {"cosa": "sfondo di Windows, nessun cibo", "vuoto": true}
+ }
+}

@@ -1,0 +1,5306 @@
+{
+ "riepilogo": {
+  "etichetta": "v11",
+  "modello": "qwen3.5:9b",
+  "gruppo": "verifica",
+  "lato": 768,
+  "prompt_file": "..\\Altro\\benchmark\\nutrition5k\\prompt\\v11.txt",
+  "piatti": 150,
+  "kcal_err_medio": 176,
+  "kcal_err_pct_medio": 93.5,
+  "kcal_err_pct_mediana": 61.0,
+  "kcal_entro_25pct": 33,
+  "kcal_entro_50pct": 65,
+  "kcal_bias_pct": 62.1,
+  "grammi_err_pct_medio": 50.7,
+  "grammi_err_pct_mediana": 34.6,
+  "grammi_bias_pct": 35.1,
+  "riconoscimento_pct": 63.6,
+  "secondi_medi": 4.19,
+  "secondi_max": 9.68,
+  "token_medi": 192,
+  "per_tipo_di_foto": {
+   "alto": {
+    "piatti": 83,
+    "kcal_err_medio": 181,
+    "kcal_err_pct_medio": 101.7,
+    "kcal_err_pct_mediana": 65.3,
+    "kcal_entro_25pct": 16,
+    "kcal_entro_50pct": 33,
+    "kcal_bias_pct": 70.6,
+    "grammi_err_pct_medio": 52.2,
+    "grammi_err_pct_mediana": 34.6,
+    "grammi_bias_pct": 34.5,
+    "riconoscimento_pct": 62.5,
+    "secondi_medi": 4.26,
+    "secondi_max": 7.95,
+    "token_medi": 198
+   },
+   "inclinata": {
+    "piatti": 67,
+    "kcal_err_medio": 169,
+    "kcal_err_pct_medio": 83.4,
+    "kcal_err_pct_mediana": 54.0,
+    "kcal_entro_25pct": 17,
+    "kcal_entro_50pct": 32,
+    "kcal_bias_pct": 51.5,
+    "grammi_err_pct_medio": 48.9,
+    "grammi_err_pct_mediana": 29.5,
+    "grammi_bias_pct": 35.9,
+    "riconoscimento_pct": 65.0,
+    "secondi_medi": 4.1,
+    "secondi_max": 9.68,
+    "token_medi": 186
+   }
+  }
+ },
+ "prompt": "Sei un nutrizionista italiano. Analizza la porzione di cibo nella foto (in un piatto, una ciotola, una teglia, una pentola, una confezione o in mano).\n- 'osservazioni': prima di tutto, al massimo 35 parole: gli ingredienti che vedi (tipo di carne o pesce, formaggio, salsa e suo colore, ripieno, forma della pasta) e, per ogni cibo, quanti pezzi sono o quanta parte del contenitore occupa (un piatto piano misura circa 26 cm, una ciotola circa 15 cm). Poi decidi nome e peso.\n- 'piatto': breve descrizione in italiano del piatto.\n- 'alimenti': le voci da registrare nel diario, seguendo queste regole:\n  1. Se il piatto è una ricetta conosciuta, italiana o straniera, usa il nome della ricetta e non l'elenco degli ingredienti. Guarda bene il condimento e gli ingredienti che distinguono una ricetta dall'altra.\n  2. Una preparazione composta (pizza, lasagna, zuppa, panino, torta, budino, piatto di pasta condita, insalata di pasta) e un piatto unico cotto o servito insieme (stufato con verdure, curry con riso, paella) vanno indicati come UNA sola voce con il loro nome e il peso totale; non elencare anche gli ingredienti.\n  3. Aggiungi voci separate solo per cibi chiaramente distinti nella stessa porzione (un contorno, il pane accanto, una salsa o un condimento servito a parte).\n  4. Considera solo il cibo della porzione principale. Ignora decorazioni e ingredienti di scena intorno (ortaggi interi sul tavolo, uova intere, tavolette di cioccolato, pezzi di formaggio, pasta cruda, frutta secca sparsa, ciotoline di condimento) e i cibi tagliati dal bordo della foto o in altri piatti sullo sfondo.\n  5. Se ci sono più pezzi uguali (biscotti, ciambelle, fette, polpette), usa una sola voce, scrivi il numero di pezzi nel nome e calcola il peso come numero di pezzi per il peso di un pezzo.\n- Per ciascuna voce:\n  'nome': come lo chiamerebbe un italiano, cioè il nome della ricetta anche se è straniera (es. 'sushi', 'kebab', 'brownie'); mai una frase in inglese;\n  'nome_en': in inglese, nello stile delle banche dati nutrizionali USDA: prima il cibo principale, poi dopo una virgola il nome della ricetta o i dettagli (es. 'Chicken breast, grilled', 'Veal cutlet, saltimbocca alla romana', 'Pastry, cannoli with ricotta'). Per i cibi con un nome usato anche in inglese (pizza, lasagna, tiramisu, sushi) basta quello;\n  'grammi': peso della parte che si mangia così come è nella foto, cotto, senza gusci, ossa, torsoli o buccia non commestibile (cozze e vongole: solo il mollusco, 5-10 g ciascuna). Parti dai pesi tipici e correggili con la grandezza che hai osservato (porzione piccola: meno; contenitore grande e pieno: di più). Pesi tipici: pizza intera tonda 300-450 g, trancio di pizza 120-180 g, fetta di lasagna 250-350 g, piatto di pasta o di riso 250-350 g, scodella di zuppa 300-400 g, ciotola grande di minestra 450-600 g, hamburger completo 200-300 g, panino farcito 200-300 g, fetta di torta 80-150 g, torta o dolce intero 500-1000 g, ciambella 60-80 g, biscotto 10-25 g, pasticcino 30-80 g, budino o mousse monoporzione 100-150 g, frutto medio 120-180 g, teglia piena 1-1,5 kg, condimento a parte (burro, olio, salsa) 10-30 g;\n  'confidenza': da 0 a 1 (sotto 0,7 se il piatto potrebbe essere un altro).\nSolo se nella foto non c'è nessun cibo, restituisci piatto vuoto e alimenti vuoto.",
+ "risultati": [
+  {
+   "id": "dish_1562958775",
+   "foto": "alto",
+   "kcal_vere": 227.182785,
+   "grammi_veri": 251.0,
+   "kcal": 37.8,
+   "grammi": 180.0,
+   "err_kcal_pct": 83.36141534667779,
+   "err_grammi_pct": 28.286852589641438,
+   "riconoscimento": 0.22921025200987197,
+   "secondi": 2.28,
+   "token": 124,
+   "ingredienti_veri": "chard 18g, cucumbers 9g, rice noodles 64g, olive oil 10g, figs 9g, radishes 6g, vinegar 10g, spinach (raw) 27g, cabbage 32g, carrot 16g, mixed greens 32g, cherry tomatoes 9g",
+   "risposta": {
+    "osservazioni": "Insalata mista con lattuga verde, radicchio rosso, ravanelli affettati, carote grattugiate e cipolle rosse in un piatto quadrato bianco.",
+    "piatto": "Insalata mista fresca",
+    "alimenti": [
+     {
+      "nome": "Insalata mista",
+      "nome_en": "Mixed salad",
+      "grammi": 180,
+      "confidenza": 0.95
+     }
+    ]
+   },
+   "voci": [
+    "Insalata mista 180g -> Mixed salad greens, raw 37.8"
+   ]
+  },
+  {
+   "id": "dish_1565020926",
+   "foto": "alto",
+   "kcal_vere": 398.496124,
+   "grammi_veri": 489.0,
+   "kcal": 425.6,
+   "grammi": 320.0,
+   "err_kcal_pct": 6.801540684496096,
+   "err_grammi_pct": 34.56032719836401,
+   "riconoscimento": 0.0,
+   "secondi": 4.06,
+   "token": 187,
+   "ingredienti_veri": "sweet potato 92g, grapes 73g, berries 132g, greek yogurt 39g, egg whites 91g, chia seeds 10g, milk 42g, bacon 8g",
+   "risposta": {
+    "osservazioni": "Piatto bianco con macedonia mista: lamponi (circa 10 pezzi), more nere (3-4 pezzi), bacche rosse piccole (circa 8 pezzi), cubetti di formaggio bianco (5-6 pezzi), porzione di chia pudding grigio chiaro, e pezzi di frutta secca o candita marrone.",
+    "piatto": "Macedonia mista con frutta fresca, formaggio spalmabile e chia pudding",
+    "alimenti": [
+     {
+      "nome": "Macedonia mista con frutta fresca, formaggio e chia pudding",
+      "nome_en": "Mixed fruit salad with cheese and chia pudding",
+      "grammi": 320,
+      "confidenza": 0.95
+     }
+    ]
+   },
+   "voci": [
+    "Macedonia mista con frutta fresca, formaggio e chia pudding 320g -> Fruit salad, including citrus fruits, with pudding 425.6"
+   ]
+  },
+  {
+   "id": "dish_1557937758",
+   "foto": "alto",
+   "kcal_vere": 106.782997,
+   "grammi_veri": 128.0,
+   "kcal": 550.5,
+   "grammi": 330.0,
+   "err_kcal_pct": 415.53151294302035,
+   "err_grammi_pct": 157.8125,
+   "riconoscimento": 0.1328125,
+   "secondi": 5.23,
+   "token": 251,
+   "ingredienti_veri": "blackberries 13g, strawberries 21g, yam 38g, raspberries 39g, eggs 17g",
+   "risposta": {
+    "osservazioni": "Piatto bianco con fette di mela cotta (circa 6 pezzi), uova strapazzate (una porzione), lamponi (circa 12 pezzi), fragole tagliate (2 pezzi) e more (3 pezzi).",
+    "piatto": "Colazione mista: frutta fresca, uova strapazzate e mela cotta.",
+    "alimenti": [
+     {
+      "nome": "Frutta mista",
+      "nome_en": "Mixed fruit",
+      "grammi": 150,
+      "confidenza": 0.95
+     },
+     {
+      "nome": "Uova strapazzate",
+      "nome_en": "Scrambled eggs",
+      "grammi": 60,
+      "confidenza": 0.9
+     },
+     {
+      "nome": "Mela cotta",
+      "nome_en": "Apple, baked",
+      "grammi": 120,
+      "confidenza": 0.85
+     }
+    ]
+   },
+   "voci": [
+    "Frutta mista 150g -> Frutta mista caramellata 325.5",
+    "Uova strapazzate 60g -> Egg, whole, cooked, scrambled 89.4",
+    "Mela cotta 120g -> Apple, baked 135.6"
+   ]
+  },
+  {
+   "id": "dish_1564690167",
+   "foto": "alto",
+   "kcal_vere": 251.781372,
+   "grammi_veri": 207.0,
+   "kcal": 249.9,
+   "grammi": 290.0,
+   "err_kcal_pct": 0.7472244610693435,
+   "err_grammi_pct": 40.09661835748793,
+   "riconoscimento": 0.2719672779252985,
+   "secondi": 5.84,
+   "token": 288,
+   "ingredienti_veri": "arugula 31g, steak 20g, lentils 81g, olive oil 6g, chickpeas 12g, green beans 37g, pears 6g",
+   "risposta": {
+    "osservazioni": "Piatto bianco con fagiolini lessati (circa 1/3 del piatto), ceci in insalata con prezzemolo (circa 1/4), polpette di carne o pesce al forno con salsa rossa (circa 1/6) e verdure grigliate scure (circa 1/6).",
+    "piatto": "Insalata mista con ceci, fagiolini, verdure grigliate e polpette in salsa.",
+    "alimenti": [
+     {
+      "nome": "Polpette in salsa",
+      "nome_en": "Meatballs, tomato sauce",
+      "grammi": 80,
+      "confidenza": 0.9
+     },
+     {
+      "nome": "Insalata di ceci e verdure",
+      "nome_en": "Chickpeas salad with vegetables",
+      "grammi": 120,
+      "confidenza": 0.85
+     },
+     {
+      "nome": "Fagiolini lessati",
+      "nome_en": "Green beans, boiled",
+      "grammi": 90,
+      "confidenza": 0.9
+     }
+    ]
+   },
+   "voci": [
+    "Polpette in salsa 80g -> Meatballs, NS as to type of meat, with sauce 148.8",
+    "Insalata di ceci e verdure 120g -> Gelatin salad with vegetables 73.2",
+    "Fagiolini lessati 90g -> Fagiolini, surgelati, cotti, bolliti 27.9"
+   ]
+  },
+  {
+   "id": "dish_1558028772",
+   "foto": "alto",
+   "kcal_vere": 64.0,
+   "grammi_veri": 192.0,
+   "kcal": 106.0,
+   "grammi": 320.0,
+   "err_kcal_pct": 65.625,
+   "err_grammi_pct": 66.66666666666666,
+   "riconoscimento": 0.6614583333333334,
+   "secondi": 5.03,
+   "token": 242,
+   "ingredienti_veri": "deprecated 65g, honeydew melons 66g, cantaloupe 61g",
+   "risposta": {
+    "osservazioni": "Piatto con cubetti di anguria (circa 12 pezzi), melone cantalupo (circa 8 pezzi) e melone verde (circa 10 pezzi).",
+    "piatto": "Fetta di frutta mista da taglio.",
+    "alimenti": [
+     {
+      "nome": "Anguria",
+      "nome_en": "Watermelon, cubed",
+      "grammi": 120,
+      "confidenza": 0.95
+     },
+     {
+      "nome": "Melone cantalupo",
+      "nome_en": "Cantaloupe melon, cubed",
+      "grammi": 100,
+      "confidenza": 0.95
+     },
+     {
+      "nome": "Melone verde",
+      "nome_en": "Honeydew melon, cubed",
+      "grammi": 100,
+      "confidenza": 0.95
+     }
+    ]
+   },
+   "voci": [
+    "Anguria 120g -> Watermelon, raw 36.0",
+    "Melone cantalupo 100g -> Melons, cantaloupe, raw 34.0",
+    "Melone verde 100g -> Honeydew melon, raw 36.0"
+   ]
+  },
+  {
+   "id": "dish_1562788032",
+   "foto": "inclinata",
+   "kcal_vere": 137.238892,
+   "grammi_veri": 214.0,
+   "kcal": 608.0,
+   "grammi": 320.0,
+   "err_kcal_pct": 343.0231045584367,
+   "err_grammi_pct": 49.532710280373834,
+   "riconoscimento": 0.2960254497252603,
+   "secondi": 4.11,
+   "token": 186,
+   "ingredienti_veri": "caesar salad 61g, cantaloupe 88g, pork 25g, eggplant 32g",
+   "risposta": {
+    "osservazioni": "Fetta di petto di pollo arrosto (circa 1/3 del diametro del piatto), insalata mista con lattuga romana e pezzi di melanzane grigliate, cubetti di anguria o cantalupo. Il piatto è bianco, quadrato, circa 26 cm di lato.",
+    "piatto": "Insalata mista con petto di pollo arrosto, melanzane grigliate e frutta fresca (anguria/cantalupo).",
+    "alimenti": [
+     {
+      "nome": "Insalata mista con pollo e anguria",
+      "nome_en": "Mixed salad with chicken breast and watermelon",
+      "grammi": 320,
+      "confidenza": 0.95
+     }
+    ]
+   },
+   "voci": [
+    "Insalata mista con pollo e anguria 320g -> Seafood salad 608.0"
+   ]
+  },
+  {
+   "id": "dish_1564169340",
+   "foto": "alto",
+   "kcal_vere": 657.517517,
+   "grammi_veri": 518.0,
+   "kcal": 474.2,
+   "grammi": 340.0,
+   "err_kcal_pct": 27.880248398005797,
+   "err_grammi_pct": 34.36293436293436,
+   "riconoscimento": 0.0,
+   "secondi": 5.32,
+   "token": 256,
+   "ingredienti_veri": "lemon juice 6g, pepper 6g, watermelon 151g, tatsoi 57g, cucumbers 14g, sandwiches 50g, tomatoes 12g, chicken thighs 119g, tortilla 48g, kale 14g, cheese 36g",
+   "risposta": {
+    "osservazioni": "Piatto bianco con: carne tritata o macinata in salsa rossa (tipo ragù), verdure saltate (zucchine, pomodorini, basilico), fette di pane integrale (1 fetta) e cubetti di melone (4 pezzi).",
+    "piatto": "Piatto unico composto da ragù di carne con verdure saltate, pane integrale e frutta fresca.",
+    "alimenti": [
+     {
+      "nome": "Ragù di carne con verdure",
+      "nome_en": "Beef mince with vegetables",
+      "grammi": 180,
+      "confidenza": 0.95
+     },
+     {
+      "nome": "Pane integrale",
+      "nome_en": "Whole wheat bread",
+      "grammi": 40,
+      "confidenza": 0.98
+     },
+     {
+      "nome": "Melone",
+      "nome_en": "Melon",
+      "grammi": 120,
+      "confidenza": 0.99
+     }
+    ]
+   },
+   "voci": [
+    "Ragù di carne con verdure 180g -> Beef, for use with vegetables 343.8",
+    "Pane integrale 40g -> Pane di tipo integrale 89.6",
+    "Melone 120g -> Melone, d'estate, fresco 40.8"
+   ]
+  },
+  {
+   "id": "dish_1560974707",
+   "foto": "inclinata",
+   "kcal_vere": 55.025124,
+   "grammi_veri": 60.0,
+   "kcal": 31.5,
+   "grammi": 150.0,
+   "err_kcal_pct": 42.75342296366292,
+   "err_grammi_pct": 150.0,
+   "riconoscimento": 0.7142857024872451,
+   "secondi": 3.34,
+   "token": 143,
+   "ingredienti_veri": "spinach (raw) 26g, corn 5g, black beans 10g",
+   "risposta": {
+    "osservazioni": "Insalata mista con spinaci freschi, pomodorini rossi, noci o mandorle, forse rucola o altro verde. Occupa circa metà di un piatto quadrato bianco (26 cm).",
+    "piatto": "Insalata mista fresca con verdure e frutta secca.",
+    "alimenti": [
+     {
+      "nome": "Insalata mista",
+      "nome_en": "Mixed salad, spinach and cherry tomatoes",
+      "grammi": 150,
+      "confidenza": 0.9
+     }
+    ]
+   },
+   "voci": [
+    "Insalata mista 150g -> Mixed salad greens, raw 31.5"
+   ]
+  },
+  {
+   "id": "dish_1563464670",
+   "foto": "alto",
+   "kcal_vere": 384.175995,
+   "grammi_veri": 156.0,
+   "kcal": 502.5,
+   "grammi": 210.0,
+   "err_kcal_pct": 30.79942696575823,
+   "err_grammi_pct": 34.61538461538461,
+   "riconoscimento": 1.0,
+   "secondi": 4.66,
+   "token": 218,
+   "ingredienti_veri": "cream cheese 23g, bagels 92g, cucumbers 15g, mozzarella cheese 26g",
+   "risposta": {
+    "osservazioni": "Mezzo bagel tostato con burro spalmato su entrambi i lati (circa 1/2 del pane), una fetta di formaggio a pasta dura (tipo cheddar o gouda, circa 10-15g), tre fette di cetriolo fresco (circa 30g totali).",
+    "piatto": "Bagel tostato con burro e formaggio, accompagnato da cetrioli.",
+    "alimenti": [
+     {
+      "nome": "Bagel con burro e formaggio",
+      "nome_en": "Bagel with butter and cheese",
+      "grammi": 180,
+      "confidenza": 0.95
+     },
+     {
+      "nome": "Cetrioli",
+      "nome_en": "Pickles",
+      "grammi": 30,
+      "confidenza": 0.9
+     }
+    ]
+   },
+   "voci": [
+    "Bagel con burro e formaggio 180g -> Bagel 475.2",
+    "Cetrioli 30g -> Pickles, sweet 27.3"
+   ]
+  },
+  {
+   "id": "dish_1565021185",
+   "foto": "alto",
+   "kcal_vere": 481.503418,
+   "grammi_veri": 296.0,
+   "kcal": 976.6,
+   "grammi": 380.0,
+   "err_kcal_pct": 102.82306697976544,
+   "err_grammi_pct": 28.37837837837838,
+   "riconoscimento": 0.4200079953941381,
+   "secondi": 3.89,
+   "token": 176,
+   "ingredienti_veri": "waffles 73g, turnips 47g, egg whites 53g, sausage 51g, tofu 71g",
+   "risposta": {
+    "osservazioni": "Piatto quadrato con waffle (circa 3 pezzi), salsicce affettate (6 fette), formaggio spalmabile bianco (2 porzioni), verdure saltate (peperoni, cipolle, circa 1/4 di piatto) e patate arrosto (3-4 pezzi).",
+    "piatto": "Colazione o brunch americano misto con waffle, salsicce, formaggio e verdure.",
+    "alimenti": [
+     {
+      "nome": "Waffle con salsiccia e verdure",
+      "nome_en": "Waffles with sausage and vegetables",
+      "grammi": 380,
+      "confidenza": 0.95
+     }
+    ]
+   },
+   "voci": [
+    "Waffle con salsiccia e verdure 380g -> Waffle, school 976.6"
+   ]
+  },
+  {
+   "id": "dish_1566317801",
+   "foto": "alto",
+   "kcal_vere": 275.399994,
+   "grammi_veri": 420.0,
+   "kcal": 128.5,
+   "grammi": 250.0,
+   "err_kcal_pct": 53.34059448091346,
+   "err_grammi_pct": 40.476190476190474,
+   "riconoscimento": 0.3952380952380952,
+   "secondi": 3.4,
+   "token": 147,
+   "ingredienti_veri": "raspberries 156g, blackberries 72g, brown sugar 10g, oatmeal 182g",
+   "risposta": {
+    "osservazioni": "Ciotola di circa 15 cm contenente lamponi freschi (circa 20-25 pezzi) e zucchero di canna grezzo (una manciata, circa 30-40 g).",
+    "piatto": "Lamponi con zucchero di canna.",
+    "alimenti": [
+     {
+      "nome": "Lamponi con zucchero di canna",
+      "nome_en": "Raspberries, with brown sugar",
+      "grammi": 250,
+      "confidenza": 0.95
+     }
+    ]
+   },
+   "voci": [
+    "Lamponi con zucchero di canna 250g -> Raspberries, raw 128.5"
+   ]
+  },
+  {
+   "id": "dish_1565117962",
+   "foto": "inclinata",
+   "kcal_vere": 379.915985,
+   "grammi_veri": 304.0,
+   "kcal": 665.0,
+   "grammi": 350.0,
+   "err_kcal_pct": 75.0386996746136,
+   "err_grammi_pct": 15.131578947368421,
+   "riconoscimento": 0.7730263157894737,
+   "secondi": 3.24,
+   "token": 136,
+   "ingredienti_veri": "chicken breast 133g, bell peppers 69g, tuna 102g",
+   "risposta": {
+    "osservazioni": "Piatto bianco con tonno al naturale mescolato a verdure (carote, cipolla), pollo tagliato a cubetti e peperini crudi (rosso e verde).",
+    "piatto": "Insalata di tonno e pollo con verdure miste.",
+    "alimenti": [
+     {
+      "nome": "Insalata di tonno e pollo",
+      "nome_en": "Tuna salad with chicken and vegetables",
+      "grammi": 350,
+      "confidenza": 0.9
+     }
+    ]
+   },
+   "voci": [
+    "Insalata di tonno e pollo 350g -> Tuna salad with egg 665.0"
+   ]
+  },
+  {
+   "id": "dish_1567023161",
+   "foto": "alto",
+   "kcal_vere": 141.699997,
+   "grammi_veri": 134.0,
+   "kcal": 270.3,
+   "grammi": 135.0,
+   "err_kcal_pct": 90.7551204817598,
+   "err_grammi_pct": 0.7462686567164178,
+   "riconoscimento": 0.6268656716417911,
+   "secondi": 5.14,
+   "token": 246,
+   "ingredienti_veri": "chicken 50g, kimchi 44g, olives 40g",
+   "risposta": {
+    "osservazioni": "Piatto bianco quadrato con kimchi (circa 1/4 del piatto), olive nere (circa 15-20 g) e cubetti di tofu o formaggio (circa 60-80 g).",
+    "piatto": "Kimchi, olive nere e cubetti di tofu/formaggio su piatto bianco.",
+    "alimenti": [
+     {
+      "nome": "Kimchi",
+      "nome_en": "Kimchi",
+      "grammi": 45,
+      "confidenza": 0.9
+     },
+     {
+      "nome": "Olive nere",
+      "nome_en": "Black olives",
+      "grammi": 20,
+      "confidenza": 0.95
+     },
+     {
+      "nome": "Tofu o formaggio cubetti",
+      "nome_en": "Tofu cubes or cheese cubes",
+      "grammi": 70,
+      "confidenza": 0.6
+     }
+    ]
+   },
+   "voci": [
+    "Kimchi 45g -> Kimchi 6.8",
+    "Olive nere 20g -> Olive, nere 48.6",
+    "Tofu o formaggio cubetti 70g -> Cheese, processed cheese food 214.9"
+   ]
+  },
+  {
+   "id": "dish_1561492519",
+   "foto": "inclinata",
+   "kcal_vere": 271.320007,
+   "grammi_veri": 206.0,
+   "kcal": 271.8,
+   "grammi": 180.0,
+   "err_kcal_pct": 0.1769102858677266,
+   "err_grammi_pct": 12.62135922330097,
+   "riconoscimento": 1.0,
+   "secondi": 3.82,
+   "token": 169,
+   "ingredienti_veri": "banana with peel 124g, wheat bread 82g",
+   "risposta": {
+    "osservazioni": "Una fetta di pane scuro (probabilmente integrale o nero) su un piatto bianco, con una banana intera sullo sfondo.",
+    "piatto": "Fetta di pane scuro con banana",
+    "alimenti": [
+     {
+      "nome": "Pane scuro",
+      "nome_en": "Bread, dark rye or whole wheat",
+      "grammi": 60,
+      "confidenza": 0.95
+     },
+     {
+      "nome": "Banana",
+      "nome_en": "Banana, raw",
+      "grammi": 120,
+      "confidenza": 0.98
+     }
+    ]
+   },
+   "voci": [
+    "Pane scuro 60g -> Bread, rye 155.4",
+    "Banana 120g -> Banana, raw 116.4"
+   ]
+  },
+  {
+   "id": "dish_1567023262",
+   "foto": "alto",
+   "kcal_vere": 72.32,
+   "grammi_veri": 64.0,
+   "kcal": 25.2,
+   "grammi": 120.0,
+   "err_kcal_pct": 65.15486725663716,
+   "err_grammi_pct": 87.5,
+   "riconoscimento": 1.0,
+   "secondi": 3.64,
+   "token": 162,
+   "ingredienti_veri": "greek salad 64g",
+   "risposta": {
+    "osservazioni": "Insalata mista con lattuga verde e rossa, cetriolo, pomodorini, olive verdi, formaggio spalmabile bianco (probabilmente feta o caprino), olio d'oliva e spezie. La porzione occupa circa un quarto del piatto quadrato da 26 cm.",
+    "piatto": "Insalata mista con verdure fresche e formaggio",
+    "alimenti": [
+     {
+      "nome": "Insalata mista",
+      "nome_en": "Mixed greens salad with vegetables and cheese",
+      "grammi": 120,
+      "confidenza": 0.95
+     }
+    ]
+   },
+   "voci": [
+    "Insalata mista 120g -> Mixed salad greens, raw 25.2"
+   ]
+  },
+  {
+   "id": "dish_1562945879",
+   "foto": "inclinata",
+   "kcal_vere": 174.425323,
+   "grammi_veri": 234.0,
+   "kcal": 913.5,
+   "grammi": 350.0,
+   "err_kcal_pct": 423.7198270803833,
+   "err_grammi_pct": 49.572649572649574,
+   "riconoscimento": 0.2400865162395277,
+   "secondi": 4.07,
+   "token": 184,
+   "ingredienti_veri": "succotash 84g, cantaloupe 35g, honeydew melons 35g, mixed greens 19g, berries 51g",
+   "risposta": {
+    "osservazioni": "Insalata mista con lattuga rossa e verde, fette di melone e anguria, cubetti di mela verde, lamponi o more (o uva nera), due fragole intere, mais dolce mescolato a legumi scuri (fagioli neri o lenticchie) e pomodorini secchi. La porzione occupa circa metà del piatto bianco quadrato.",
+    "piatto": "Insalata mista con frutta fresca e verdura cotta",
+    "alimenti": [
+     {
+      "nome": "Insalata mista con frutta e mais",
+      "nome_en": "Mixed salad with fruit and corn",
+      "grammi": 350,
+      "confidenza": 0.9
+     }
+    ]
+   },
+   "voci": [
+    "Insalata mista con frutta e mais 350g -> Beef salad 913.5"
+   ]
+  },
+  {
+   "id": "dish_1559668314",
+   "foto": "alto",
+   "kcal_vere": 551.546021,
+   "grammi_veri": 300.0,
+   "kcal": 325.3,
+   "grammi": 310.0,
+   "err_kcal_pct": 41.020334185313615,
+   "err_grammi_pct": 3.3333333333333335,
+   "riconoscimento": 0.5,
+   "secondi": 5.14,
+   "token": 248,
+   "ingredienti_veri": "scrambled eggs 150g, garden salad 61g, hash browns 89g",
+   "risposta": {
+    "osservazioni": "Piatto bianco con uova strapazzate gialle, riso al curry o spezie marrone chiaro, insalata mista verde/rossa con lamponi rossi.",
+    "piatto": "Colazione o pranzo leggero composto da uova strapazzate, riso e insalata fresca con frutti di bosco.",
+    "alimenti": [
+     {
+      "nome": "Uova strapazzate",
+      "nome_en": "Scrambled eggs",
+      "grammi": 120,
+      "confidenza": 0.95
+     },
+     {
+      "nome": "Riso al curry",
+      "nome_en": "Curry rice",
+      "grammi": 130,
+      "confidenza": 0.85
+     },
+     {
+      "nome": "Insalata mista con lamponi",
+      "nome_en": "Mixed greens with raspberries",
+      "grammi": 60,
+      "confidenza": 0.9
+     }
+    ]
+   },
+   "voci": [
+    "Uova strapazzate 120g -> Egg, whole, cooked, scrambled 178.8",
+    "Riso al curry 130g -> Vegetable curry with rice 133.9",
+    "Insalata mista con lamponi 60g -> Mixed salad greens, raw 12.6"
+   ]
+  },
+  {
+   "id": "dish_1565721800",
+   "foto": "inclinata",
+   "kcal_vere": 33.345001,
+   "grammi_veri": 171.0,
+   "kcal": 34.2,
+   "grammi": 180.0,
+   "err_kcal_pct": 2.5640994882561237,
+   "err_grammi_pct": 5.263157894736842,
+   "riconoscimento": 1.0,
+   "secondi": 3.3,
+   "token": 140,
+   "ingredienti_veri": "zucchini 86g, chayote squash 86g",
+   "risposta": {
+    "osservazioni": "Zucchine gialle tagliate a rondelle e cubetti, circa 150-200 g totali su un piatto bianco quadrato (26 cm).",
+    "piatto": "Zucchine gialle saltate in padella con olio e spezie.",
+    "alimenti": [
+     {
+      "nome": "Zucchina gialla, saltata",
+      "nome_en": "Yellow squash, sautéed",
+      "grammi": 180,
+      "confidenza": 0.95
+     }
+    ]
+   },
+   "voci": [
+    "Zucchina gialla, saltata 180g -> Summer squash, yellow, raw 34.2"
+   ]
+  },
+  {
+   "id": "dish_1561661552",
+   "foto": "alto",
+   "kcal_vere": 394.725677,
+   "grammi_veri": 325.0,
+   "kcal": 342.4,
+   "grammi": 320.0,
+   "err_kcal_pct": 13.25621312443782,
+   "err_grammi_pct": 1.5384615384615385,
+   "riconoscimento": 0.5504366581227995,
+   "secondi": 3.81,
+   "token": 173,
+   "ingredienti_veri": "bok choy 11g, cucumbers 51g, pork 77g, broccoli 57g, white rice 113g, sugar 8g",
+   "risposta": {
+    "osservazioni": "Riso bianco in grumi (circa 1/3 del piatto), broccoli al vapore o saltati (2-3 pezzi medi), zucchine a rondelle (4-5 fette), funghi trifolati (6-8 pezzi), carne affumicata o arrosto tagliata a striscioline (4-5 pezzi).",
+    "piatto": "Piatto unico misto: riso con verdure e carne.",
+    "alimenti": [
+     {
+      "nome": "Riso bianco con verdure e carne",
+      "nome_en": "Rice, white with vegetables and meat",
+      "grammi": 320,
+      "confidenza": 0.95
+     }
+    ]
+   },
+   "voci": [
+    "Riso bianco con verdure e carne 320g -> Rice, white, with vegetables and gravy, fat added 342.4"
+   ]
+  },
+  {
+   "id": "dish_1563305083",
+   "foto": "inclinata",
+   "kcal_vere": 1234.856323,
+   "grammi_veri": 901.0,
+   "kcal": 272.7,
+   "grammi": 330.0,
+   "err_kcal_pct": 77.91645919279955,
+   "err_grammi_pct": 63.374028856825745,
+   "riconoscimento": 0.6452895956566194,
+   "secondi": 5.61,
+   "token": 274,
+   "ingredienti_veri": "lettuce 42g, olive oil 23g, chicken 382g, blue cheese 10g, beef 48g, mixed greens 16g, carrot 104g, walnuts 6g, spinach (raw) 10g, eggplant 84g, white rice 6g, wheat berry 38g, tofu 106g, vinegar 7g",
+   "risposta": {
+    "osservazioni": "Piatto bianco rettangolare con 4 fette di petto di pollo al forno (circa 150-200g totali), condito con erbe aromatiche fresche (finocchio o aneto) e semi tostati. Accanto: insalata mista verde (rucola, lattuga, germogli) con noci/cranberries e fette di carota arrotolate (circa 150g totali).",
+    "piatto": "Pollo al forno con finocchio e erbe aromatiche, servito con insalata mista e carote arrosto.",
+    "alimenti": [
+     {
+      "nome": "Pollo al forno con finocchio",
+      "nome_en": "Chicken breast, roasted with dill and seeds",
+      "grammi": 180,
+      "confidenza": 0.95
+     },
+     {
+      "nome": "Insalata mista con carote e noci",
+      "nome_en": "Mixed green salad with carrots and nuts",
+      "grammi": 150,
+      "confidenza": 0.9
+     }
+    ]
+   },
+   "voci": [
+    "Pollo al forno con finocchio 180g -> Chicken breast, roll, oven-roasted 241.2",
+    "Insalata mista con carote e noci 150g -> Mixed salad greens, raw 31.5"
+   ]
+  },
+  {
+   "id": "dish_1562775574",
+   "foto": "alto",
+   "kcal_vere": 242.477127,
+   "grammi_veri": 387.0,
+   "kcal": 526.4,
+   "grammi": 300.0,
+   "err_kcal_pct": 117.09264148448936,
+   "err_grammi_pct": 22.48062015503876,
+   "riconoscimento": 0.5099921638539068,
+   "secondi": 6.46,
+   "token": 326,
+   "ingredienti_veri": "egg whites 79g, brussels sprouts 44g, sweet potato 66g, cottage cheese 62g, pineapple 135g",
+   "risposta": {
+    "osservazioni": "Piatto bianco con cubetti di ananas (circa 1/3 del piatto), verdure cotte scure (spinaci o cavolfiori, circa 1/6), formaggio spalmato bianco con pepe (circa 1/4) e crostini dorati (circa 1/8).",
+    "piatto": "Insalata mista con ananas, verdure cotte, formaggio spalmato e crostini.",
+    "alimenti": [
+     {
+      "nome": "Ananas fresco",
+      "nome_en": "Pineapple, fresh",
+      "grammi": 120,
+      "confidenza": 0.95
+     },
+     {
+      "nome": "Verdure cotte miste",
+      "nome_en": "Mixed vegetables, cooked",
+      "grammi": 80,
+      "confidenza": 0.85
+     },
+     {
+      "nome": "Formaggio spalmato con pepe",
+      "nome_en": "Cream cheese with pepper",
+      "grammi": 60,
+      "confidenza": 0.9
+     },
+     {
+      "nome": "Crostini",
+      "nome_en": "Croutons",
+      "grammi": 40,
+      "confidenza": 0.85
+     }
+    ]
+   },
+   "voci": [
+    "Ananas fresco 120g -> Ananas, fresco 50.4",
+    "Verdure cotte miste 80g -> Classic mixed vegetables, cooked, from restaurant 80.0",
+    "Formaggio spalmato con pepe 60g -> Cheese, cream 210.0",
+    "Crostini 40g -> Croutons 186.0"
+   ]
+  },
+  {
+   "id": "dish_1560801859",
+   "foto": "inclinata",
+   "kcal_vere": 428.704285,
+   "grammi_veri": 262.0,
+   "kcal": 831.7,
+   "grammi": 390.0,
+   "err_kcal_pct": 94.00319266694524,
+   "err_grammi_pct": 48.854961832061065,
+   "riconoscimento": 0.5624526193118645,
+   "secondi": 6.62,
+   "token": 332,
+   "ingredienti_veri": "squash 41g, pepperoni pizza 82g, white rice 9g, cauliflower 54g, pork 64g",
+   "risposta": {
+    "osservazioni": "Piatto bianco con: 1 fetta di pizza (con mozzarella, salame/pepperoni, salsa rossa), 2 pezzi di patate arrosto (una gialla, una verde), 2 boccioli di cavolfiore lessi, e un pezzo di carne arrosto con insalata. La porzione occupa circa metà del piatto.",
+    "piatto": "Pizza al salame con contorno misto (patate, cavolfiore, carne)",
+    "alimenti": [
+     {
+      "nome": "Pizza al salame",
+      "nome_en": "Pizza, with pepperoni and cheese",
+      "grammi": 150,
+      "confidenza": 0.9
+     },
+     {
+      "nome": "Patate arrosto",
+      "nome_en": "Potatoes, roasted",
+      "grammi": 80,
+      "confidenza": 0.9
+     },
+     {
+      "nome": "Cavolfiore lessa",
+      "nome_en": "Cauliflower, steamed",
+      "grammi": 60,
+      "confidenza": 0.9
+     },
+     {
+      "nome": "Carne arrosto con insalata",
+      "nome_en": "Beef roast with salad",
+      "grammi": 100,
+      "confidenza": 0.8
+     }
+    ]
+   },
+   "voci": [
+    "Pizza al salame 150g -> Pizza with pepperoni, from restaurant or fast food, thick crust 430.5",
+    "Patate arrosto 80g -> Patate, cotte, arrosto 121.6",
+    "Cavolfiore lessa 60g -> Cavolfiore, cotto, bollito 18.6",
+    "Carne arrosto con insalata 100g -> Beef salad 261.0"
+   ]
+  },
+  {
+   "id": "dish_1561480439",
+   "foto": "alto",
+   "kcal_vere": 155.161987,
+   "grammi_veri": 189.0,
+   "kcal": 288.0,
+   "grammi": 220.0,
+   "err_kcal_pct": 85.6124722094465,
+   "err_grammi_pct": 16.402116402116402,
+   "riconoscimento": 0.31746031746031744,
+   "secondi": 4.99,
+   "token": 239,
+   "ingredienti_veri": "turkey bacon 16g, pineapple 60g, berries 113g",
+   "risposta": {
+    "osservazioni": "Piatto quadrato bianco con fette di cioccolato fondente (2), cubetti di mango o ananas giallo (6), mirtilli rossi freschi (circa 8-10 pezzi), more nere (4-5 pezzi) e lamponi rossi (3-4 pezzi).",
+    "piatto": "Fetta di cioccolato con frutta fresca mista.",
+    "alimenti": [
+     {
+      "nome": "Cioccolato fondente, fette",
+      "nome_en": "Chocolate bar, dark chocolate",
+      "grammi": 40,
+      "confidenza": 0.95
+     },
+     {
+      "nome": "Frutta fresca mista (mango/ananas, lamponi, more, mirtilli)",
+      "nome_en": "Mixed fresh fruit (mango/pineapple, raspberries, blackberries, blueberries)",
+      "grammi": 180,
+      "confidenza": 0.9
+     }
+    ]
+   },
+   "voci": [
+    "Cioccolato fondente, fette 40g -> Cioccolato, fondente 212.4",
+    "Frutta fresca mista (mango/ananas, lamponi, more, mirtilli) 180g -> Ananas, fresco 75.6"
+   ]
+  },
+  {
+   "id": "dish_1564773876",
+   "foto": "alto",
+   "kcal_vere": 258.327576,
+   "grammi_veri": 219.0,
+   "kcal": 230.9,
+   "grammi": 155.0,
+   "err_kcal_pct": 10.617362816891069,
+   "err_grammi_pct": 29.22374429223744,
+   "riconoscimento": 0.571557149176889,
+   "secondi": 5.42,
+   "token": 264,
+   "ingredienti_veri": "cherry tomatoes 59g, salmon 65g, lentils 13g, broccoli 58g, mayonnaise 10g",
+   "risposta": {
+    "osservazioni": "Piatto bianco con 4 pomodorini ciliegino (circa 15 g totali), due floretti di broccoli al vapore (circa 60 g) e un pezzo di pesce fritto o croccante con salsa verde (circa 80 g).",
+    "piatto": "Contorno misto: pomodorini, broccoli e pesce.",
+    "alimenti": [
+     {
+      "nome": "Pomodori ciliegino",
+      "nome_en": "Tomato, cherry",
+      "grammi": 15,
+      "confidenza": 0.95
+     },
+     {
+      "nome": "Broccoli al vapore",
+      "nome_en": "Broccoli, steamed",
+      "grammi": 60,
+      "confidenza": 0.92
+     },
+     {
+      "nome": "Pesce fritto con salsa verde",
+      "nome_en": "Fish, fried with green sauce",
+      "grammi": 80,
+      "confidenza": 0.75
+     }
+    ]
+   },
+   "voci": [
+    "Pomodori ciliegino 15g -> Pomodorini ciliegino, freschi 5.5",
+    "Broccoli al vapore 60g -> Broccoli, cooked, from restaurant 46.2",
+    "Pesce fritto con salsa verde 80g -> Fish, perch, fried 179.2"
+   ]
+  },
+  {
+   "id": "dish_1558115825",
+   "foto": "alto",
+   "kcal_vere": 42.779999,
+   "grammi_veri": 62.0,
+   "kcal": 76.8,
+   "grammi": 120.0,
+   "err_kcal_pct": 79.52314585140594,
+   "err_grammi_pct": 93.54838709677419,
+   "riconoscimento": 1.0,
+   "secondi": 2.98,
+   "token": 125,
+   "ingredienti_veri": "grapes 62g",
+   "risposta": {
+    "osservazioni": "Piatto bianco con circa 12 uva rossa (circa 8-9 g ciascuna) e 1 uva verde (circa 10 g).",
+    "piatto": "Uva mista in un piatto.",
+    "alimenti": [
+     {
+      "nome": "uva",
+      "nome_en": "Grapes, red and green",
+      "grammi": 120,
+      "confidenza": 0.95
+     }
+    ]
+   },
+   "voci": [
+    "uva 120g -> Uva, fresca 76.8"
+   ]
+  },
+  {
+   "id": "dish_1562085672",
+   "foto": "inclinata",
+   "kcal_vere": 122.084,
+   "grammi_veri": 46.0,
+   "kcal": 117.2,
+   "grammi": 40.0,
+   "err_kcal_pct": 4.000524229219226,
+   "err_grammi_pct": 13.043478260869565,
+   "riconoscimento": 1.0,
+   "secondi": 2.94,
+   "token": 121,
+   "ingredienti_veri": "bread 46g",
+   "risposta": {
+    "osservazioni": "Una fetta di pane tostato su un piatto bianco quadrato (circa 26 cm). Il pane occupa circa metà del piatto.",
+    "piatto": "Fetta di pane tostato su piatto bianco quadrato.",
+    "alimenti": [
+     {
+      "nome": "Pane tostato",
+      "nome_en": "Bread, white, toasted",
+      "grammi": 40,
+      "confidenza": 0.95
+     }
+    ]
+   },
+   "voci": [
+    "Pane tostato 40g -> Bread, white, toasted 117.2"
+   ]
+  },
+  {
+   "id": "dish_1561404505",
+   "foto": "alto",
+   "kcal_vere": 543.92334,
+   "grammi_veri": 442.0,
+   "kcal": 350.0,
+   "grammi": 350.0,
+   "err_kcal_pct": 35.652696940712275,
+   "err_grammi_pct": 20.81447963800905,
+   "riconoscimento": 0.5348407713328577,
+   "secondi": 3.23,
+   "token": 138,
+   "ingredienti_veri": "cherry tomatoes 11g, olive oil 10g, cucumbers 11g, wheat berry 25g, cauliflower 16g, carrot 89g, mixed greens 45g, steak 124g, beets 7g, broccoli 93g",
+   "risposta": {
+    "osservazioni": "Piatto quadrato bianco con verdure cotte (broccoli, carote, peperoni verdi) e pezzi di carne (probabilmente pollo o tacchino).",
+    "piatto": "Insalata mista di verdure cotte con pezzetti di carne.",
+    "alimenti": [
+     {
+      "nome": "Insalata mista di verdure cotte con carne",
+      "nome_en": "Mixed cooked vegetables with meat",
+      "grammi": 350,
+      "confidenza": 0.85
+     }
+    ]
+   },
+   "voci": [
+    "Insalata mista di verdure cotte con carne 350g -> Classic mixed vegetables, cooked, from restaurant 350.0"
+   ]
+  },
+  {
+   "id": "dish_1565724509",
+   "foto": "inclinata",
+   "kcal_vere": 30.809999,
+   "grammi_veri": 158.0,
+   "kcal": 153.2,
+   "grammi": 233.0,
+   "err_kcal_pct": 397.2411716079574,
+   "err_grammi_pct": 47.46835443037975,
+   "riconoscimento": 0.5,
+   "secondi": 5.26,
+   "token": 253,
+   "ingredienti_veri": "chayote squash 79g, zucchini 79g",
+   "risposta": {
+    "osservazioni": "Piatto bianco con broccoli al vapore (circa 150 g), cubetti di zucca o melagrana (circa 80 g) e un pezzo di noce pecan (circa 3 g).",
+    "piatto": "Broccoli e zucca al vapore con noce pecan.",
+    "alimenti": [
+     {
+      "nome": "Broccoli al vapore",
+      "nome_en": "Broccoli, steamed",
+      "grammi": 150,
+      "confidenza": 0.95
+     },
+     {
+      "nome": "Zucca o melagrana",
+      "nome_en": "Squash or pomegranate, cooked",
+      "grammi": 80,
+      "confidenza": 0.7
+     },
+     {
+      "nome": "Noce pecan",
+      "nome_en": "Pecan nut",
+      "grammi": 3,
+      "confidenza": 1.0
+     }
+    ]
+   },
+   "voci": [
+    "Broccoli al vapore 150g -> Broccoli, cooked, from restaurant 115.5",
+    "Zucca o melagrana 80g -> Squash, summer, all varieties, cooked, boiled, drained, with salt 16.0",
+    "Noce pecan 3g -> Noci pecan 21.7"
+   ]
+  },
+  {
+   "id": "dish_1562783691",
+   "foto": "alto",
+   "kcal_vere": 421.686005,
+   "grammi_veri": 423.0,
+   "kcal": 913.5,
+   "grammi": 350.0,
+   "err_kcal_pct": 116.63038117662927,
+   "err_grammi_pct": 17.257683215130022,
+   "riconoscimento": 1.0,
+   "secondi": 3.43,
+   "token": 151,
+   "ingredienti_veri": "mixed greens 270g, grilled chicken 153g",
+   "risposta": {
+    "osservazioni": "Insalata mista con lattuga verde e rossa, carote grattugiate, cavolo viola, cubetti di pollo (o tofu) in salsa cremosa arancione. Il cibo occupa circa i 2/3 della ciotola metallica.",
+    "piatto": "Insalata mista con pollo al curry",
+    "alimenti": [
+     {
+      "nome": "Insalata mista con pollo al curry",
+      "nome_en": "Mixed salad, chicken with curry sauce",
+      "grammi": 350,
+      "confidenza": 0.9
+     }
+    ]
+   },
+   "voci": [
+    "Insalata mista con pollo al curry 350g -> Beef salad 913.5"
+   ]
+  },
+  {
+   "id": "dish_1565118782",
+   "foto": "inclinata",
+   "kcal_vere": 557.521606,
+   "grammi_veri": 353.0,
+   "kcal": 913.5,
+   "grammi": 350.0,
+   "err_kcal_pct": 63.85015220378742,
+   "err_grammi_pct": 0.84985835694051,
+   "riconoscimento": 0.18495742203203772,
+   "secondi": 3.38,
+   "token": 146,
+   "ingredienti_veri": "shallots 10g, kale 24g, olive oil 10g, onions 10g, chard 24g, beef 152g, apple 12g, mixed greens 62g, spinach (cooked) 5g, bok choy 5g, millet 30g",
+   "risposta": {
+    "osservazioni": "Piattaforma bianca con fette di carne arrosto (petto di pollo o tacchino), insalata mista (rucola, spinaci, lattuga) e semi di quinoa gialli sparsi.",
+    "piatto": "Insalata mista con petto di pollo arrosto",
+    "alimenti": [
+     {
+      "nome": "Insalata mista con petto di pollo arrosto",
+      "nome_en": "Mixed salad with roasted chicken breast",
+      "grammi": 350,
+      "confidenza": 0.9
+     }
+    ]
+   },
+   "voci": [
+    "Insalata mista con petto di pollo arrosto 350g -> Beef salad 913.5"
+   ]
+  },
+  {
+   "id": "dish_1565637123",
+   "foto": "alto",
+   "kcal_vere": 229.710007,
+   "grammi_veri": 114.0,
+   "kcal": 379.8,
+   "grammi": 180.0,
+   "err_kcal_pct": 65.33890053819033,
+   "err_grammi_pct": 57.89473684210527,
+   "riconoscimento": 1.0,
+   "secondi": 3.5,
+   "token": 154,
+   "ingredienti_veri": "pasta salad 114g",
+   "risposta": {
+    "osservazioni": "Insalata mista con lattuga verde/rossa, pasta a forma di conchiglia (circa 30-40g), verdure tagliate (carote, cetrioli, cipolle) e condimento cremoso bianco. La porzione occupa circa metà del piatto quadrato.",
+    "piatto": "Insalata mista con pasta",
+    "alimenti": [
+     {
+      "nome": "Insalata mista con pasta",
+      "nome_en": "Mixed salad with pasta",
+      "grammi": 180,
+      "confidenza": 0.95
+     }
+    ]
+   },
+   "voci": [
+    "Insalata mista con pasta 180g -> Macaroni or pasta salad with meat 379.8"
+   ]
+  },
+  {
+   "id": "dish_1564429184",
+   "foto": "alto",
+   "kcal_vere": 389.65799,
+   "grammi_veri": 202.0,
+   "kcal": 498.4,
+   "grammi": 280.0,
+   "err_kcal_pct": 27.907039709361538,
+   "err_grammi_pct": 38.613861386138616,
+   "riconoscimento": 0.0,
+   "secondi": 3.47,
+   "token": 153,
+   "ingredienti_veri": "tempeh 202g",
+   "risposta": {
+    "osservazioni": "Riso colorato (probabilmente curry o pad thai) con cubetti di tofu, verdure verdi (fagiolini/peperoni), foglie aromatiche (basilico/basilico thai). Porzione occupa circa metà del piatto quadrato (26 cm lato).",
+    "piatto": "Riso al curry con tofu e verdure.",
+    "alimenti": [
+     {
+      "nome": "Riso al curry con tofu",
+      "nome_en": "Rice, fried with vegetables and tofu",
+      "grammi": 280,
+      "confidenza": 0.95
+     }
+    ]
+   },
+   "voci": [
+    "Riso al curry con tofu 280g -> Rice, fried, with beef 498.4"
+   ]
+  },
+  {
+   "id": "dish_1562958563",
+   "foto": "alto",
+   "kcal_vere": 130.839996,
+   "grammi_veri": 68.0,
+   "kcal": 219.2,
+   "grammi": 112.0,
+   "err_kcal_pct": 67.53286968917361,
+   "err_grammi_pct": 64.70588235294117,
+   "riconoscimento": 1.0,
+   "secondi": 4.31,
+   "token": 200,
+   "ingredienti_veri": "olives 21g, chicken salad 47g",
+   "risposta": {
+    "osservazioni": "Piatto bianco quadrato con 6 olive nere intere (circa 10-12 g totali) e una porzione di insalata di tonno o pollo (circa 80-100 g).",
+    "piatto": "Insalata mista con olive su piatto bianco quadrato.",
+    "alimenti": [
+     {
+      "nome": "Insalata di tonno con olive",
+      "nome_en": "Tuna salad with olives",
+      "grammi": 100,
+      "confidenza": 0.95
+     },
+     {
+      "nome": "Olive nere",
+      "nome_en": "Olives, black",
+      "grammi": 12,
+      "confidenza": 0.98
+     }
+    ]
+   },
+   "voci": [
+    "Insalata di tonno con olive 100g -> Tuna salad with egg 190.0",
+    "Olive nere 12g -> Olive, nere 29.2"
+   ]
+  },
+  {
+   "id": "dish_1559678367",
+   "foto": "inclinata",
+   "kcal_vere": 192.444122,
+   "grammi_veri": 215.0,
+   "kcal": 42.0,
+   "grammi": 200.0,
+   "err_kcal_pct": 78.17548306307843,
+   "err_grammi_pct": 6.976744186046512,
+   "riconoscimento": 0.838628337759,
+   "secondi": 3.43,
+   "token": 145,
+   "ingredienti_veri": "tomatoes 10g, cucumbers 16g, olive oil 16g, mustard greens 20g, broccoli 65g, spinach (raw) 78g, vinegar 8g",
+   "risposta": {
+    "osservazioni": "Insalata mista con spinaci freschi, broccoli al vapore e pezzetti di peperone rosso. La porzione occupa circa metà di un piatto quadrato da 26 cm.",
+    "piatto": "Insalata mista calda con verdure grigliate o al vapore",
+    "alimenti": [
+     {
+      "nome": "Insalata mista con broccoli e spinaci",
+      "nome_en": "Mixed salad, spinach and broccoli",
+      "grammi": 200,
+      "confidenza": 0.95
+     }
+    ]
+   },
+   "voci": [
+    "Insalata mista con broccoli e spinaci 200g -> Mixed salad greens, raw 42.0"
+   ]
+  },
+  {
+   "id": "dish_1565204855",
+   "foto": "alto",
+   "kcal_vere": 53.613285,
+   "grammi_veri": 105.0,
+   "kcal": 120.6,
+   "grammi": 180.0,
+   "err_kcal_pct": 124.94424656127676,
+   "err_grammi_pct": 71.42857142857143,
+   "riconoscimento": 1.0,
+   "secondi": 2.76,
+   "token": 114,
+   "ingredienti_veri": "brussels sprouts 103g",
+   "risposta": {
+    "osservazioni": "Brasati di Bruxelles arrostiti o al forno, circa 150-200 g totali.",
+    "piatto": "Brasati di Bruxelles",
+    "alimenti": [
+     {
+      "nome": "Brasati di Bruxelles",
+      "nome_en": "Brussels sprouts, roasted",
+      "grammi": 180,
+      "confidenza": 0.95
+     }
+    ]
+   },
+   "voci": [
+    "Brasati di Bruxelles 180g -> Brussels sprouts, fresh, cooked, fat added 120.6"
+   ]
+  },
+  {
+   "id": "dish_1562686664",
+   "foto": "inclinata",
+   "kcal_vere": 119.129997,
+   "grammi_veri": 209.0,
+   "kcal": 81.7,
+   "grammi": 250.0,
+   "err_kcal_pct": 31.41945600821261,
+   "err_grammi_pct": 19.617224880382775,
+   "riconoscimento": 1.0,
+   "secondi": 4.19,
+   "token": 191,
+   "ingredienti_veri": "berries 209g",
+   "risposta": {
+    "osservazioni": "Frutta fresca mista: circa 8-10 lamelle di fragole tagliate a metà (ognuna ~30g), 25-30 bacche di mirtilli neri (ognuno ~1g) e 4-5 bacche di mirtillo blu (ognuno ~1,5g). Occupano circa metà del piatto quadrato bianco.",
+    "piatto": "Frutta fresca mista: fragole tagliate a metà, mirtilli neri e mirtilli blu su un piatto bianco quadrato.",
+    "alimenti": [
+     {
+      "nome": "Frutta mista",
+      "nome_en": "Mixed berries and strawberries",
+      "grammi": 250,
+      "confidenza": 0.95
+     }
+    ]
+   },
+   "voci": [
+    "Frutta mista 250g -> Strawberries, raw 81.7"
+   ]
+  },
+  {
+   "id": "dish_1566587182",
+   "foto": "alto",
+   "kcal_vere": 531.260986,
+   "grammi_veri": 377.0,
+   "kcal": 390.0,
+   "grammi": 260.0,
+   "err_kcal_pct": 26.58975338347168,
+   "err_grammi_pct": 31.03448275862069,
+   "riconoscimento": 0.8769254861313348,
+   "secondi": 5.75,
+   "token": 277,
+   "ingredienti_veri": "millet 21g, avocado 88g, vinegar 8g, olive oil 20g, bell peppers 10g, cherry tomatoes 8g, chicken 83g, celery root 8g, mixed greens 101g, tomatoes 10g",
+   "risposta": {
+    "osservazioni": "Piatto quadrato bianco con: 1 porzione di pollo panato (circa 1/3 del piatto), 4 fette di avocado (circa 1/6 del piatto), insalata mista con rucola, pomodorini e peperoni (circa 1/2 del piatto).",
+    "piatto": "Pollo al forno con insalata mista e avocado.",
+    "alimenti": [
+     {
+      "nome": "Pollo al forno",
+      "nome_en": "Chicken breast, breaded and baked",
+      "grammi": 120,
+      "confidenza": 0.95
+     },
+     {
+      "nome": "Insalata mista con pomodorini e peperoni",
+      "nome_en": "Mixed green salad with cherry tomatoes and peppers",
+      "grammi": 80,
+      "confidenza": 0.9
+     },
+     {
+      "nome": "Avocado a fette",
+      "nome_en": "Avocado, sliced",
+      "grammi": 60,
+      "confidenza": 0.95
+     }
+    ]
+   },
+   "voci": [
+    "Pollo al forno 120g -> Chicken breast, baked, broiled, or roasted, skin eaten, from raw 230.4",
+    "Insalata mista con pomodorini e peperoni 80g -> Mixed salad greens, raw 16.8",
+    "Avocado a fette 60g -> Avocado, fresco 142.8"
+   ]
+  },
+  {
+   "id": "dish_1561654326",
+   "foto": "inclinata",
+   "kcal_vere": 59.79258,
+   "grammi_veri": 46.0,
+   "kcal": 25.2,
+   "grammi": 120.0,
+   "err_kcal_pct": 57.85430232313106,
+   "err_grammi_pct": 160.8695652173913,
+   "riconoscimento": 1.0,
+   "secondi": 3.31,
+   "token": 139,
+   "ingredienti_veri": "granola 7g, mixed greens 30g",
+   "risposta": {
+    "osservazioni": "Insalata mista con lattuga verde e rossa, lamponi freschi (2 pezzi), possibile condimento leggero. Occupa circa metà di un piatto quadrato da 26 cm.",
+    "piatto": "Insalata mista con lamponi",
+    "alimenti": [
+     {
+      "nome": "Insalata mista con lamponi",
+      "nome_en": "Mixed greens, salad with raspberries",
+      "grammi": 120,
+      "confidenza": 0.95
+     }
+    ]
+   },
+   "voci": [
+    "Insalata mista con lamponi 120g -> Mixed salad greens, raw 25.2"
+   ]
+  },
+  {
+   "id": "dish_1562963084",
+   "foto": "alto",
+   "kcal_vere": 375.127289,
+   "grammi_veri": 424.0,
+   "kcal": 423.6,
+   "grammi": 300.0,
+   "err_kcal_pct": 12.921670169402152,
+   "err_grammi_pct": 29.245283018867923,
+   "riconoscimento": 0.4542549821653463,
+   "secondi": 5.04,
+   "token": 222,
+   "ingredienti_veri": "quinoa 33g, arugula 8g, roasted potatoes 69g, fish 164g, cherry tomatoes 73g, pepper 7g, olive oil 7g, onions 7g, radishes 35g, tomatillo 16g",
+   "risposta": {
+    "osservazioni": "Piatto quadrato bianco con porzione di carne fritta o al forno (petto di pollo o tacchino) coperta da salsa rossa piccante, 4-5 pomodorini ciliegino, 3 patate arrosto piccole e 6 fette di ravanelli.",
+    "piatto": "Pollo alla marinara con contorno misto",
+    "alimenti": [
+     {
+      "nome": "Pollo alla marinara",
+      "nome_en": "Chicken breast, fried with spicy tomato sauce",
+      "grammi": 180,
+      "confidenza": 0.9
+     },
+     {
+      "nome": "Contorno misto (pomodorini, patate e ravanelli)",
+      "nome_en": "Mixed vegetables: cherry tomatoes, roasted potatoes and radish slices",
+      "grammi": 120,
+      "confidenza": 0.95
+     }
+    ]
+   },
+   "voci": [
+    "Pollo alla marinara 180g -> Chicken breast, grilled with sauce, skin eaten 363.6",
+    "Contorno misto (pomodorini, patate e ravanelli) 120g -> Tomatoes, fresh, cooked 60.0"
+   ]
+  },
+  {
+   "id": "dish_1565382886",
+   "foto": "inclinata",
+   "kcal_vere": 470.086212,
+   "grammi_veri": 348.0,
+   "kcal": 684.6,
+   "grammi": 480.0,
+   "err_kcal_pct": 45.63286106336598,
+   "err_grammi_pct": 37.93103448275862,
+   "riconoscimento": 0.5861918869797007,
+   "secondi": 6.99,
+   "token": 348,
+   "ingredienti_veri": "tofu 51g, carrot 43g, roasted potatoes 38g, caesar salad 54g, rice noodles 25g, cabbage 13g, pepperoni pizza 102g, mixed greens 13g",
+   "risposta": {
+    "osservazioni": "Piatto bianco rettangolare con: insalata Caesar (lattuga, croutons, formaggio grattugiato), pasta tagliata a striscioline con verdure (carote, cipolla), cubetti di tofu o pane tostato condito, patate al forno e verdure grigliate (peperoni, pomodori).",
+    "piatto": "Piatto misto con insalata Caesar, pasta alle verdure, tofu/pangrattato e contorno di verdure grigliate.",
+    "alimenti": [
+     {
+      "nome": "Insalata Caesar",
+      "nome_en": "Caesar salad",
+      "grammi": 180,
+      "confidenza": 0.95
+     },
+     {
+      "nome": "Pasta alle verdure",
+      "nome_en": "Pasta with vegetables",
+      "grammi": 120,
+      "confidenza": 0.9
+     },
+     {
+      "nome": "Tofu o pane tostato condito",
+      "nome_en": "Tofu or toasted bread cubes with seasoning",
+      "grammi": 80,
+      "confidenza": 0.75
+     },
+     {
+      "nome": "Verdure grigliate e patate al forno",
+      "nome_en": "Grilled vegetables and roasted potatoes",
+      "grammi": 100,
+      "confidenza": 0.9
+     }
+    ]
+   },
+   "voci": [
+    "Insalata Caesar 180g -> Caesar salad, with romaine, no dressing 138.6",
+    "Pasta alle verdure 120g -> Pasta, vegetable, cooked 153.6",
+    "Tofu o pane tostato condito 80g -> Bread, wheat, toasted 250.4",
+    "Verdure grigliate e patate al forno 100g -> Potato, baked, peel eaten, with vegetables 142.0"
+   ]
+  },
+  {
+   "id": "dish_1564086658",
+   "foto": "alto",
+   "kcal_vere": 260.852997,
+   "grammi_veri": 230.0,
+   "kcal": 543.4,
+   "grammi": 380.0,
+   "err_kcal_pct": 108.31656383077706,
+   "err_grammi_pct": 65.21739130434783,
+   "riconoscimento": 1.0,
+   "secondi": 5.71,
+   "token": 262,
+   "ingredienti_veri": "cheese pizza 49g, corn on the cob 82g, caesar salad 99g",
+   "risposta": {
+    "osservazioni": "Insalata Caesar con lattuga romana, formaggio grattugiato (probabilmente Parmigiano), croutons e salsa bianca cremosa; un trancio di pizza rettangolare con mozzarella e pomodoro; due metà di mais dolce cotto. Il cibo occupa circa i 3/4 del piatto quadrato.",
+    "piatto": "Insalata Caesar con trancio di pizza e mais",
+    "alimenti": [
+     {
+      "nome": "Insalata Caesar",
+      "nome_en": "Caesar salad",
+      "grammi": 180,
+      "confidenza": 0.95
+     },
+     {
+      "nome": "Pizza, trancio rettangolare",
+      "nome_en": "Pizza, rectangular slice",
+      "grammi": 140,
+      "confidenza": 0.9
+     },
+     {
+      "nome": "Mais dolce, metà",
+      "nome_en": "Sweet corn, half ear",
+      "grammi": 60,
+      "confidenza": 0.95
+     }
+    ]
+   },
+   "voci": [
+    "Insalata Caesar 180g -> Caesar salad, with romaine, no dressing 138.6",
+    "Pizza, trancio rettangolare 140g -> Pizza con pomodoro 347.2",
+    "Mais dolce, metà 60g -> Corn, sweet, yellow, cooked, boiled, drained, with salt 57.6"
+   ]
+  },
+  {
+   "id": "dish_1564589366",
+   "foto": "alto",
+   "kcal_vere": 324.25,
+   "grammi_veri": 348.0,
+   "kcal": 537.6,
+   "grammi": 280.0,
+   "err_kcal_pct": 65.79799537393987,
+   "err_grammi_pct": 19.54022988505747,
+   "riconoscimento": 0.46264367816091956,
+   "secondi": 3.14,
+   "token": 133,
+   "ingredienti_veri": "egg whites 187g, roasted potatoes 161g",
+   "risposta": {
+    "osservazioni": "Piatto quadrato bianco con formaggio spalmato (tipo ricotta o mozzarella) condito con spezie nere e cubetti di patate fritte dorate.",
+    "piatto": "Formaggio spalmato con patate fritte",
+    "alimenti": [
+     {
+      "nome": "Formaggio spalmato con patate fritte",
+      "nome_en": "Cheese spread with fried potatoes",
+      "grammi": 280,
+      "confidenza": 0.95
+     }
+    ]
+   },
+   "voci": [
+    "Formaggio spalmato con patate fritte 280g -> Patate, fritte 537.6"
+   ]
+  },
+  {
+   "id": "dish_1561060477",
+   "foto": "alto",
+   "kcal_vere": 141.018997,
+   "grammi_veri": 105.0,
+   "kcal": 369.3,
+   "grammi": 190.0,
+   "err_kcal_pct": 161.8796104470946,
+   "err_grammi_pct": 80.95238095238095,
+   "riconoscimento": 1.0,
+   "secondi": 3.89,
+   "token": 173,
+   "ingredienti_veri": "pineapple 64g, cheese pizza 41g",
+   "risposta": {
+    "osservazioni": "Un trancio di pizza con mozzarella e salsa rossa (circa 1/6 della pizza intera) e 8 cubetti di ananas fresco.",
+    "piatto": "Pizza margherita con ananas",
+    "alimenti": [
+     {
+      "nome": "Pizza margherita con ananas",
+      "nome_en": "Pizza, with pineapple",
+      "grammi": 150,
+      "confidenza": 0.9
+     },
+     {
+      "nome": "Ananas fresco",
+      "nome_en": "Pineapple, fresh",
+      "grammi": 40,
+      "confidenza": 0.95
+     }
+    ]
+   },
+   "voci": [
+    "Pizza margherita con ananas 150g -> Pizza Napoletana Margherita STG 352.5",
+    "Ananas fresco 40g -> Ananas, fresco 16.8"
+   ]
+  },
+  {
+   "id": "dish_1562875211",
+   "foto": "inclinata",
+   "kcal_vere": 282.240021,
+   "grammi_veri": 147.0,
+   "kcal": 354.3,
+   "grammi": 230.0,
+   "err_kcal_pct": 25.531453244896124,
+   "err_grammi_pct": 56.4625850340136,
+   "riconoscimento": 1.0,
+   "secondi": 3.98,
+   "token": 181,
+   "ingredienti_veri": "pizza 98g, caesar salad 49g",
+   "risposta": {
+    "osservazioni": "Trancio di pizza con formaggio fuso, salame o pancetta, cipolla rossa e pomodoro; insalata mista (lattuga) con crouton.",
+    "piatto": "Pizza al taglio con salumi e verdure, servita con insalata fresca.",
+    "alimenti": [
+     {
+      "nome": "Pizza",
+      "nome_en": "Pizza with ham and vegetables",
+      "grammi": 150,
+      "confidenza": 0.9
+     },
+     {
+      "nome": "Insalata mista",
+      "nome_en": "Mixed green salad",
+      "grammi": 80,
+      "confidenza": 0.95
+     }
+    ]
+   },
+   "voci": [
+    "Pizza 150g -> Pizza with beans and vegetables, thick crust 337.5",
+    "Insalata mista 80g -> Mixed salad greens, raw 16.8"
+   ]
+  },
+  {
+   "id": "dish_1558628515",
+   "foto": "alto",
+   "kcal_vere": 31.92,
+   "grammi_veri": 56.0,
+   "kcal": 66.0,
+   "grammi": 150.0,
+   "err_kcal_pct": 106.76691729323306,
+   "err_grammi_pct": 167.85714285714286,
+   "riconoscimento": 1.0,
+   "secondi": 2.99,
+   "token": 126,
+   "ingredienti_veri": "berries 56g",
+   "risposta": {
+    "osservazioni": "Piatto bianco quadrato con frutti di bosco: lamponi (4), more nere (5), mirtilli rossi (1).",
+    "piatto": "Frutti di bosco misti su piatto bianco.",
+    "alimenti": [
+     {
+      "nome": "Frutti di bosco misti",
+      "nome_en": "Mixed berries, fresh",
+      "grammi": 150,
+      "confidenza": 0.95
+     }
+    ]
+   },
+   "voci": [
+    "Frutti di bosco misti 150g -> Berries, NFS 66.0"
+   ]
+  },
+  {
+   "id": "dish_1562963484",
+   "foto": "inclinata",
+   "kcal_vere": 100.539413,
+   "grammi_veri": 80.0,
+   "kcal": 25.2,
+   "grammi": 120.0,
+   "err_kcal_pct": 74.93520277465714,
+   "err_grammi_pct": 50.0,
+   "riconoscimento": 1.0,
+   "secondi": 3.5,
+   "token": 153,
+   "ingredienti_veri": "lettuce 9g, mixed greens 19g, carrot 8g, arugula 28g, olive oil 8g",
+   "risposta": {
+    "osservazioni": "Insalata mista con rucola, fette di cetriolo, noci e semi (probabilmente girasole o zucca). Occupa circa metà del piatto bianco quadrato.",
+    "piatto": "Insalata mista con rucola, cetriolo e noci",
+    "alimenti": [
+     {
+      "nome": "Insalata mista con rucola, cetriolo e noci",
+      "nome_en": "Mixed salad with arugula, cucumber and nuts",
+      "grammi": 120,
+      "confidenza": 0.95
+     }
+    ]
+   },
+   "voci": [
+    "Insalata mista con rucola, cetriolo e noci 120g -> Mixed salad greens, raw 25.2"
+   ]
+  },
+  {
+   "id": "dish_1563476323",
+   "foto": "alto",
+   "kcal_vere": 686.97113,
+   "grammi_veri": 339.0,
+   "kcal": 323.9,
+   "grammi": 230.0,
+   "err_kcal_pct": 52.85100263238137,
+   "err_grammi_pct": 32.15339233038348,
+   "riconoscimento": 0.8031302556952201,
+   "secondi": 4.29,
+   "token": 197,
+   "ingredienti_veri": "shallots 6g, salmon 209g, spinach (raw) 10g, brown rice 42g, brownies 51g, garlic 6g",
+   "risposta": {
+    "osservazioni": "Piatto quadrato bianco con riso misto a pezzetti di salmone (circa 150-200g), un triangolo di dolce scuro (probabilmente torta o budino, circa 40-60g).",
+    "piatto": "Riso al salmone con un pezzo di torta.",
+    "alimenti": [
+     {
+      "nome": "Riso al salmone",
+      "nome_en": "Rice with salmon",
+      "grammi": 180,
+      "confidenza": 0.9
+     },
+     {
+      "nome": "Torta scura",
+      "nome_en": "Dark cake slice",
+      "grammi": 50,
+      "confidenza": 0.6
+     }
+    ]
+   },
+   "voci": [
+    "Riso al salmone 180g -> Riso, integrale, cotto, bollito 203.4",
+    "Torta scura 50g -> Cake, torte 120.5"
+   ]
+  },
+  {
+   "id": "dish_1559674689",
+   "foto": "inclinata",
+   "kcal_vere": 63.720001,
+   "grammi_veri": 177.0,
+   "kcal": 68.0,
+   "grammi": 200.0,
+   "err_kcal_pct": 6.716884703124842,
+   "err_grammi_pct": 12.994350282485875,
+   "riconoscimento": 1.0,
+   "secondi": 3.16,
+   "token": 135,
+   "ingredienti_veri": "honeydew melons 177g",
+   "risposta": {
+    "osservazioni": "Fette di melone verde (tipo cantalupo o honeydew) tagliate a cubetti irregolari su un piatto bianco quadrato. Circa 8-10 pezzi, occupano circa metà del piatto.",
+    "piatto": "Melone fresco tagliato a cubetti",
+    "alimenti": [
+     {
+      "nome": "Melone",
+      "nome_en": "Melon, cantalope",
+      "grammi": 200,
+      "confidenza": 0.95
+     }
+    ]
+   },
+   "voci": [
+    "Melone 200g -> Melone, d'estate, fresco 68.0"
+   ]
+  },
+  {
+   "id": "dish_1566419546",
+   "foto": "alto",
+   "kcal_vere": 306.436981,
+   "grammi_veri": 177.0,
+   "kcal": 427.8,
+   "grammi": 230.0,
+   "err_kcal_pct": 39.60456032556985,
+   "err_grammi_pct": 29.943502824858758,
+   "riconoscimento": 1.0,
+   "secondi": 4.22,
+   "token": 194,
+   "ingredienti_veri": "caesar salad 74g, cheese pizza 103g",
+   "risposta": {
+    "osservazioni": "Piatto bianco con due fette di pizza al formaggio (circa 1/3 del piatto) e insalata mista con maionese (circa 1/4 del piatto).",
+    "piatto": "Pizza al formaggio con insalata mista in maionese.",
+    "alimenti": [
+     {
+      "nome": "Pizza al formaggio",
+      "nome_en": "Pizza, cheese",
+      "grammi": 150,
+      "confidenza": 0.95
+     },
+     {
+      "nome": "Insalata mista con maionese",
+      "nome_en": "Mixed salad with mayonnaise",
+      "grammi": 80,
+      "confidenza": 0.9
+     }
+    ]
+   },
+   "voci": [
+    "Pizza al formaggio 150g -> Pizza, cheese, stuffed crust 411.0",
+    "Insalata mista con maionese 80g -> Mixed salad greens, raw 16.8"
+   ]
+  },
+  {
+   "id": "dish_1564675193",
+   "foto": "alto",
+   "kcal_vere": 478.808777,
+   "grammi_veri": 803.0,
+   "kcal": 592.8,
+   "grammi": 450.0,
+   "err_kcal_pct": 23.80725426844043,
+   "err_grammi_pct": 43.960149439601494,
+   "riconoscimento": 0.35049753596973743,
+   "secondi": 5.55,
+   "token": 272,
+   "ingredienti_veri": "grapes 46g, watermelon 77g, egg whites 519g, sweet potato 157g",
+   "risposta": {
+    "osservazioni": "Piatto quadrato bianco con: ricotta o formaggio spalmabile (circa metà del piatto), cubetti di patate fritte (quartino destro superiore), uva rossa tagliata a metà (quartino destro inferiore) e cubetti di anguria (angolo inferiore destro).",
+    "piatto": "Piatto misto con formaggio, patate fritte, frutta fresca.",
+    "alimenti": [
+     {
+      "nome": "Ricotta o formaggio spalmabile",
+      "nome_en": "Ricotta cheese, plain",
+      "grammi": 180,
+      "confidenza": 0.95
+     },
+     {
+      "nome": "Patate fritte",
+      "nome_en": "Potatoes, fried",
+      "grammi": 120,
+      "confidenza": 0.9
+     },
+     {
+      "nome": "Frutta mista (uva e anguria)",
+      "nome_en": "Mixed fruit, grapes and watermelon",
+      "grammi": 150,
+      "confidenza": 0.85
+     }
+    ]
+   },
+   "voci": [
+    "Ricotta o formaggio spalmabile 180g -> Cheese, Ricotta 266.4",
+    "Patate fritte 120g -> Patate, fritte 230.4",
+    "Frutta mista (uva e anguria) 150g -> Uva, fresca 96.0"
+   ]
+  },
+  {
+   "id": "dish_1558459115",
+   "foto": "alto",
+   "kcal_vere": 271.540009,
+   "grammi_veri": 298.0,
+   "kcal": 443.7,
+   "grammi": 495.0,
+   "err_kcal_pct": 63.40133508649917,
+   "err_grammi_pct": 66.10738255033557,
+   "riconoscimento": 0.7953020134228188,
+   "secondi": 7.95,
+   "token": 410,
+   "ingredienti_veri": "almonds 20g, apple 143g, white rice 32g, cherry tomatoes 61g, grapes 42g",
+   "risposta": {
+    "osservazioni": "Piatto quadrato bianco con: 1 mela rossa media (circa 180g), 12 ciliegie rosse/rosseggianti medie (circa 150g totali), 1 uva verde piccola (circa 30g), 6 mandorle intere (circa 15g), e una porzione di riso bianco cotto che occupa circa 1/4 del piatto (circa 120g).",
+    "piatto": "Piatto unico misto: frutta fresca, noci e riso.",
+    "alimenti": [
+     {
+      "nome": "Mela rossa",
+      "nome_en": "Apple, red",
+      "grammi": 180,
+      "confidenza": 0.95
+     },
+     {
+      "nome": "Ciliegie miste",
+      "nome_en": "Cherries, sweet, raw",
+      "grammi": 150,
+      "confidenza": 0.92
+     },
+     {
+      "nome": "Uva verde",
+      "nome_en": "Grapes, green, seedless",
+      "grammi": 30,
+      "confidenza": 0.88
+     },
+     {
+      "nome": "Mandorle intere",
+      "nome_en": "Almonds, raw",
+      "grammi": 15,
+      "confidenza": 0.96
+     },
+     {
+      "nome": "Riso bianco cotto",
+      "nome_en": "Rice, white, cooked",
+      "grammi": 120,
+      "confidenza": 0.94
+     }
+    ]
+   },
+   "voci": [
+    "Mela rossa 180g -> Mele, fresche, renette 77.4",
+    "Ciliegie miste 150g -> Cherries, sweet, raw 94.5",
+    "Uva verde 30g -> Grapes, green, seedless, raw 21.6",
+    "Mandorle intere 15g -> Mandorle dolci, secche 94.2",
+    "Riso bianco cotto 120g -> Rice, white, medium-grain, enriched, cooked 156.0"
+   ]
+  },
+  {
+   "id": "dish_1564687046",
+   "foto": "alto",
+   "kcal_vere": 374.793854,
+   "grammi_veri": 308.0,
+   "kcal": 245.2,
+   "grammi": 260.0,
+   "err_kcal_pct": 34.57736903017626,
+   "err_grammi_pct": 15.584415584415584,
+   "riconoscimento": 0.2994616750548171,
+   "secondi": 4.92,
+   "token": 234,
+   "ingredienti_veri": "white rice 20g, olive oil 6g, steak 51g, green beans 82g, millet 7g, ketchup 23g, fish 98g",
+   "risposta": {
+    "osservazioni": "Piatto bianco quadrato con fette di carne arrosto (2 pezzi), verdure cotte in salsa rossa (1 porzione) e fagiolini verdi (1 porzione).",
+    "piatto": "Fette di carne arrosto con verdure miste.",
+    "alimenti": [
+     {
+      "nome": "Carne arrosto",
+      "nome_en": "Beef, roasted",
+      "grammi": 80,
+      "confidenza": 0.95
+     },
+     {
+      "nome": "Verdure miste in salsa",
+      "nome_en": "Mixed vegetables with tomato sauce",
+      "grammi": 120,
+      "confidenza": 0.85
+     },
+     {
+      "nome": "Fagiolini verdi",
+      "nome_en": "Green beans, cooked",
+      "grammi": 60,
+      "confidenza": 0.9
+     }
+    ]
+   },
+   "voci": [
+    "Carne arrosto 80g -> Beef, roast 164.8",
+    "Verdure miste in salsa 120g -> Mixed vegetable juice 33.6",
+    "Fagiolini verdi 60g -> Green beans, cooked, from restaurant 46.8"
+   ]
+  },
+  {
+   "id": "dish_1562613918",
+   "foto": "alto",
+   "kcal_vere": 133.659988,
+   "grammi_veri": 207.0,
+   "kcal": 344.4,
+   "grammi": 280.0,
+   "err_kcal_pct": 157.66873478995075,
+   "err_grammi_pct": 35.26570048309179,
+   "riconoscimento": 1.0,
+   "secondi": 3.52,
+   "token": 155,
+   "ingredienti_veri": "apple 7g, bulgur 7g, mustard greens 20g, olive oil 6g, arugula 13g, broccoli 105g, squash 44g",
+   "risposta": {
+    "osservazioni": "Insalata mista con rucola, broccoli al vapore e fette di zucca arrostita. Il piatto è quadrato (circa 26 cm), occupato per circa il 90% da verdure.",
+    "piatto": "Insalata mista con broccoli e zucca",
+    "alimenti": [
+     {
+      "nome": "Insalata mista con broccoli e zucca",
+      "nome_en": "Mixed salad, arugula with steamed broccoli and roasted pumpkin",
+      "grammi": 280,
+      "confidenza": 0.95
+     }
+    ]
+   },
+   "voci": [
+    "Insalata mista con broccoli e zucca 280g -> Broccoli slaw salad 344.4"
+   ]
+  },
+  {
+   "id": "dish_1566587102",
+   "foto": "inclinata",
+   "kcal_vere": 213.599411,
+   "grammi_veri": 146.0,
+   "kcal": 250.2,
+   "grammi": 180.0,
+   "err_kcal_pct": 17.135154459765804,
+   "err_grammi_pct": 23.28767123287671,
+   "riconoscimento": 0.08333333333333334,
+   "secondi": 3.11,
+   "token": 131,
+   "ingredienti_veri": "chicken 83g, millet 21g, tomatoes 10g, bell peppers 10g",
+   "risposta": {
+    "osservazioni": "Una fetta di lasagna al forno con salsa rossa, formaggio fuso e strati visibili. Occupa circa un quarto del piatto quadrato bianco (circa 26 cm).",
+    "piatto": "Lasagna al forno.",
+    "alimenti": [
+     {
+      "nome": "Lasagna al forno",
+      "nome_en": "Lasagna, baked with tomato sauce and cheese",
+      "grammi": 180,
+      "confidenza": 0.95
+     }
+    ]
+   },
+   "voci": [
+    "Lasagna al forno 180g -> Lasagna with meat 250.2"
+   ]
+  },
+  {
+   "id": "dish_1561579505",
+   "foto": "alto",
+   "kcal_vere": 31.5,
+   "grammi_veri": 126.0,
+   "kcal": 4.6,
+   "grammi": 20.0,
+   "err_kcal_pct": 85.39682539682539,
+   "err_grammi_pct": 84.12698412698413,
+   "riconoscimento": 1.0,
+   "secondi": 2.84,
+   "token": 114,
+   "ingredienti_veri": "cauliflower 126g",
+   "risposta": {
+    "osservazioni": "Caulifiori lessati o al vapore, circa 15-20 g totali su un piatto quadrato bianco.",
+    "piatto": "Cauliflower steamed",
+    "alimenti": [
+     {
+      "nome": "Cauliflower",
+      "nome_en": "Cauliflower, steamed",
+      "grammi": 20,
+      "confidenza": 0.95
+     }
+    ]
+   },
+   "voci": [
+    "Cauliflower 20g -> Cauliflower, cooked, boiled, drained, with salt 4.6"
+   ]
+  },
+  {
+   "id": "dish_1562949242",
+   "foto": "inclinata",
+   "kcal_vere": 139.558533,
+   "grammi_veri": 119.0,
+   "kcal": 351.0,
+   "grammi": 310.0,
+   "err_kcal_pct": 151.5073728956437,
+   "err_grammi_pct": 160.50420168067228,
+   "riconoscimento": 0.6169815339477608,
+   "secondi": 6.07,
+   "token": 277,
+   "ingredienti_veri": "bacon 12g, cantaloupe 45g, sweet potato 60g",
+   "risposta": {
+    "osservazioni": "Piatto bianco con: 3-4 fette di bacon croccante (circa 1/3 del piatto), cubetti di patate arrosto condite (circa 1/4 del piatto), cubetti di melone o anguria (circa 1/2 del piatto).",
+    "piatto": "Colazione o spuntino misto con bacon, patate e frutta fresca.",
+    "alimenti": [
+     {
+      "nome": "Bacon croccante",
+      "nome_en": "Bacon, crispy",
+      "grammi": 40,
+      "confidenza": 0.95
+     },
+     {
+      "nome": "Patate arrosto cubetti",
+      "nome_en": "Potatoes, roasted, cubed",
+      "grammi": 120,
+      "confidenza": 0.9
+     },
+     {
+      "nome": "Frutta fresca cubetti (melone/anguria)",
+      "nome_en": "Melon or watermelon, cubed",
+      "grammi": 150,
+      "confidenza": 0.85
+     }
+    ]
+   },
+   "voci": [
+    "Bacon croccante 40g -> Bacon, meatless 123.6",
+    "Patate arrosto cubetti 120g -> Patate, cotte, arrosto 182.4",
+    "Frutta fresca cubetti (melone/anguria) 150g -> Watermelon, raw 45.0"
+   ]
+  },
+  {
+   "id": "dish_1565811139",
+   "foto": "alto",
+   "kcal_vere": 902.200012,
+   "grammi_veri": 416.0,
+   "kcal": 73.5,
+   "grammi": 350.0,
+   "err_kcal_pct": 91.85324772529486,
+   "err_grammi_pct": 15.865384615384615,
+   "riconoscimento": 0.39903846153846156,
+   "secondi": 3.66,
+   "token": 164,
+   "ingredienti_veri": "carrot 47g, goat cheese 47g, olive oil 45g, broccoli 52g, spinach (raw) 20g, chicken 205g",
+   "risposta": {
+    "osservazioni": "Insalata mista con spinaci freschi, broccoli al vapore, carote a julienne e cubetti di formaggio bianco (probabilmente feta o ricotta salata). Il cibo occupa circa i 3/4 del piatto bianco da 26 cm.",
+    "piatto": "Insalata mista calda con verdure grigliate e formaggio",
+    "alimenti": [
+     {
+      "nome": "Insalata mista con broccoli, carote e spinaci",
+      "nome_en": "Mixed salad with broccoli, carrots and spinach",
+      "grammi": 350,
+      "confidenza": 0.9
+     }
+    ]
+   },
+   "voci": [
+    "Insalata mista con broccoli, carote e spinaci 350g -> Mixed salad greens, raw 73.5"
+   ]
+  },
+  {
+   "id": "dish_1561654346",
+   "foto": "inclinata",
+   "kcal_vere": 79.195488,
+   "grammi_veri": 84.0,
+   "kcal": 58.8,
+   "grammi": 280.0,
+   "err_kcal_pct": 25.753345948193413,
+   "err_grammi_pct": 233.33333333333334,
+   "riconoscimento": 1.0,
+   "secondi": 3.61,
+   "token": 160,
+   "ingredienti_veri": "mixed greens 30g, granola 7g, brussels sprouts 37g",
+   "risposta": {
+    "osservazioni": "Insalata mista con lattuga verde e rossa, lamponi freschi (3 pezzi), cavolfiori arrostiti (4 pezzi) su un piatto bianco quadrato di circa 26 cm.",
+    "piatto": "Insalata mista con cavolfiori arrostiti e lamponi",
+    "alimenti": [
+     {
+      "nome": "Insalata mista con cavolfiori arrostiti e lamponi",
+      "nome_en": "Mixed greens, roasted Brussels sprouts and raspberries salad",
+      "grammi": 280,
+      "confidenza": 0.95
+     }
+    ]
+   },
+   "voci": [
+    "Insalata mista con cavolfiori arrostiti e lamponi 280g -> Mixed salad greens, raw 58.8"
+   ]
+  },
+  {
+   "id": "dish_1563221054",
+   "foto": "alto",
+   "kcal_vere": 298.877594,
+   "grammi_veri": 170.0,
+   "kcal": 730.8,
+   "grammi": 280.0,
+   "err_kcal_pct": 144.5148163230998,
+   "err_grammi_pct": 64.70588235294117,
+   "riconoscimento": 0.07841134143208466,
+   "secondi": 3.22,
+   "token": 140,
+   "ingredienti_veri": "chicken breast 11g, white rice 11g, pork 84g, spinach (raw) 30g, onions 9g, zucchini 6g, olive oil 5g",
+   "risposta": {
+    "osservazioni": "Piatto bianco quadrato con insalata mista (spinaci, lattuga, carote, uova sode tagliate) e fette di carne arrosto (probabilmente pollo o tacchino).",
+    "piatto": "Insalata mista con carne arrosto.",
+    "alimenti": [
+     {
+      "nome": "Insalata mista con carne arrosto",
+      "nome_en": "Mixed salad with roasted meat",
+      "grammi": 280,
+      "confidenza": 0.95
+     }
+    ]
+   },
+   "voci": [
+    "Insalata mista con carne arrosto 280g -> Beef salad 730.8"
+   ]
+  },
+  {
+   "id": "dish_1561666875",
+   "foto": "inclinata",
+   "kcal_vere": 443.862976,
+   "grammi_veri": 359.0,
+   "kcal": 73.5,
+   "grammi": 350.0,
+   "err_kcal_pct": 83.4408355789513,
+   "err_grammi_pct": 2.5069637883008355,
+   "riconoscimento": 0.8638528060126656,
+   "secondi": 3.53,
+   "token": 155,
+   "ingredienti_veri": "corn on the cob 128g, cherry tomatoes 7g, olive oil 8g, caesar salad 54g, cheese pizza 43g, cucumbers 9g, lettuce 17g, chicken 48g, mixed greens 26g",
+   "risposta": {
+    "osservazioni": "Insalata mista con lattuga, spinaci, cetrioli, carote a julienne, mais dolce (2 pezzi), e un pezzo di pollo o tacchino alla griglia. Il piatto è bianco, quadrato, circa 26 cm di lato.",
+    "piatto": "Insalata mista con verdure fresche e mais",
+    "alimenti": [
+     {
+      "nome": "Insalata mista con mais e pollo",
+      "nome_en": "Mixed green salad with corn and chicken",
+      "grammi": 350,
+      "confidenza": 0.9
+     }
+    ]
+   },
+   "voci": [
+    "Insalata mista con mais e pollo 350g -> Mixed salad greens, raw 73.5"
+   ]
+  },
+  {
+   "id": "dish_1563913588",
+   "foto": "alto",
+   "kcal_vere": 180.811996,
+   "grammi_veri": 68.0,
+   "kcal": 371.0,
+   "grammi": 140.0,
+   "err_kcal_pct": 105.1855010770414,
+   "err_grammi_pct": 105.88235294117648,
+   "riconoscimento": 1.0,
+   "secondi": 3.08,
+   "token": 131,
+   "ingredienti_veri": "cheese pizza 68g",
+   "risposta": {
+    "osservazioni": "Due fette di pizza rettangolare con salsa rossa, formaggio fuso e condimento (probabilmente pomodoro o spezie). Occupano circa un quarto del piatto quadrato da 26 cm.",
+    "piatto": "Pizza al taglio",
+    "alimenti": [
+     {
+      "nome": "Pizza al taglio",
+      "nome_en": "Pizza, rectangular slice with tomato sauce and cheese",
+      "grammi": 140,
+      "confidenza": 0.95
+     }
+    ]
+   },
+   "voci": [
+    "Pizza al taglio 140g -> Pizza, cheese, whole wheat thick crust 371.0"
+   ]
+  },
+  {
+   "id": "dish_1565195493",
+   "foto": "inclinata",
+   "kcal_vere": 406.998535,
+   "grammi_veri": 291.0,
+   "kcal": 673.0,
+   "grammi": 210.0,
+   "err_kcal_pct": 65.35686055970693,
+   "err_grammi_pct": 27.835051546391753,
+   "riconoscimento": 0.9202739271394096,
+   "secondi": 5.01,
+   "token": 240,
+   "ingredienti_veri": "sweet potato 100g, chicken apple sausage 23g, bacon 38g, egg whites 127g",
+   "risposta": {
+    "osservazioni": "Piatto bianco con uova sode sgusciate (circa 2-3 pezzi), bacon fritto (circa 100 g) e patate fritte parzialmente visibili.",
+    "piatto": "Colazione o pranzo veloce composto da uova sode, bacon e patate fritte.",
+    "alimenti": [
+     {
+      "nome": "Uova sode",
+      "nome_en": "Eggs, hard-boiled",
+      "grammi": 60,
+      "confidenza": 0.95
+     },
+     {
+      "nome": "Bacon fritto",
+      "nome_en": "Bacon, fried",
+      "grammi": 100,
+      "confidenza": 0.98
+     },
+     {
+      "nome": "Patate fritte",
+      "nome_en": "Potato chips",
+      "grammi": 50,
+      "confidenza": 0.85
+     }
+    ]
+   },
+   "voci": [
+    "Uova sode 60g -> Egg, whole, cooked, hard-boiled 93.0",
+    "Bacon fritto 100g -> Bacon, NS as to type of meat, cooked 484.0",
+    "Patate fritte 50g -> Patate, fritte 96.0"
+   ]
+  },
+  {
+   "id": "dish_1567022251",
+   "foto": "alto",
+   "kcal_vere": 111.910004,
+   "grammi_veri": 254.0,
+   "kcal": 58.8,
+   "grammi": 280.0,
+   "err_kcal_pct": 47.4577804500838,
+   "err_grammi_pct": 10.236220472440944,
+   "riconoscimento": 0.5708661417322834,
+   "secondi": 3.6,
+   "token": 160,
+   "ingredienti_veri": "onions 57g, cherry tomatoes 74g, olives 35g, carrot 34g, bell peppers 54g",
+   "risposta": {
+    "osservazioni": "Ciotola metallica con insalata mista: carote grattugiate (circa 1/3 del volume), cipolle rosse affettate a striscioline (metà del volume), pezzetti di peperoni rossi e verdi (fondo).",
+    "piatto": "Insalata mista cruda con carote, cipolla rossa e peperoni.",
+    "alimenti": [
+     {
+      "nome": "Insalata mista cruda",
+      "nome_en": "Mixed salad, raw",
+      "grammi": 280,
+      "confidenza": 0.95
+     }
+    ]
+   },
+   "voci": [
+    "Insalata mista cruda 280g -> Mixed salad greens, raw 58.8"
+   ]
+  },
+  {
+   "id": "dish_1560456794",
+   "foto": "inclinata",
+   "kcal_vere": 205.283386,
+   "grammi_veri": 188.0,
+   "kcal": 257.4,
+   "grammi": 180.0,
+   "err_kcal_pct": 25.387643401400233,
+   "err_grammi_pct": 4.25531914893617,
+   "riconoscimento": 1.0,
+   "secondi": 3.41,
+   "token": 147,
+   "ingredienti_veri": "olive oil 6g, carrot 6g, corn 25g, arugula 6g, fish 123g, sour cream 6g",
+   "risposta": {
+    "osservazioni": "Pesce bianco (probabilmente merluzzo o platessa) al forno con rosmarino, rucola fresca, mais e olio d'oliva. Porzione piccola su piatto quadrato.",
+    "piatto": "Pesce bianco al forno con rucola e mais",
+    "alimenti": [
+     {
+      "nome": "Pesce bianco al forno con rucola e mais",
+      "nome_en": "White fish, baked with arugula and corn",
+      "grammi": 180,
+      "confidenza": 0.9
+     }
+    ]
+   },
+   "voci": [
+    "Pesce bianco al forno con rucola e mais 180g -> Fish, white, mixed species, baked or broiled 257.4"
+   ]
+  },
+  {
+   "id": "dish_1560455158",
+   "foto": "alto",
+   "kcal_vere": 69.12085,
+   "grammi_veri": 55.0,
+   "kcal": 313.2,
+   "grammi": 120.0,
+   "err_kcal_pct": 353.1194277848145,
+   "err_grammi_pct": 118.18181818181819,
+   "riconoscimento": 1.0,
+   "secondi": 3.27,
+   "token": 142,
+   "ingredienti_veri": "olive oil 5g, arugula 19g, carrot 5g, mixed greens 13g, lettuce 6g",
+   "risposta": {
+    "osservazioni": "Insalata di rucola con olive nere su piatto bianco quadrato (circa 26 cm). La rucola occupa circa metà del piatto; le olive sono sparse tra le foglie.",
+    "piatto": "Insalata mista con rucola e olive",
+    "alimenti": [
+     {
+      "nome": "Insalata di rucola con olive",
+      "nome_en": "Arugula salad with black olives",
+      "grammi": 120,
+      "confidenza": 0.95
+     }
+    ]
+   },
+   "voci": [
+    "Insalata di rucola con olive 120g -> Beef salad 313.2"
+   ]
+  },
+  {
+   "id": "dish_1563897087",
+   "foto": "inclinata",
+   "kcal_vere": 102.440002,
+   "grammi_veri": 231.0,
+   "kcal": 282.5,
+   "grammi": 250.0,
+   "err_kcal_pct": 175.77117774753654,
+   "err_grammi_pct": 8.225108225108226,
+   "riconoscimento": 0.45021645021645024,
+   "secondi": 2.97,
+   "token": 124,
+   "ingredienti_veri": "broccoli 104g, egg whites 127g",
+   "risposta": {
+    "osservazioni": "Ciotola bianca con broccoli al vapore (circa 150g) e riso bianco (circa 100g).",
+    "piatto": "Broccoli al vapore con riso.",
+    "alimenti": [
+     {
+      "nome": "Broccoli al vapore con riso",
+      "nome_en": "Rice, steamed broccoli",
+      "grammi": 250,
+      "confidenza": 0.95
+     }
+    ]
+   },
+   "voci": [
+    "Broccoli al vapore con riso 250g -> Riso, integrale, cotto, bollito 282.5"
+   ]
+  },
+  {
+   "id": "dish_1561576320",
+   "foto": "alto",
+   "kcal_vere": 494.797546,
+   "grammi_veri": 383.0,
+   "kcal": 73.5,
+   "grammi": 350.0,
+   "err_kcal_pct": 85.1454396663479,
+   "err_grammi_pct": 8.616187989556137,
+   "riconoscimento": 0.5710864423048226,
+   "secondi": 3.64,
+   "token": 163,
+   "ingredienti_veri": "vinaigrette 8g, chicken 118g, wheat berry 12g, mushroom 6g, cucumbers 21g, lettuce 42g, olives 35g, cherry tomatoes 10g, roasted potatoes 103g",
+   "risposta": {
+    "osservazioni": "Piatto bianco quadrato con insalata mista (lattuga verde/rossa), pollo al limone o salsa bianca cremosa, olive nere intere (circa 10-12 pezzi), cubetti di pane tostato o patatine fritte dorate (6-8 pezzi).",
+    "piatto": "Insalata mista con pollo e olive",
+    "alimenti": [
+     {
+      "nome": "Insalata mista con pollo e olive",
+      "nome_en": "Mixed greens salad with chicken and olives",
+      "grammi": 350,
+      "confidenza": 0.85
+     }
+    ]
+   },
+   "voci": [
+    "Insalata mista con pollo e olive 350g -> Mixed salad greens, raw 73.5"
+   ]
+  },
+  {
+   "id": "dish_1563475826",
+   "foto": "inclinata",
+   "kcal_vere": 74.279999,
+   "grammi_veri": 176.0,
+   "kcal": 140.0,
+   "grammi": 250.0,
+   "err_kcal_pct": 88.47603915557403,
+   "err_grammi_pct": 42.04545454545455,
+   "riconoscimento": 1.0,
+   "secondi": 3.44,
+   "token": 152,
+   "ingredienti_veri": "honeydew melons 98g, pineapple 78g",
+   "risposta": {
+    "osservazioni": "Piatto bianco con cubetti di ananas giallo (circa 10-12 pezzi) e cubetti di melone verde/giallo (circa 15-20 pezzi).",
+    "piatto": "Frutta fresca tagliata a cubetti: ananas e melone.",
+    "alimenti": [
+     {
+      "nome": "Frutta mista, ananas e melone",
+      "nome_en": "Fruit mix, pineapple and honeydew melon",
+      "grammi": 250,
+      "confidenza": 0.95
+     }
+    ]
+   },
+   "voci": [
+    "Frutta mista, ananas e melone 250g -> Succo di frutta 140.0"
+   ]
+  },
+  {
+   "id": "dish_1563216440",
+   "foto": "alto",
+   "kcal_vere": 403.786346,
+   "grammi_veri": 352.0,
+   "kcal": 605.5,
+   "grammi": 350.0,
+   "err_kcal_pct": 49.95554109202098,
+   "err_grammi_pct": 0.5681818181818182,
+   "riconoscimento": 0.9642585810479173,
+   "secondi": 3.47,
+   "token": 151,
+   "ingredienti_veri": "wheat berry 12g, cherry tomatoes 6g, chicken breast 121g, white rice 106g, broccoli 99g",
+   "risposta": {
+    "osservazioni": "Piatto bianco con pollo fritto tagliato a pezzi (circa 4-5 fette), riso bianco in porzione mediale (circa 1/3 del piatto) e broccoli al vapore (circa 6-8 boccioli).",
+    "piatto": "Pollo fritto con riso e broccoli.",
+    "alimenti": [
+     {
+      "nome": "Pollo fritto con riso e broccoli",
+      "nome_en": "Chicken, fried with rice and broccoli",
+      "grammi": 350,
+      "confidenza": 0.9
+     }
+    ]
+   },
+   "voci": [
+    "Pollo fritto con riso e broccoli 350g -> Rice, fried, with chicken 605.5"
+   ]
+  },
+  {
+   "id": "dish_1564086748",
+   "foto": "inclinata",
+   "kcal_vere": 443.77182,
+   "grammi_veri": 339.0,
+   "kcal": 756.8,
+   "grammi": 530.0,
+   "err_kcal_pct": 70.5380932029438,
+   "err_grammi_pct": 56.342182890855455,
+   "riconoscimento": 0.8184977670802484,
+   "secondi": 6.88,
+   "token": 348,
+   "ingredienti_veri": "chicken 25g, cherry tomatoes 6g, pasta 57g, corn on the cob 82g, cheese pizza 49g, pesto 9g, caesar salad 99g",
+   "risposta": {
+    "osservazioni": "Piatto bianco con: 2 pezzi di mais dolce (circa 1/3 del diametro del piatto), 1 pezzo di pollo arrosto (petto o coscia, circa 1/4 del piatto), 1 fetta di pizza al formaggio (quadrata, circa 1/5 del piatto), insalata mista con lattuga e asparagi (circa 1/3 del piatto).",
+    "piatto": "Piatto misto con pollo arrosto, mais dolce, pizza al formaggio e insalata mista con verdure.",
+    "alimenti": [
+     {
+      "nome": "Pollo arrosto",
+      "nome_en": "Chicken breast, roasted",
+      "grammi": 120,
+      "confidenza": 0.95
+     },
+     {
+      "nome": "Mais dolce",
+      "nome_en": "Sweet corn, boiled",
+      "grammi": 80,
+      "confidenza": 0.98
+     },
+     {
+      "nome": "Pizza al formaggio",
+      "nome_en": "Pizza, cheese",
+      "grammi": 150,
+      "confidenza": 0.92
+     },
+     {
+      "nome": "Insalata mista con verdure",
+      "nome_en": "Mixed salad with vegetables",
+      "grammi": 180,
+      "confidenza": 0.85
+     }
+    ]
+   },
+   "voci": [
+    "Pollo arrosto 120g -> Chicken breast, baked, broiled, or roasted, skin eaten, from raw 230.4",
+    "Mais dolce 80g -> Corn, sweet, white, cooked, boiled, drained, with salt 77.6",
+    "Pizza al formaggio 150g -> Pizza, cheese, stuffed crust 411.0",
+    "Insalata mista con verdure 180g -> Mixed salad greens, raw 37.8"
+   ]
+  },
+  {
+   "id": "dish_1562096633",
+   "foto": "alto",
+   "kcal_vere": 288.703217,
+   "grammi_veri": 237.0,
+   "kcal": 421.8,
+   "grammi": 330.0,
+   "err_kcal_pct": 46.10159331892724,
+   "err_grammi_pct": 39.24050632911392,
+   "riconoscimento": 0.4742448286357302,
+   "secondi": 6.24,
+   "token": 311,
+   "ingredienti_veri": "green beans 25g, chicken thighs 57g, white beans 10g, olive oil 6g, quinoa 45g, mixed greens 17g, artichokes 5g, fish 50g",
+   "risposta": {
+    "osservazioni": "Piatto bianco con pesce al forno (2-3 pezzi), couscous o riso integrale (1 porzione), fagiolini verdi (1 manciata) e cavolo ricciuto o kale saltato (1 porzione).",
+    "piatto": "Pesce al forno con contorno misto di cereali, legumi e verdure.",
+    "alimenti": [
+     {
+      "nome": "Pesce al forno",
+      "nome_en": "Fish, baked",
+      "grammi": 120,
+      "confidenza": 0.9
+     },
+     {
+      "nome": "Couscous o riso integrale",
+      "nome_en": "Couscous or brown rice",
+      "grammi": 80,
+      "confidenza": 0.85
+     },
+     {
+      "nome": "Fagiolini verdi",
+      "nome_en": "Green beans",
+      "grammi": 60,
+      "confidenza": 0.95
+     },
+     {
+      "nome": "Cavolo ricciuto o kale saltato",
+      "nome_en": "Kale or curly cabbage, sautéed",
+      "grammi": 70,
+      "confidenza": 0.8
+     }
+    ]
+   },
+   "voci": [
+    "Pesce al forno 120g -> Fish, perch, baked or broiled 166.8",
+    "Couscous o riso integrale 80g -> Riso, integrale, cotto, bollito 90.4",
+    "Fagiolini verdi 60g -> Fried green beans 133.8",
+    "Cavolo ricciuto o kale saltato 70g -> Kale, cooked, boiled, drained, with salt 30.8"
+   ]
+  },
+  {
+   "id": "dish_1563563527",
+   "foto": "inclinata",
+   "kcal_vere": 322.90625,
+   "grammi_veri": 302.0,
+   "kcal": 718.8,
+   "grammi": 270.0,
+   "err_kcal_pct": 122.60330978418656,
+   "err_grammi_pct": 10.596026490066226,
+   "riconoscimento": 0.20469475022857486,
+   "secondi": 4.59,
+   "token": 217,
+   "ingredienti_veri": "olive oil 6g, fish 88g, bok choy 116g, wheat berry 18g, pizza 57g, chard 8g",
+   "risposta": {
+    "osservazioni": "Piatto bianco con: fetta di pizza al pomodoro (circa 1/6 della pizza intera), insalata mista con spinaci, lattuga, pollo a pezzetti e semi di lino. La pizza occupa circa 1/4 del piatto; l'insalata circa 3/8.",
+    "piatto": "Pizza al pomodoro con insalata mista e pollo",
+    "alimenti": [
+     {
+      "nome": "Pizza al pomodoro",
+      "nome_en": "Pizza, tomato slice",
+      "grammi": 150,
+      "confidenza": 0.95
+     },
+     {
+      "nome": "Insalata mista con pollo",
+      "nome_en": "Mixed greens with chicken",
+      "grammi": 120,
+      "confidenza": 0.85
+     }
+    ]
+   },
+   "voci": [
+    "Pizza al pomodoro 150g -> Pizza con pomodoro 372.0",
+    "Insalata mista con pollo 120g -> Patè di pollo 346.8"
+   ]
+  },
+  {
+   "id": "dish_1561577146",
+   "foto": "alto",
+   "kcal_vere": 154.23642,
+   "grammi_veri": 99.0,
+   "kcal": 573.9,
+   "grammi": 240.0,
+   "err_kcal_pct": 272.0911053303753,
+   "err_grammi_pct": 142.42424242424244,
+   "riconoscimento": 0.8461764751158538,
+   "secondi": 5.34,
+   "token": 258,
+   "ingredienti_veri": "cheese pizza 37g, arugula 14g, tofu 41g",
+   "risposta": {
+    "osservazioni": "Trancio di pizza con mozzarella e pomodoro (circa 1/6 del disco), cubetti di formaggio bianco (tipo feta o tofu, circa 50 g) e insalata mista con spinaci e rucola (circa 40 g).",
+    "piatto": "Piatto unico composto da trancio di pizza, cubetti di formaggio e insalata.",
+    "alimenti": [
+     {
+      "nome": "Pizza, margherita",
+      "nome_en": "Pizza, cheese",
+      "grammi": 150,
+      "confidenza": 0.9
+     },
+     {
+      "nome": "Insalata mista",
+      "nome_en": "Mixed salad",
+      "grammi": 40,
+      "confidenza": 0.9
+     },
+     {
+      "nome": "Formaggio, cubetti",
+      "nome_en": "Cheese cubes",
+      "grammi": 50,
+      "confidenza": 0.8
+     }
+    ]
+   },
+   "voci": [
+    "Pizza, margherita 150g -> Pizza, cheese, stuffed crust 411.0",
+    "Insalata mista 40g -> Mixed salad greens, raw 8.4",
+    "Formaggio, cubetti 50g -> Formaggino 154.5"
+   ]
+  },
+  {
+   "id": "dish_1559844951",
+   "foto": "inclinata",
+   "kcal_vere": 274.335999,
+   "grammi_veri": 122.0,
+   "kcal": 385.0,
+   "grammi": 175.0,
+   "err_kcal_pct": 40.338855054892,
+   "err_grammi_pct": 43.44262295081967,
+   "riconoscimento": 1.0,
+   "secondi": 4.09,
+   "token": 188,
+   "ingredienti_veri": "almonds 36g, potatoes 86g",
+   "risposta": {
+    "osservazioni": "Piatto bianco con mandorle intere (circa 25 g) e cubetti di patate lesse o al forno (circa 150 g).",
+    "piatto": "Mandorle e patate come spuntino.",
+    "alimenti": [
+     {
+      "nome": "Patate, lessate o al forno",
+      "nome_en": "Potatoes, baked or boiled",
+      "grammi": 150,
+      "confidenza": 0.95
+     },
+     {
+      "nome": "Mandorle, intere",
+      "nome_en": "Almonds, whole",
+      "grammi": 25,
+      "confidenza": 0.98
+     }
+    ]
+   },
+   "voci": [
+    "Patate, lessate o al forno 150g -> Patate, cotte, arrosto 228.0",
+    "Mandorle, intere 25g -> Mandorle dolci, secche 157.0"
+   ]
+  },
+  {
+   "id": "dish_1558718009",
+   "foto": "alto",
+   "kcal_vere": 25.84,
+   "grammi_veri": 76.0,
+   "kcal": 45.0,
+   "grammi": 150.0,
+   "err_kcal_pct": 74.14860681114551,
+   "err_grammi_pct": 97.36842105263158,
+   "riconoscimento": 0.0,
+   "secondi": 2.82,
+   "token": 119,
+   "ingredienti_veri": "cantaloupe 76g",
+   "risposta": {
+    "osservazioni": "Piatto quadrato bianco con circa 8-10 fette di anguria (o melone) tagliate a cubetti irregolari.",
+    "piatto": "Anguria fresca tagliata a cubetti",
+    "alimenti": [
+     {
+      "nome": "Anguria",
+      "nome_en": "Watermelon, cubed",
+      "grammi": 150,
+      "confidenza": 0.95
+     }
+    ]
+   },
+   "voci": [
+    "Anguria 150g -> Watermelon, raw 45.0"
+   ]
+  },
+  {
+   "id": "dish_1559243704",
+   "foto": "inclinata",
+   "kcal_vere": 116.116005,
+   "grammi_veri": 203.0,
+   "kcal": 88.5,
+   "grammi": 150.0,
+   "err_kcal_pct": 23.783116720214412,
+   "err_grammi_pct": 26.108374384236456,
+   "riconoscimento": 1.0,
+   "secondi": 2.78,
+   "token": 109,
+   "ingredienti_veri": "pears 203g",
+   "risposta": {
+    "osservazioni": "Un frutto verde medio, probabilmente una pera o un melo, su un piatto bianco sporco con residui di salsa rossa.",
+    "piatto": "Pera intera su piatto sporco",
+    "alimenti": [
+     {
+      "nome": "Pera",
+      "nome_en": "Pear",
+      "grammi": 150,
+      "confidenza": 0.9
+     }
+    ]
+   },
+   "voci": [
+    "Pera 150g -> Pear, raw 88.5"
+   ]
+  },
+  {
+   "id": "dish_1560455442",
+   "foto": "alto",
+   "kcal_vere": 457.578918,
+   "grammi_veri": 293.0,
+   "kcal": 414.4,
+   "grammi": 400.0,
+   "err_kcal_pct": 9.436387102082358,
+   "err_grammi_pct": 36.51877133105802,
+   "riconoscimento": 0.1574689114836306,
+   "secondi": 4.37,
+   "token": 205,
+   "ingredienti_veri": "chard 37g, corn on the cob 40g, corn 9g, olive oil 6g, pizza 104g, spinach (raw) 27g, blueberries 5g, fish 46g",
+   "risposta": {
+    "osservazioni": "Piatto quadrato bianco con insalata mista (lattuga, spinaci), fette di lasagna al forno con formaggio fuso e salsa rossa, e un pezzo di mais dolce. La porzione occupa circa i 3/4 del piatto.",
+    "piatto": "Lasagne al forno con insalata e mais",
+    "alimenti": [
+     {
+      "nome": "Lasagne al forno",
+      "nome_en": "Lasagna, baked with cheese and tomato sauce",
+      "grammi": 280,
+      "confidenza": 0.95
+     },
+     {
+      "nome": "Insalata mista con mais",
+      "nome_en": "Mixed green salad with corn",
+      "grammi": 120,
+      "confidenza": 0.9
+     }
+    ]
+   },
+   "voci": [
+    "Lasagne al forno 280g -> Lasagna with meat 389.2",
+    "Insalata mista con mais 120g -> Mixed salad greens, raw 25.2"
+   ]
+  },
+  {
+   "id": "dish_1565725047",
+   "foto": "inclinata",
+   "kcal_vere": 77.659996,
+   "grammi_veri": 110.0,
+   "kcal": 94.3,
+   "grammi": 230.0,
+   "err_kcal_pct": 21.42673816259273,
+   "err_grammi_pct": 109.09090909090908,
+   "riconoscimento": 0.6,
+   "secondi": 3.62,
+   "token": 157,
+   "ingredienti_veri": "carrot 66g, olives 44g",
+   "risposta": {
+    "osservazioni": "Ciotola di metallo con circa 200-250 g di carote grattugiate (circa 1/3 del contenitore) e qualche pezzo di dattero o prugna scura (circa 10-15 g).",
+    "piatto": "Insalata di carote con frutta secca",
+    "alimenti": [
+     {
+      "nome": "Insalata di carote con frutta secca",
+      "nome_en": "Carrots, shredded with dried fruit",
+      "grammi": 230,
+      "confidenza": 0.95
+     }
+    ]
+   },
+   "voci": [
+    "Insalata di carote con frutta secca 230g -> Carote, crude 94.3"
+   ]
+  },
+  {
+   "id": "dish_1563551397",
+   "foto": "alto",
+   "kcal_vere": 365.53064,
+   "grammi_veri": 302.0,
+   "kcal": 417.2,
+   "grammi": 280.0,
+   "err_kcal_pct": 14.135438823951935,
+   "err_grammi_pct": 7.28476821192053,
+   "riconoscimento": 0.7250791541971622,
+   "secondi": 3.34,
+   "token": 146,
+   "ingredienti_veri": "brussels sprouts 83g, scrambled eggs 218g",
+   "risposta": {
+    "osservazioni": "Piatto bianco quadrato con uova strapazzate gialle (circa 1/3 del piatto) e fagiolini verdi al vapore o saltati (circa 1/4 del piatto).",
+    "piatto": "Uova strapazzate con fagiolini.",
+    "alimenti": [
+     {
+      "nome": "Uova strapazzate con fagiolini",
+      "nome_en": "Scrambled eggs with green beans",
+      "grammi": 280,
+      "confidenza": 0.95
+     }
+    ]
+   },
+   "voci": [
+    "Uova strapazzate con fagiolini 280g -> Egg, whole, cooked, scrambled 417.2"
+   ]
+  },
+  {
+   "id": "dish_1562873264",
+   "foto": "inclinata",
+   "kcal_vere": 503.60022,
+   "grammi_veri": 595.0,
+   "kcal": 447.3,
+   "grammi": 450.0,
+   "err_kcal_pct": 11.179546347299048,
+   "err_grammi_pct": 24.369747899159663,
+   "riconoscimento": 0.6396746251493045,
+   "secondi": 5.82,
+   "token": 286,
+   "ingredienti_veri": "fish 118g, corn 24g, arugula 6g, olive oil 7g, bok choy 176g, country rice 159g, sour cream 6g, green beans 77g, carrot 6g",
+   "risposta": {
+    "osservazioni": "Riso integrale o misto con spezie (circa 1/3 del piatto), pesce al forno con salsa marrone e semi (1/4 del piatto), verdure cotte: spinaci/bastardi di rapa e asparagi (1/2 del piatto).",
+    "piatto": "Piatto unico misto: riso condito, pesce al forno e verdure.",
+    "alimenti": [
+     {
+      "nome": "Riso integrale con spezie",
+      "nome_en": "Brown rice with spices",
+      "grammi": 120,
+      "confidenza": 0.95
+     },
+     {
+      "nome": "Pesce al forno con salsa e semi",
+      "nome_en": "Baked fish with sauce and seeds",
+      "grammi": 180,
+      "confidenza": 0.9
+     },
+     {
+      "nome": "Verdure miste cotte (spinaci, rapa, asparagi)",
+      "nome_en": "Mixed cooked vegetables (spinach, rape, asparagus)",
+      "grammi": 150,
+      "confidenza": 0.92
+     }
+    ]
+   },
+   "voci": [
+    "Riso integrale con spezie 120g -> Riso, integrale, cotto, bollito 135.6",
+    "Pesce al forno con salsa e semi 180g -> Fish, perch, baked or broiled 250.2",
+    "Verdure miste cotte (spinaci, rapa, asparagi) 150g -> Spinaci, cotti, bolliti 61.5"
+   ]
+  },
+  {
+   "id": "dish_1560543583",
+   "foto": "alto",
+   "kcal_vere": 254.657333,
+   "grammi_veri": 350.0,
+   "kcal": 180.6,
+   "grammi": 300.0,
+   "err_kcal_pct": 29.081170421273516,
+   "err_grammi_pct": 14.285714285714285,
+   "riconoscimento": 0.902467948924573,
+   "secondi": 4.69,
+   "token": 222,
+   "ingredienti_veri": "olives 15g, fish 105g, tomatoes 95g, quinoa 21g, arugula 5g, tomatillo 11g, caesar salad 77g",
+   "risposta": {
+    "osservazioni": "Insalata mista con lattuga, pomodorini ciliegino (4), olive nere (6), tonno o salmone in pezzi, riso integrale o basmati (circa metà piatto), verdure cotte (spinaci/verdure verdi).",
+    "piatto": "Piatto unico composto: insalata mista con pomodorini e olive, riso integrale e verdure cotte.",
+    "alimenti": [
+     {
+      "nome": "Insalata mista con tonno e pomodorini",
+      "nome_en": "Mixed salad with tuna and cherry tomatoes",
+      "grammi": 180,
+      "confidenza": 0.95
+     },
+     {
+      "nome": "Riso integrale con verdure",
+      "nome_en": "Brown rice with vegetables",
+      "grammi": 120,
+      "confidenza": 0.9
+     }
+    ]
+   },
+   "voci": [
+    "Insalata mista con tonno e pomodorini 180g -> Mixed salad greens, raw 37.8",
+    "Riso integrale con verdure 120g -> Rice, brown, with other vegetables, fat added 142.8"
+   ]
+  },
+  {
+   "id": "dish_1563826223",
+   "foto": "inclinata",
+   "kcal_vere": 301.086548,
+   "grammi_veri": 139.0,
+   "kcal": 207.0,
+   "grammi": 180.0,
+   "err_kcal_pct": 31.249004189984603,
+   "err_grammi_pct": 29.496402877697843,
+   "riconoscimento": 0.0,
+   "secondi": 3.06,
+   "token": 129,
+   "ingredienti_veri": "steak 102g, wheat berry 20g, cauliflower 14g",
+   "risposta": {
+    "osservazioni": "Fette di carne arrosto (probabilmente manzo o vitello) con interno rosato, su piatto bianco quadrato da circa 26 cm.",
+    "piatto": "Arrosto di manzo a fette",
+    "alimenti": [
+     {
+      "nome": "Arrosto di manzo a fette",
+      "nome_en": "Beef, roast, sliced",
+      "grammi": 180,
+      "confidenza": 0.95
+     }
+    ]
+   },
+   "voci": [
+    "Arrosto di manzo a fette 180g -> Roast beef, deli style, prepackaged, sliced 207.0"
+   ]
+  },
+  {
+   "id": "dish_1560444931",
+   "foto": "alto",
+   "kcal_vere": 112.660004,
+   "grammi_veri": 200.0,
+   "kcal": 133.8,
+   "grammi": 200.0,
+   "err_kcal_pct": 18.76441971367231,
+   "err_grammi_pct": 0.0,
+   "riconoscimento": 0.745,
+   "secondi": 4.9,
+   "token": 235,
+   "ingredienti_veri": "watermelon 76g, honeydew melons 39g, pineapple 51g, scrambled eggs 34g",
+   "risposta": {
+    "osservazioni": "Piatto bianco con uova strapazzate (circa 1/3 del piatto), cubetti di anguria (circa 1/4) e cubetti di melone (circa 1/6).",
+    "piatto": "Colazione mista: uova strapazzate, anguria e melone.",
+    "alimenti": [
+     {
+      "nome": "Uova strapazzate",
+      "nome_en": "Scrambled eggs",
+      "grammi": 60,
+      "confidenza": 0.95
+     },
+     {
+      "nome": "Anguria",
+      "nome_en": "Watermelon",
+      "grammi": 80,
+      "confidenza": 0.95
+     },
+     {
+      "nome": "Melone",
+      "nome_en": "Melon",
+      "grammi": 60,
+      "confidenza": 0.95
+     }
+    ]
+   },
+   "voci": [
+    "Uova strapazzate 60g -> Egg, whole, cooked, scrambled 89.4",
+    "Anguria 80g -> Watermelon, raw 24.0",
+    "Melone 60g -> Melone, d'estate, fresco 20.4"
+   ]
+  },
+  {
+   "id": "dish_1561393741",
+   "foto": "inclinata",
+   "kcal_vere": 188.830002,
+   "grammi_veri": 165.0,
+   "kcal": 240.4,
+   "grammi": 200.0,
+   "err_kcal_pct": 27.310277738597915,
+   "err_grammi_pct": 21.21212121212121,
+   "riconoscimento": 1.0,
+   "secondi": 4.03,
+   "token": 184,
+   "ingredienti_veri": "broccoli 49g, scrambled eggs 116g",
+   "risposta": {
+    "osservazioni": "Broccoli al vapore o lessati (circa 1/3 del piatto), uova strapazzate con formaggio grattugiato (circa 2/3 del piatto).",
+    "piatto": "Uova strapazzate con broccoli.",
+    "alimenti": [
+     {
+      "nome": "Broccoli al vapore",
+      "nome_en": "Broccoli, steamed",
+      "grammi": 80,
+      "confidenza": 0.95
+     },
+     {
+      "nome": "Uova strapazzate con formaggio",
+      "nome_en": "Scrambled eggs with cheese",
+      "grammi": 120,
+      "confidenza": 0.9
+     }
+    ]
+   },
+   "voci": [
+    "Broccoli al vapore 80g -> Broccoli, cooked, from restaurant 61.6",
+    "Uova strapazzate con formaggio 120g -> Egg, whole, cooked, scrambled 178.8"
+   ]
+  },
+  {
+   "id": "dish_1556575083",
+   "foto": "alto",
+   "kcal_vere": 27.52,
+   "grammi_veri": 64.0,
+   "kcal": 80.4,
+   "grammi": 120.0,
+   "err_kcal_pct": 192.1511627906977,
+   "err_grammi_pct": 87.5,
+   "riconoscimento": 1.0,
+   "secondi": 2.77,
+   "token": 113,
+   "ingredienti_veri": "brussels sprouts 64g",
+   "risposta": {
+    "osservazioni": "Braschietti al forno (circa 6 pezzi) su piatto quadrato bianco.",
+    "piatto": "Braschietti al forno",
+    "alimenti": [
+     {
+      "nome": "Braschietti al forno",
+      "nome_en": "Brussels sprouts, roasted",
+      "grammi": 120,
+      "confidenza": 0.95
+     }
+    ]
+   },
+   "voci": [
+    "Braschietti al forno 120g -> Brussels sprouts, fresh, cooked, fat added 80.4"
+   ]
+  },
+  {
+   "id": "dish_1563568263",
+   "foto": "inclinata",
+   "kcal_vere": 119.654999,
+   "grammi_veri": 45.0,
+   "kcal": 125.2,
+   "grammi": 40.0,
+   "err_kcal_pct": 4.634157407832162,
+   "err_grammi_pct": 11.11111111111111,
+   "riconoscimento": 0.0,
+   "secondi": 2.87,
+   "token": 118,
+   "ingredienti_veri": "cheese pizza 45g",
+   "risposta": {
+    "osservazioni": "Un singolo pezzo di pane tostato o focaccia con macchie bruciate, circa 1/8 del diametro del piatto (26 cm).",
+    "piatto": "Pezzo di pane tostato.",
+    "alimenti": [
+     {
+      "nome": "Pane tostato",
+      "nome_en": "Bread, toasted",
+      "grammi": 40,
+      "confidenza": 0.95
+     }
+    ]
+   },
+   "voci": [
+    "Pane tostato 40g -> Bread, wheat, toasted 125.2"
+   ]
+  },
+  {
+   "id": "dish_1562963704",
+   "foto": "alto",
+   "kcal_vere": 663.755798,
+   "grammi_veri": 479.0,
+   "kcal": 1177.0,
+   "grammi": 770.0,
+   "err_kcal_pct": 77.32425141090819,
+   "err_grammi_pct": 60.75156576200418,
+   "riconoscimento": 0.6284992179286953,
+   "secondi": 7.85,
+   "token": 404,
+   "ingredienti_veri": "bok choy 12g, roasted potatoes 103g, mixed greens 18g, soy sauce 6g, caesar salad 104g, sugar 9g, white rice 12g, pork 86g, rice noodles 35g, cabbage 18g, pizza 52g, carrot 9g",
+   "risposta": {
+    "osservazioni": "Piatto bianco con: pasta al sugo (spaghetti, circa 150g), polpette di carne o pollo fritte (circa 6 pezzi, ~200g totali), patate arrosto piccole (~8 pezzi, ~150g), insalata Caesar con croutons e formaggio (~150g), fetta di pizza con verdure (~120g).",
+    "piatto": "Piatto misto casalingo: pasta al sugo, polpette fritte, patate arrosto, insalata Caesar e fetta di pizza.",
+    "alimenti": [
+     {
+      "nome": "Pasta al sugo",
+      "nome_en": "Spaghetti with tomato sauce",
+      "grammi": 150,
+      "confidenza": 0.9
+     },
+     {
+      "nome": "Polpette fritte",
+      "nome_en": "Fried meatballs",
+      "grammi": 200,
+      "confidenza": 0.85
+     },
+     {
+      "nome": "Patate arrosto",
+      "nome_en": "Roasted potatoes",
+      "grammi": 150,
+      "confidenza": 0.95
+     },
+     {
+      "nome": "Insalata Caesar",
+      "nome_en": "Caesar salad",
+      "grammi": 150,
+      "confidenza": 0.9
+     },
+     {
+      "nome": "Pizza con verdure",
+      "nome_en": "Pizza with vegetables",
+      "grammi": 120,
+      "confidenza": 0.85
+     }
+    ]
+   },
+   "voci": [
+    "Pasta al sugo 150g -> Pasta al sugo di pomodoro 169.5",
+    "Polpette fritte 200g -> Meatballs, meatless 394.0",
+    "Patate arrosto 150g -> Patate, cotte, arrosto 228.0",
+    "Insalata Caesar 150g -> Caesar salad, with romaine, no dressing 115.5",
+    "Pizza con verdure 120g -> Pizza with beans and vegetables, thick crust 270.0"
+   ]
+  },
+  {
+   "id": "dish_1562170163",
+   "foto": "inclinata",
+   "kcal_vere": 53.5,
+   "grammi_veri": 107.0,
+   "kcal": 67.2,
+   "grammi": 120.0,
+   "err_kcal_pct": 25.607476635514026,
+   "err_grammi_pct": 12.149532710280374,
+   "riconoscimento": 0.0,
+   "secondi": 3.01,
+   "token": 122,
+   "ingredienti_veri": "pineapple 107g",
+   "risposta": {
+    "osservazioni": "Piatto bianco con circa 6-8 cubetti di mango fresco (o ananas), occupano meno della metà del piatto.",
+    "piatto": "Mango fresco tagliato a cubetti",
+    "alimenti": [
+     {
+      "nome": "Cubetti di mango",
+      "nome_en": "Mango, fresh, cut into cubes",
+      "grammi": 120,
+      "confidenza": 0.95
+     }
+    ]
+   },
+   "voci": [
+    "Cubetti di mango 120g -> Mango, fresco 67.2"
+   ]
+  },
+  {
+   "id": "dish_1562007789",
+   "foto": "alto",
+   "kcal_vere": 302.954895,
+   "grammi_veri": 322.0,
+   "kcal": 373.8,
+   "grammi": 360.0,
+   "err_kcal_pct": 23.384703851707027,
+   "err_grammi_pct": 11.801242236024844,
+   "riconoscimento": 0.28867462978154756,
+   "secondi": 5.05,
+   "token": 242,
+   "ingredienti_veri": "caesar salad 65g, brussels sprouts 24g, arugula 20g, quinoa 199g",
+   "risposta": {
+    "osservazioni": "Piatto bianco quadrato con due pezzi di pollo al forno (petto), insalata Caesar con formaggio grattugiato e croutons, e 6 cavolfiori arrostiti.",
+    "piatto": "Pollo al forno con insalata Caesar e cavolfiori arrostiti",
+    "alimenti": [
+     {
+      "nome": "Pollo al forno",
+      "nome_en": "Chicken breast, roasted",
+      "grammi": 180,
+      "confidenza": 0.95
+     },
+     {
+      "nome": "Insalata Caesar",
+      "nome_en": "Caesar salad",
+      "grammi": 120,
+      "confidenza": 0.9
+     },
+     {
+      "nome": "Cavolfiori arrostiti",
+      "nome_en": "Brussels sprouts, roasted",
+      "grammi": 60,
+      "confidenza": 0.85
+     }
+    ]
+   },
+   "voci": [
+    "Pollo al forno 180g -> Chicken breast, roll, oven-roasted 241.2",
+    "Insalata Caesar 120g -> Caesar salad, with romaine, no dressing 92.4",
+    "Cavolfiori arrostiti 60g -> Brussels sprouts, fresh, cooked, fat added 40.2"
+   ]
+  },
+  {
+   "id": "dish_1560368019",
+   "foto": "inclinata",
+   "kcal_vere": 436.965942,
+   "grammi_veri": 301.0,
+   "kcal": 651.3,
+   "grammi": 290.0,
+   "err_kcal_pct": 49.050517992086434,
+   "err_grammi_pct": 3.6544850498338874,
+   "riconoscimento": 0.7809539423301407,
+   "secondi": 5.82,
+   "token": 285,
+   "ingredienti_veri": "pizza 125g, country rice 11g, eggplant 46g, spinach (raw) 27g, fish 54g, asparagus 33g",
+   "risposta": {
+    "osservazioni": "Piatto con una fetta di pizza (circa 1/6) con pomodoro, mozzarella, peperoni rossi e verdi, olive nere; contorno di spinaci freschi e asparagi lessati; verdure grigliate (melanzane o funghi).",
+    "piatto": "Pizza margherita con verdure grigliate e insalata mista.",
+    "alimenti": [
+     {
+      "nome": "Pizza, margherita con verdure",
+      "nome_en": "Pizza, margherita with vegetables",
+      "grammi": 150,
+      "confidenza": 0.9
+     },
+     {
+      "nome": "Insalata mista, spinaci e asparagi",
+      "nome_en": "Mixed salad, spinach and asparagus",
+      "grammi": 80,
+      "confidenza": 0.95
+     },
+     {
+      "nome": "Verdure grigliate, melanzane o funghi",
+      "nome_en": "Grilled vegetables, eggplant or mushrooms",
+      "grammi": 60,
+      "confidenza": 0.85
+     }
+    ]
+   },
+   "voci": [
+    "Pizza, margherita con verdure 150g -> Pizza with beans and vegetables, thick crust 337.5",
+    "Insalata mista, spinaci e asparagi 80g -> Mixed salad greens, raw 16.8",
+    "Verdure grigliate, melanzane o funghi 60g -> Vegetable chips 297.0"
+   ]
+  },
+  {
+   "id": "dish_1567024112",
+   "foto": "alto",
+   "kcal_vere": 274.075806,
+   "grammi_veri": 116.0,
+   "kcal": 423.6,
+   "grammi": 190.0,
+   "err_kcal_pct": 54.5557800895421,
+   "err_grammi_pct": 63.793103448275865,
+   "riconoscimento": 1.0,
+   "secondi": 4.19,
+   "token": 192,
+   "ingredienti_veri": "cheese pizza 86g, chicken thighs 23g",
+   "risposta": {
+    "osservazioni": "Due fette di pizza con mozzarella e pomodoro, circa 1/4 del diametro del piatto (26 cm). Due pezzi di pollo o tacchino cotti, circa 30-40 g totali.",
+    "piatto": "Piatto bianco quadrato con due fette di pizza e due pezzi di carne bianca.",
+    "alimenti": [
+     {
+      "nome": "Pizza",
+      "nome_en": "Pizza",
+      "grammi": 150,
+      "confidenza": 0.95
+     },
+     {
+      "nome": "Pollo o tacchino cotto",
+      "nome_en": "Chicken breast, cooked",
+      "grammi": 40,
+      "confidenza": 0.8
+     }
+    ]
+   },
+   "voci": [
+    "Pizza 150g -> Pizza con pomodoro 372.0",
+    "Pollo o tacchino cotto 40g -> Pollo, petto, cotto, in padella 51.6"
+   ]
+  },
+  {
+   "id": "dish_1565382803",
+   "foto": "inclinata",
+   "kcal_vere": 359.408569,
+   "grammi_veri": 177.0,
+   "kcal": 243.2,
+   "grammi": 200.0,
+   "err_kcal_pct": 32.33327722912472,
+   "err_grammi_pct": 12.994350282485875,
+   "riconoscimento": 0.21532714239088674,
+   "secondi": 3.82,
+   "token": 173,
+   "ingredienti_veri": "carrot 36g, roasted potatoes 38g, pepperoni pizza 102g",
+   "risposta": {
+    "osservazioni": "Piatto bianco con circa 6-8 cubetti di patate fritte (golden brown) e una porzione di pomodori rossi tagliati a fette o pezzi.",
+    "piatto": "Patate fritte e pomodorini",
+    "alimenti": [
+     {
+      "nome": "Patate fritte",
+      "nome_en": "Potatoes, fried",
+      "grammi": 120,
+      "confidenza": 0.95
+     },
+     {
+      "nome": "Pomodori",
+      "nome_en": "Tomatoes",
+      "grammi": 80,
+      "confidenza": 0.9
+     }
+    ]
+   },
+   "voci": [
+    "Patate fritte 120g -> Patate, fritte 230.4",
+    "Pomodori 80g -> Pomodori, succo 12.8"
+   ]
+  },
+  {
+   "id": "dish_1561134156",
+   "foto": "alto",
+   "kcal_vere": 118.540001,
+   "grammi_veri": 220.0,
+   "kcal": 188.1,
+   "grammi": 242.0,
+   "err_kcal_pct": 58.680612800062306,
+   "err_grammi_pct": 10.0,
+   "riconoscimento": 0.36818181818181817,
+   "secondi": 5.98,
+   "token": 298,
+   "ingredienti_veri": "watermelon 81g, berries 60g, sweet potato 79g",
+   "risposta": {
+    "osservazioni": "Piatto bianco quadrato con cubetti di anguria (circa 15 pezzi), fette di fragola (3), mirtilli (4) e cubetti di pane tostato o cracker (8).",
+    "piatto": "Frutta mista e pane tostato su piatto.",
+    "alimenti": [
+     {
+      "nome": "Anguria, cubetti",
+      "nome_en": "Watermelon, cubed",
+      "grammi": 150,
+      "confidenza": 0.95
+     },
+     {
+      "nome": "Fragola, fette",
+      "nome_en": "Strawberry, sliced",
+      "grammi": 40,
+      "confidenza": 0.95
+     },
+     {
+      "nome": "Mirtillo, fresco",
+      "nome_en": "Blueberry, fresh",
+      "grammi": 12,
+      "confidenza": 0.95
+     },
+     {
+      "nome": "Pane tostato, cubetti",
+      "nome_en": "Bread, toasted cubes",
+      "grammi": 40,
+      "confidenza": 0.85
+     }
+    ]
+   },
+   "voci": [
+    "Anguria, cubetti 150g -> Watermelon, raw 45.0",
+    "Fragola, fette 40g -> Fragole, fresche 12.0",
+    "Mirtillo, fresco 12g -> Mirtilli, freschi 5.9",
+    "Pane tostato, cubetti 40g -> Bread, wheat, toasted 125.2"
+   ]
+  },
+  {
+   "id": "dish_1563566725",
+   "foto": "inclinata",
+   "kcal_vere": 241.313019,
+   "grammi_veri": 206.0,
+   "kcal": 430.4,
+   "grammi": 320.0,
+   "err_kcal_pct": 78.35755475754085,
+   "err_grammi_pct": 55.33980582524271,
+   "riconoscimento": 0.838984659204529,
+   "secondi": 4.05,
+   "token": 186,
+   "ingredienti_veri": "olives 54g, wild rice 118g, wheat berry 33g",
+   "risposta": {
+    "osservazioni": "Piatto bianco con riso integrale misto a verdure (carote, peperoni, asparagi), una porzione di quinoa o riso integrale semplice e olive nere intere con un rametto di menta come decorazione.",
+    "piatto": "Riso integrale con verdure miste e olive",
+    "alimenti": [
+     {
+      "nome": "Riso integrale con verdure",
+      "nome_en": "Brown rice with vegetables",
+      "grammi": 280,
+      "confidenza": 0.95
+     },
+     {
+      "nome": "Olive nere",
+      "nome_en": "Black olives",
+      "grammi": 40,
+      "confidenza": 1.0
+     }
+    ]
+   },
+   "voci": [
+    "Riso integrale con verdure 280g -> Rice, brown, with other vegetables, fat added 333.2",
+    "Olive nere 40g -> Olive, nere 97.2"
+   ]
+  },
+  {
+   "id": "dish_1559245801",
+   "foto": "alto",
+   "kcal_vere": 60.989998,
+   "grammi_veri": 107.0,
+   "kcal": 390.6,
+   "grammi": 180.0,
+   "err_kcal_pct": 540.4328788467906,
+   "err_grammi_pct": 68.22429906542055,
+   "riconoscimento": 0.0,
+   "secondi": 3.37,
+   "token": 148,
+   "ingredienti_veri": "berries 107g",
+   "risposta": {
+    "osservazioni": "Piatto quadrato bianco con fette di fragole (circa 6-8 pezzi) e mirtilli freschi (circa 7-9 pezzi).",
+    "piatto": "Fetta di frutta mista: fragole tagliate a spicchi e mirtilli interi.",
+    "alimenti": [
+     {
+      "nome": "Frutta mista, fragole e mirtilli",
+      "nome_en": "Mixed fruit, strawberries and blueberries",
+      "grammi": 180,
+      "confidenza": 0.95
+     }
+    ]
+   },
+   "voci": [
+    "Frutta mista, fragole e mirtilli 180g -> Frutta mista caramellata 390.6"
+   ]
+  },
+  {
+   "id": "dish_1558720396",
+   "foto": "inclinata",
+   "kcal_vere": 95.489998,
+   "grammi_veri": 90.0,
+   "kcal": 97.0,
+   "grammi": 100.0,
+   "err_kcal_pct": 1.581319543016432,
+   "err_grammi_pct": 11.11111111111111,
+   "riconoscimento": 1.0,
+   "secondi": 3.3,
+   "token": 142,
+   "ingredienti_veri": "corn on the cob 90g",
+   "risposta": {
+    "osservazioni": "Due fette di mais dolce giallo, cotte al vapore o lessate, con chicchi ben visibili e centro bianco (il cuore del chicco). Occupano circa un quarto della superficie di un piatto quadrato bianco da 26 cm.",
+    "piatto": "Due fette di mais dolce giallo su un piatto bianco.",
+    "alimenti": [
+     {
+      "nome": "Mais dolce",
+      "nome_en": "Sweet corn, boiled",
+      "grammi": 100,
+      "confidenza": 0.95
+     }
+    ]
+   },
+   "voci": [
+    "Mais dolce 100g -> Corn, sweet, white, cooked, boiled, drained, with salt 97.0"
+   ]
+  },
+  {
+   "id": "dish_1563909580",
+   "foto": "alto",
+   "kcal_vere": 544.311523,
+   "grammi_veri": 361.0,
+   "kcal": 774.4,
+   "grammi": 450.0,
+   "err_kcal_pct": 42.271469053577256,
+   "err_grammi_pct": 24.653739612188367,
+   "riconoscimento": 0.8980652778927976,
+   "secondi": 5.66,
+   "token": 279,
+   "ingredienti_veri": "mustard greens 8g, cucumbers 7g, fried rice 122g, cheese pizza 88g, spinach (raw) 33g, green beans 85g, olive oil 9g",
+   "risposta": {
+    "osservazioni": "Piatto con fette di pizza al formaggio (2-3 pezzi), insalata mista (spinaci, lattuga) e fagiolini verdi, riso giallo condito.",
+    "piatto": "Pizza al formaggio con contorno di verdure miste e riso giallo.",
+    "alimenti": [
+     {
+      "nome": "Pizza al formaggio",
+      "nome_en": "Pizza, cheese",
+      "grammi": 150,
+      "confidenza": 0.95
+     },
+     {
+      "nome": "Insalata mista",
+      "nome_en": "Mixed salad",
+      "grammi": 80,
+      "confidenza": 0.9
+     },
+     {
+      "nome": "Fagiolini verdi",
+      "nome_en": "Green beans",
+      "grammi": 100,
+      "confidenza": 0.95
+     },
+     {
+      "nome": "Riso giallo",
+      "nome_en": "Yellow rice",
+      "grammi": 120,
+      "confidenza": 0.9
+     }
+    ]
+   },
+   "voci": [
+    "Pizza al formaggio 150g -> Pizza, cheese, stuffed crust 411.0",
+    "Insalata mista 80g -> Mixed salad greens, raw 16.8",
+    "Fagiolini verdi 100g -> Fried green beans 223.0",
+    "Riso giallo 120g -> Yellow rice, cooked, fat added 123.6"
+   ]
+  },
+  {
+   "id": "dish_1558642458",
+   "foto": "inclinata",
+   "kcal_vere": 23.0,
+   "grammi_veri": 92.0,
+   "kcal": 45.0,
+   "grammi": 150.0,
+   "err_kcal_pct": 95.65217391304348,
+   "err_grammi_pct": 63.04347826086957,
+   "riconoscimento": 1.0,
+   "secondi": 3.13,
+   "token": 130,
+   "ingredienti_veri": "cauliflower 92g",
+   "risposta": {
+    "osservazioni": "Cavolfiore crudo tagliato a pezzi, circa 6-8 boccioli su un piatto quadrato bianco (circa 26 cm di lato).",
+    "piatto": "Cavolfiore crudo tagliato a boccioli.",
+    "alimenti": [
+     {
+      "nome": "Cavolfiore, crudo",
+      "nome_en": "Cauliflower, raw",
+      "grammi": 150,
+      "confidenza": 0.95
+     }
+    ]
+   },
+   "voci": [
+    "Cavolfiore, crudo 150g -> Cavolfiore, crudo 45.0"
+   ]
+  },
+  {
+   "id": "dish_1559845046",
+   "foto": "alto",
+   "kcal_vere": 313.625977,
+   "grammi_veri": 207.0,
+   "kcal": 460.8,
+   "grammi": 360.0,
+   "err_kcal_pct": 46.926604871126486,
+   "err_grammi_pct": 73.91304347826086,
+   "riconoscimento": 0.8260869565217391,
+   "secondi": 6.22,
+   "token": 310,
+   "ingredienti_veri": "potatoes 86g, mandarin oranges 53g, broccoli 32g, almonds 36g",
+   "risposta": {
+    "osservazioni": "Piatto bianco con: noci tostate (circa 15-20 pezzi), patate al forno tagliate a cubetti (circa 15-20 pezzi), broccoli lessati o al vapore (4-5 boccioli), arancia intera (1 pezzo).",
+    "piatto": "Piatto misto con frutta secca, verdura e frutta fresca.",
+    "alimenti": [
+     {
+      "nome": "Noci tostate",
+      "nome_en": "Walnuts, roasted",
+      "grammi": 30,
+      "confidenza": 0.95
+     },
+     {
+      "nome": "Patate al forno",
+      "nome_en": "Potatoes, baked",
+      "grammi": 120,
+      "confidenza": 0.98
+     },
+     {
+      "nome": "Broccoli lessati",
+      "nome_en": "Broccoli, steamed",
+      "grammi": 60,
+      "confidenza": 0.97
+     },
+     {
+      "nome": "Arancia intera",
+      "nome_en": "Orange, whole",
+      "grammi": 150,
+      "confidenza": 0.99
+     }
+    ]
+   },
+   "voci": [
+    "Noci tostate 30g -> Noci 176.7",
+    "Patate al forno 120g -> Patate, cotte, arrosto 182.4",
+    "Broccoli lessati 60g -> Broccoli, cooked, from restaurant 46.2",
+    "Arancia intera 150g -> Arance, fresche 55.5"
+   ]
+  },
+  {
+   "id": "dish_1563206409",
+   "foto": "inclinata",
+   "kcal_vere": 443.463837,
+   "grammi_veri": 277.0,
+   "kcal": 417.2,
+   "grammi": 280.0,
+   "err_kcal_pct": 5.9224303784662435,
+   "err_grammi_pct": 1.083032490974729,
+   "riconoscimento": 1.0,
+   "secondi": 3.35,
+   "token": 141,
+   "ingredienti_veri": "scrambled eggs 264g, cheese 13g",
+   "risposta": {
+    "osservazioni": "Uova strapazzate gialle con formaggio cheddar grattugiato arancione sopra. Occupano circa i 2/3 di un piatto quadrato bianco (circa 26 cm).",
+    "piatto": "Uova strapazzate con formaggio cheddar.",
+    "alimenti": [
+     {
+      "nome": "Uova strapazzate con formaggio",
+      "nome_en": "Scrambled eggs, with cheese",
+      "grammi": 280,
+      "confidenza": 0.95
+     }
+    ]
+   },
+   "voci": [
+    "Uova strapazzate con formaggio 280g -> Egg, whole, cooked, scrambled 417.2"
+   ]
+  },
+  {
+   "id": "dish_1561663855",
+   "foto": "alto",
+   "kcal_vere": 179.138412,
+   "grammi_veri": 139.0,
+   "kcal": 318.4,
+   "grammi": 240.0,
+   "err_kcal_pct": 77.7396575336394,
+   "err_grammi_pct": 72.66187050359713,
+   "riconoscimento": 1.0,
+   "secondi": 5.04,
+   "token": 242,
+   "ingredienti_veri": "corn on the cob 44g, chicken 42g, mixed greens 25g",
+   "risposta": {
+    "osservazioni": "Polpo di pollo arrosto (1 pezzo), insalata mista con peperoni rossi (circa 80 g), fetta di mais dolce (1/4 di spiga).",
+    "piatto": "Insalata mista con polpo di pollo e mais.",
+    "alimenti": [
+     {
+      "nome": "Pollo, coscia arrosto",
+      "nome_en": "Chicken leg, roasted",
+      "grammi": 120,
+      "confidenza": 0.95
+     },
+     {
+      "nome": "Insalata mista con peperoni",
+      "nome_en": "Mixed salad with peppers",
+      "grammi": 80,
+      "confidenza": 0.9
+     },
+     {
+      "nome": "Mais dolce, fette",
+      "nome_en": "Sweet corn, slices",
+      "grammi": 40,
+      "confidenza": 0.95
+     }
+    ]
+   },
+   "voci": [
+    "Pollo, coscia arrosto 120g -> Pollo, sovracoscia, con pelle, cotto, al forno 262.8",
+    "Insalata mista con peperoni 80g -> Mixed salad greens, raw 16.8",
+    "Mais dolce, fette 40g -> Corn, sweet, white, cooked, boiled, drained, with salt 38.8"
+   ]
+  },
+  {
+   "id": "dish_1561737776",
+   "foto": "inclinata",
+   "kcal_vere": 375.299988,
+   "grammi_veri": 139.0,
+   "kcal": 369.6,
+   "grammi": 140.0,
+   "err_kcal_pct": 1.5187818231424943,
+   "err_grammi_pct": 0.7194244604316548,
+   "riconoscimento": 1.0,
+   "secondi": 3.17,
+   "token": 135,
+   "ingredienti_veri": "bagels 111g, cream cheese 28g",
+   "risposta": {
+    "osservazioni": "Due metà di ciambella tostata con crema spalmabile (probabilmente burro erborinato o formaggio cremoso) su un piatto bianco quadrato.",
+    "piatto": "Ciambelle tostate con crema erborinata",
+    "alimenti": [
+     {
+      "nome": "2 ciambelle tostate con crema erborinata",
+      "nome_en": "Bagel, toasted with herb cream cheese",
+      "grammi": 140,
+      "confidenza": 0.95
+     }
+    ]
+   },
+   "voci": [
+    "2 ciambelle tostate con crema erborinata 140g -> Bagel 369.6"
+   ]
+  },
+  {
+   "id": "dish_1563205903",
+   "foto": "alto",
+   "kcal_vere": 101.239998,
+   "grammi_veri": 122.0,
+   "kcal": 442.5,
+   "grammi": 150.0,
+   "err_kcal_pct": 337.0802140869264,
+   "err_grammi_pct": 22.950819672131146,
+   "riconoscimento": 0.0,
+   "secondi": 2.99,
+   "token": 127,
+   "ingredienti_veri": "chicken apple sausage 35g, egg whites 87g",
+   "risposta": {
+    "osservazioni": "Piatto bianco con formaggio spalmato (circa 1/3 del piatto) e biscotti rotondi (circa 6 pezzi).",
+    "piatto": "Formaggio spalmato con biscotti.",
+    "alimenti": [
+     {
+      "nome": "Formaggio spalmato con biscotti",
+      "nome_en": "Cheese spread with crackers",
+      "grammi": 150,
+      "confidenza": 0.9
+     }
+    ]
+   },
+   "voci": [
+    "Formaggio spalmato con biscotti 150g -> Cheese spread, cream cheese 442.5"
+   ]
+  },
+  {
+   "id": "dish_1560539340",
+   "foto": "inclinata",
+   "kcal_vere": 196.53833,
+   "grammi_veri": 228.0,
+   "kcal": 42.0,
+   "grammi": 200.0,
+   "err_kcal_pct": 78.63012268395686,
+   "err_grammi_pct": 12.280701754385964,
+   "riconoscimento": 0.33976214106762953,
+   "secondi": 3.57,
+   "token": 157,
+   "ingredienti_veri": "caesar salad 70g, arugula 5g, tomatillo 10g, quinoa 21g, fish 105g",
+   "risposta": {
+    "osservazioni": "Insalata mista con lattuga, formaggio grattugiato (probabilmente Parmigiano), cipolla bianca e un condimento giallo-verde (salsa caesar o simile). La porzione occupa circa metà di un piatto quadrato da 26 cm.",
+    "piatto": "Insalata mista con formaggio e cipolla",
+    "alimenti": [
+     {
+      "nome": "Insalata mista con formaggio e cipolla",
+      "nome_en": "Mixed salad with cheese and onion",
+      "grammi": 200,
+      "confidenza": 0.95
+     }
+    ]
+   },
+   "voci": [
+    "Insalata mista con formaggio e cipolla 200g -> Mixed salad greens, raw 42.0"
+   ]
+  },
+  {
+   "id": "dish_1558544482",
+   "foto": "alto",
+   "kcal_vere": 38.189999,
+   "grammi_veri": 67.0,
+   "kcal": 583.2,
+   "grammi": 180.0,
+   "err_kcal_pct": 1427.1013754150663,
+   "err_grammi_pct": 168.65671641791045,
+   "riconoscimento": 1.0,
+   "secondi": 3.62,
+   "token": 162,
+   "ingredienti_veri": "berries 67g",
+   "risposta": {
+    "osservazioni": "Piatto bianco quadrato con frammenti di marmellata arancione. Frutti rossi (circa 6-7 lamelle di fragola) e neri (circa 8-9 bacche di more/mirtilli).",
+    "piatto": "Fetta di torta o dolce alla frutta, probabilmente una cheesecake o un dessert al forno con marmellata.",
+    "alimenti": [
+     {
+      "nome": "Torta alla frutta",
+      "nome_en": "Cake, fruit tart with berries and jam",
+      "grammi": 180,
+      "confidenza": 0.95
+     }
+    ]
+   },
+   "voci": [
+    "Torta alla frutta 180g -> Cake, fruit cake 583.2"
+   ]
+  },
+  {
+   "id": "dish_1561404956",
+   "foto": "inclinata",
+   "kcal_vere": 97.600792,
+   "grammi_veri": 82.0,
+   "kcal": 457.1,
+   "grammi": 200.0,
+   "err_kcal_pct": 368.33636350000114,
+   "err_grammi_pct": 143.90243902439025,
+   "riconoscimento": 1.0,
+   "secondi": 5.04,
+   "token": 242,
+   "ingredienti_veri": "chicken 36g, kale 31g, caesar dressing 5g",
+   "risposta": {
+    "osservazioni": "Piatto bianco con due porzioni distinte: a sinistra, circa 100-120 g di petto di pollo alla griglia (o al forno), leggermente dorato; a destra, circa 80-100 g di insalata di cavolo nero (kale) condita con olio e spolverata con formaggio grattugiato (probabilmente Parmigiano).",
+    "piatto": "Pollo alla griglia con insalata di kale e parmigiano",
+    "alimenti": [
+     {
+      "nome": "Pollo alla griglia",
+      "nome_en": "Chicken breast, grilled",
+      "grammi": 110,
+      "confidenza": 0.95
+     },
+     {
+      "nome": "Insalata di kale con parmigiano",
+      "nome_en": "Kale salad with parmesan",
+      "grammi": 90,
+      "confidenza": 0.92
+     }
+    ]
+   },
+   "voci": [
+    "Pollo alla griglia 110g -> Chicken breast, grilled with sauce, skin eaten 222.2",
+    "Insalata di kale con parmigiano 90g -> Beef salad 234.9"
+   ]
+  },
+  {
+   "id": "dish_1561752680",
+   "foto": "alto",
+   "kcal_vere": 465.324982,
+   "grammi_veri": 175.0,
+   "kcal": 352.5,
+   "grammi": 150.0,
+   "err_kcal_pct": 24.24649145529865,
+   "err_grammi_pct": 14.285714285714285,
+   "riconoscimento": 1.0,
+   "secondi": 2.94,
+   "token": 124,
+   "ingredienti_veri": "cheese pizza 175g",
+   "risposta": {
+    "osservazioni": "Pizza margherita con mozzarella fusa, pomodoro rosso e crosta dorata; occupa circa metà di un piatto quadrato da 26 cm.",
+    "piatto": "Pizza margherita su piatto bianco quadrato",
+    "alimenti": [
+     {
+      "nome": "Pizza margherita",
+      "nome_en": "Pizza, margherita",
+      "grammi": 150,
+      "confidenza": 0.95
+     }
+    ]
+   },
+   "voci": [
+    "Pizza margherita 150g -> Pizza Napoletana Margherita STG 352.5"
+   ]
+  },
+  {
+   "id": "dish_1560455343",
+   "foto": "inclinata",
+   "kcal_vere": 53.941677,
+   "grammi_veri": 41.0,
+   "kcal": 31.5,
+   "grammi": 150.0,
+   "err_kcal_pct": 41.60359530535174,
+   "err_grammi_pct": 265.8536585365854,
+   "riconoscimento": 0.0,
+   "secondi": 2.96,
+   "token": 123,
+   "ingredienti_veri": "blueberries 5g, spinach (raw) 27g",
+   "risposta": {
+    "osservazioni": "Insalata mista con lattuga verde, radicchio rosso e forse rucola su piatto bianco quadrato (circa 26 cm). Niente salsa visibile.",
+    "piatto": "Insalata mista fresca",
+    "alimenti": [
+     {
+      "nome": "Insalata mista",
+      "nome_en": "Mixed salad greens",
+      "grammi": 150,
+      "confidenza": 0.95
+     }
+    ]
+   },
+   "voci": [
+    "Insalata mista 150g -> Mixed salad greens, raw 31.5"
+   ]
+  },
+  {
+   "id": "dish_1560453380",
+   "foto": "alto",
+   "kcal_vere": 411.388397,
+   "grammi_veri": 480.0,
+   "kcal": 463.4,
+   "grammi": 500.0,
+   "err_kcal_pct": 12.642943597653286,
+   "err_grammi_pct": 4.166666666666666,
+   "riconoscimento": 0.6464348975777445,
+   "secondi": 5.09,
+   "token": 246,
+   "ingredienti_veri": "brown rice 19g, green beans 72g, tomatoes 144g, chicken 47g, kimchi 78g, salmon 95g",
+   "risposta": {
+    "osservazioni": "Piatto quadrato bianco con pesce al forno (con pelle croccante), kimchi rosso, pomodorini ciliegino (circa 10 pezzi) e fagiolini verdi cotti.",
+    "piatto": "Pesce al forno con contorno di verdure e kimchi",
+    "alimenti": [
+     {
+      "nome": "Pesce al forno con kimchi",
+      "nome_en": "Fish, baked with kimchi",
+      "grammi": 280,
+      "confidenza": 0.95
+     },
+     {
+      "nome": "Fagiolini cotti",
+      "nome_en": "Green beans, cooked",
+      "grammi": 120,
+      "confidenza": 0.98
+     },
+     {
+      "nome": "Pomodori ciliegino",
+      "nome_en": "Cherry tomatoes",
+      "grammi": 100,
+      "confidenza": 0.99
+     }
+    ]
+   },
+   "voci": [
+    "Pesce al forno con kimchi 280g -> Fish, perch, baked or broiled 389.2",
+    "Fagiolini cotti 120g -> Fagiolini, surgelati, cotti, bolliti 37.2",
+    "Pomodori ciliegino 100g -> Pomodorini ciliegino, freschi 37.0"
+   ]
+  },
+  {
+   "id": "dish_1566331914",
+   "foto": "inclinata",
+   "kcal_vere": 589.501648,
+   "grammi_veri": 481.0,
+   "kcal": 487.3,
+   "grammi": 550.0,
+   "err_kcal_pct": 17.336957130949365,
+   "err_grammi_pct": 14.345114345114347,
+   "riconoscimento": 0.4389859878718884,
+   "secondi": 5.91,
+   "token": 292,
+   "ingredienti_veri": "spinach (raw) 6g, arugula 34g, chicken 116g, fried rice 66g, raspberries 11g, onions 6g, brussels sprouts 101g, blueberries 11g, chard 23g, jalapenos 6g, millet 29g, bell peppers 14g, carrot 11g, tomatoes 14g, olive oil 16g",
+   "risposta": {
+    "osservazioni": "Piatto bianco con insalata mista (lattuga, rucola, arancia), riso giallo, pollo al pomodoro e verdure grigliate (broccoli/finocchi).",
+    "piatto": "Insalata mista con pollo al pomodoro e riso giallo.",
+    "alimenti": [
+     {
+      "nome": "Insalata mista con arancia",
+      "nome_en": "Mixed salad with orange",
+      "grammi": 150,
+      "confidenza": 0.9
+     },
+     {
+      "nome": "Riso giallo",
+      "nome_en": "Yellow rice",
+      "grammi": 120,
+      "confidenza": 0.9
+     },
+     {
+      "nome": "Pollo al pomodoro",
+      "nome_en": "Chicken breast with tomato sauce",
+      "grammi": 180,
+      "confidenza": 0.85
+     },
+     {
+      "nome": "Verdure grigliate miste",
+      "nome_en": "Grilled mixed vegetables",
+      "grammi": 100,
+      "confidenza": 0.8
+     }
+    ]
+   },
+   "voci": [
+    "Insalata mista con arancia 150g -> Mixed salad greens, raw 31.5",
+    "Riso giallo 120g -> Yellow rice, cooked, fat added 123.6",
+    "Pollo al pomodoro 180g -> Pollo, petto, cotto, in padella 232.2",
+    "Verdure grigliate miste 100g -> Classic mixed vegetables, cooked, from restaurant 100.0"
+   ]
+  },
+  {
+   "id": "dish_1565210009",
+   "foto": "alto",
+   "kcal_vere": 263.816223,
+   "grammi_veri": 290.0,
+   "kcal": 331.4,
+   "grammi": 290.0,
+   "err_kcal_pct": 25.6177486856068,
+   "err_grammi_pct": 0.0,
+   "riconoscimento": 0.24653601674264655,
+   "secondi": 4.51,
+   "token": 213,
+   "ingredienti_veri": "olive oil 5g, kale 17g, onions 23g, green beans 36g, pineapple 17g, white rice 66g, chicken thighs 31g, brussels sprouts 83g",
+   "risposta": {
+    "osservazioni": "Piatto bianco con circa 150g di pollo al forno (o brasato) in salsa cremosa chiara, 80g di broccoli al vapore o saltati, e 60g di fagiolini verdi. Il pollo occupa metà del piatto, le verdure l'altra metà.",
+    "piatto": "Pollo con verdure miste",
+    "alimenti": [
+     {
+      "nome": "Pollo al forno con salsa",
+      "nome_en": "Chicken breast, baked with sauce",
+      "grammi": 150,
+      "confidenza": 0.9
+     },
+     {
+      "nome": "Broccoli e fagiolini",
+      "nome_en": "Broccoli and green beans, steamed",
+      "grammi": 140,
+      "confidenza": 0.95
+     }
+    ]
+   },
+   "voci": [
+    "Pollo al forno con salsa 150g -> Chicken breast, baked, broiled, or roasted, skin eaten, from raw 288.0",
+    "Broccoli e fagiolini 140g -> Fagiolini, surgelati, cotti, bolliti 43.4"
+   ]
+  },
+  {
+   "id": "dish_1566402095",
+   "foto": "inclinata",
+   "kcal_vere": 421.11615,
+   "grammi_veri": 577.0,
+   "kcal": 193.8,
+   "grammi": 300.0,
+   "err_kcal_pct": 53.979442488729056,
+   "err_grammi_pct": 48.00693240901213,
+   "riconoscimento": 0.1084868120626091,
+   "secondi": 4.12,
+   "token": 188,
+   "ingredienti_veri": "sweet potato 62g, yam 62g, olive oil 7g, egg whites 446g",
+   "risposta": {
+    "osservazioni": "Piatto bianco con cubetti di patate dolci arrosto (circa 1/3 del piatto) e purea di patate o cavolfiore (circa 2/3).",
+    "piatto": "Patate dolci arrosto con contorno di purea.",
+    "alimenti": [
+     {
+      "nome": "Patate dolci arrosto",
+      "nome_en": "Sweet potato, roasted",
+      "grammi": 120,
+      "confidenza": 0.95
+     },
+     {
+      "nome": "Purea di patate o cavolfiore",
+      "nome_en": "Mashed potatoes or cauliflower",
+      "grammi": 180,
+      "confidenza": 0.85
+     }
+    ]
+   },
+   "voci": [
+    "Patate dolci arrosto 120g -> Sweet potato, baked, fat added 138.0",
+    "Purea di patate o cavolfiore 180g -> Cavolfiore, cotto, bollito 55.8"
+   ]
+  },
+  {
+   "id": "dish_1561060531",
+   "foto": "alto",
+   "kcal_vere": 162.078995,
+   "grammi_veri": 177.0,
+   "kcal": 294.3,
+   "grammi": 240.0,
+   "err_kcal_pct": 81.57812491371878,
+   "err_grammi_pct": 35.59322033898305,
+   "riconoscimento": 0.5932203389830508,
+   "secondi": 7.14,
+   "token": 364,
+   "ingredienti_veri": "bok choy 33g, brussels sprouts 39g, cheese pizza 41g, pineapple 64g",
+   "risposta": {
+    "osservazioni": "Piatto bianco con: 1 fetta di pizza (base sottile, mozzarella, salsa pomodoro), circa 80g; 4 cubetti di ananas fresco (~60g); 3 spicchi di asparago cotti (~25g); 4 pezzi di cavolo verza/blu cotto (~40g); 4 piccoli broccoli o cavolfiori cotti (~35g).",
+    "piatto": "Piatto misto con pizza, frutta e verdure cotte.",
+    "alimenti": [
+     {
+      "nome": "Pizza, margherita",
+      "nome_en": "Pizza, margherita",
+      "grammi": 80,
+      "confidenza": 0.95
+     },
+     {
+      "nome": "Ananas fresco, cubetti",
+      "nome_en": "Pineapple, fresh, cubed",
+      "grammi": 60,
+      "confidenza": 0.98
+     },
+     {
+      "nome": "Verdure miste cotte (asparagi e cavolo)",
+      "nome_en": "Mixed vegetables, cooked (asparagus and cabbage)",
+      "grammi": 65,
+      "confidenza": 0.92
+     },
+     {
+      "nome": "Broccoli o cavolfiori cotti",
+      "nome_en": "Broccoli or cauliflower, cooked",
+      "grammi": 35,
+      "confidenza": 0.88
+     }
+    ]
+   },
+   "voci": [
+    "Pizza, margherita 80g -> Pizza Napoletana Margherita STG 188.0",
+    "Ananas fresco, cubetti 60g -> Ananas, fresco 25.2",
+    "Verdure miste cotte (asparagi e cavolo) 65g -> Classic mixed vegetables, cooked, from restaurant 65.0",
+    "Broccoli o cavolfiori cotti 35g -> Broccoli and cauliflower, cooked, fat added 16.1"
+   ]
+  },
+  {
+   "id": "dish_1565711453",
+   "foto": "inclinata",
+   "kcal_vere": 198.320007,
+   "grammi_veri": 134.0,
+   "kcal": 89.4,
+   "grammi": 60.0,
+   "err_kcal_pct": 54.92134084081592,
+   "err_grammi_pct": 55.223880597014926,
+   "riconoscimento": 1.0,
+   "secondi": 2.78,
+   "token": 113,
+   "ingredienti_veri": "scrambled eggs 134g",
+   "risposta": {
+    "osservazioni": "Uova strapazzate gialle su piatto bianco quadrato (26 cm), circa 1/4 del piatto occupato.",
+    "piatto": "Uova strapazzate",
+    "alimenti": [
+     {
+      "nome": "uova strapazzate",
+      "nome_en": "Scrambled eggs",
+      "grammi": 60,
+      "confidenza": 0.95
+     }
+    ]
+   },
+   "voci": [
+    "uova strapazzate 60g -> Egg, whole, cooked, scrambled 89.4"
+   ]
+  },
+  {
+   "id": "dish_1558639306",
+   "foto": "alto",
+   "kcal_vere": 40.59,
+   "grammi_veri": 99.0,
+   "kcal": 70.5,
+   "grammi": 150.0,
+   "err_kcal_pct": 73.6881005173688,
+   "err_grammi_pct": 51.515151515151516,
+   "riconoscimento": 1.0,
+   "secondi": 3.0,
+   "token": 126,
+   "ingredienti_veri": "carrot 99g",
+   "risposta": {
+    "osservazioni": "Piatto quadrato bianco con circa 25-30 fette di carota cotte (bollite o al vapore), leggermente lucide, probabilmente condite con olio e sale.",
+    "piatto": "Carote cotte",
+    "alimenti": [
+     {
+      "nome": "Carote cotte",
+      "nome_en": "Carrots, cooked",
+      "grammi": 150,
+      "confidenza": 0.95
+     }
+    ]
+   },
+   "voci": [
+    "Carote cotte 150g -> Carote, cotte, bollite 70.5"
+   ]
+  },
+  {
+   "id": "dish_1561407312",
+   "foto": "inclinata",
+   "kcal_vere": 127.826668,
+   "grammi_veri": 121.0,
+   "kcal": 525.8,
+   "grammi": 380.0,
+   "err_kcal_pct": 311.33826628415284,
+   "err_grammi_pct": 214.0495867768595,
+   "riconoscimento": 1.0,
+   "secondi": 5.79,
+   "token": 284,
+   "ingredienti_veri": "chicken 24g, couscous 35g, carrot 30g, mixed greens 15g",
+   "risposta": {
+    "osservazioni": "Piatto bianco con: fette di carota cotte (circa 6-8 pezzi), couscous giallo (porzione media), insalata mista con rucola, radicchio, uvetta e noci (mezzo piatto), pezzetto di carne arrosto o pollo (1/3 del piatto).",
+    "piatto": "Piatto unico composto: couscous con verdure cotte, insalata mista e pezzetto di carne.",
+    "alimenti": [
+     {
+      "nome": "Couscous con verdure",
+      "nome_en": "Couscous with vegetables",
+      "grammi": 180,
+      "confidenza": 0.95
+     },
+     {
+      "nome": "Insalata mista",
+      "nome_en": "Mixed green salad",
+      "grammi": 120,
+      "confidenza": 0.9
+     },
+     {
+      "nome": "Carne arrosto o pollo",
+      "nome_en": "Roasted meat or chicken",
+      "grammi": 80,
+      "confidenza": 0.75
+     }
+    ]
+   },
+   "voci": [
+    "Couscous con verdure 180g -> Couscous, cotto 322.2",
+    "Insalata mista 120g -> Mixed salad greens, raw 25.2",
+    "Carne arrosto o pollo 80g -> Chicken, roasting, meat and skin, cooked, roasted 178.4"
+   ]
+  },
+  {
+   "id": "dish_1559242221",
+   "foto": "alto",
+   "kcal_vere": 659.033997,
+   "grammi_veri": 114.0,
+   "kcal": 282.6,
+   "grammi": 45.0,
+   "err_kcal_pct": 57.119055877780454,
+   "err_grammi_pct": 60.526315789473685,
+   "riconoscimento": 1.0,
+   "secondi": 3.21,
+   "token": 140,
+   "ingredienti_veri": "almonds 114g",
+   "risposta": {
+    "osservazioni": "Nella foto si vedono circa 45-50 mandorle intere (con guscio) sparse su un piatto quadrato bianco di circa 26 cm di lato.",
+    "piatto": "Mandorle intere, crude o leggermente tostate, servite in un piatto quadrato.",
+    "alimenti": [
+     {
+      "nome": "Mandorle",
+      "nome_en": "Almonds, whole",
+      "grammi": 45,
+      "confidenza": 0.95
+     }
+    ]
+   },
+   "voci": [
+    "Mandorle 45g -> Mandorle dolci, secche 282.6"
+   ]
+  },
+  {
+   "id": "dish_1558633158",
+   "foto": "inclinata",
+   "kcal_vere": 34.849998,
+   "grammi_veri": 85.0,
+   "kcal": 70.5,
+   "grammi": 150.0,
+   "err_kcal_pct": 102.2955639767899,
+   "err_grammi_pct": 76.47058823529412,
+   "riconoscimento": 1.0,
+   "secondi": 3.38,
+   "token": 146,
+   "ingredienti_veri": "carrot 85g",
+   "risposta": {
+    "osservazioni": "Carote lessate o al vapore, tagliate a fette irregolari (circa 8-10 pezzi), occupano circa metà di un piatto quadrato bianco da 26 cm.",
+    "piatto": "Carote lesse condite con spezie e forse un po' di formaggio grattugiato o burro.",
+    "alimenti": [
+     {
+      "nome": "Carote lessate",
+      "nome_en": "Carrots, steamed",
+      "grammi": 150,
+      "confidenza": 0.95
+     }
+    ]
+   },
+   "voci": [
+    "Carote lessate 150g -> Carote, cotte, bollite 70.5"
+   ]
+  },
+  {
+   "id": "dish_1566331828",
+   "foto": "alto",
+   "kcal_vere": 349.583069,
+   "grammi_veri": 306.0,
+   "kcal": 276.8,
+   "grammi": 200.0,
+   "err_kcal_pct": 20.819963966847606,
+   "err_grammi_pct": 34.64052287581699,
+   "riconoscimento": 0.4739219351251279,
+   "secondi": 4.18,
+   "token": 194,
+   "ingredienti_veri": "chicken 116g, millet 29g, spinach (raw) 6g, jalapenos 6g, brussels sprouts 101g, olive oil 7g, onions 6g, tomatoes 14g, bell peppers 14g",
+   "risposta": {
+    "osservazioni": "Piatto quadrato bianco con due pezzi di polpette o crocchette coperte da salsa rossa (pomodoro/peperoncino) e una porzione di cavolfiori lessati al vapore.",
+    "piatto": "Polpette al pomodoro con cavolfiori",
+    "alimenti": [
+     {
+      "nome": "Polpette al pomodoro",
+      "nome_en": "Meatballs, tomato sauce",
+      "grammi": 120,
+      "confidenza": 0.85
+     },
+     {
+      "nome": "Cavolfiori lessati",
+      "nome_en": "Brussels sprouts, steamed",
+      "grammi": 80,
+      "confidenza": 0.9
+     }
+    ]
+   },
+   "voci": [
+    "Polpette al pomodoro 120g -> Meatballs, NS as to type of meat, with sauce 223.2",
+    "Cavolfiori lessati 80g -> Brussels sprouts, fresh, cooked, fat added 53.6"
+   ]
+  },
+  {
+   "id": "dish_1568319838",
+   "foto": "inclinata",
+   "kcal_vere": 607.506165,
+   "grammi_veri": 312.0,
+   "kcal": 595.7,
+   "grammi": 430.0,
+   "err_kcal_pct": 1.943381924362852,
+   "err_grammi_pct": 37.82051282051282,
+   "riconoscimento": 0.08209142708078007,
+   "secondi": 5.11,
+   "token": 245,
+   "ingredienti_veri": "pizza 92g, bell peppers 14g, salmon 117g, vinegar 6g, spinach (raw) 6g, cucumbers 14g, olive oil 12g, radishes 11g, brown rice 23g",
+   "risposta": {
+    "osservazioni": "Piatto bianco con: pesce al forno (2 pezzi), riso misto (1 porzione), insalata mista (1 porzione), pane tostato con verdure grigliate (1 fetta).",
+    "piatto": "Pesce al forno con riso e insalata mista.",
+    "alimenti": [
+     {
+      "nome": "Pesce al forno con riso",
+      "nome_en": "Fish, baked with rice",
+      "grammi": 250,
+      "confidenza": 0.9
+     },
+     {
+      "nome": "Insalata mista",
+      "nome_en": "Mixed salad",
+      "grammi": 100,
+      "confidenza": 0.95
+     },
+     {
+      "nome": "Pane tostato con verdure grigliate",
+      "nome_en": "Toasted bread with grilled vegetables",
+      "grammi": 80,
+      "confidenza": 0.9
+     }
+    ]
+   },
+   "voci": [
+    "Pesce al forno con riso 250g -> Fish, perch, baked or broiled 347.5",
+    "Insalata mista 100g -> Mixed salad greens, raw 21.0",
+    "Pane tostato con verdure grigliate 80g -> Bread, vegetable, toasted 227.2"
+   ]
+  },
+  {
+   "id": "dish_1560799407",
+   "foto": "alto",
+   "kcal_vere": 220.901733,
+   "grammi_veri": 122.0,
+   "kcal": 58.8,
+   "grammi": 280.0,
+   "err_kcal_pct": 73.38182946713235,
+   "err_grammi_pct": 129.5081967213115,
+   "riconoscimento": 0.464805385925897,
+   "secondi": 3.32,
+   "token": 144,
+   "ingredienti_veri": "pork 41g, spinach (raw) 9g, white rice 5g, olive oil 7g, cranberries 7g, carrot 35g",
+   "risposta": {
+    "osservazioni": "Insalata mista con spinaci, carote a julienne, noci o mandorle, uvetta o cranberry, pezzi di carne arrosto (probabilmente manzo), su piatto quadrato bianco da 26 cm.",
+    "piatto": "Insalata mista calda con verdure e carne",
+    "alimenti": [
+     {
+      "nome": "Insalata mista con carne",
+      "nome_en": "Mixed greens salad with meat",
+      "grammi": 280,
+      "confidenza": 0.9
+     }
+    ]
+   },
+   "voci": [
+    "Insalata mista con carne 280g -> Mixed salad greens, raw 58.8"
+   ]
+  },
+  {
+   "id": "dish_1560889061",
+   "foto": "inclinata",
+   "kcal_vere": 402.50766,
+   "grammi_veri": 281.0,
+   "kcal": 58.8,
+   "grammi": 280.0,
+   "err_kcal_pct": 85.39158236143878,
+   "err_grammi_pct": 0.3558718861209964,
+   "riconoscimento": 0.4960657426374466,
+   "secondi": 4.03,
+   "token": 179,
+   "ingredienti_veri": "blue cheese 7g, wheat berry 11g, carrot 83g, olive oil 13g, lettuce 32g, mixed greens 12g, chicken 106g",
+   "risposta": {
+    "osservazioni": "Insalata mista con lattuga verde e rossa, radicchio, rucola, germogli di soia, carote tagliate a rondelle (circa 8-10 pezzi), formaggio cremoso bianco (probabilmente mozzarella o burrata) in un pezzo unico. Il piatto è quadrato, circa 26 cm di lato.",
+    "piatto": "Insalata mista con carote e formaggio cremoso",
+    "alimenti": [
+     {
+      "nome": "Insalata mista con carote e formaggio",
+      "nome_en": "Mixed greens salad with carrots and cheese",
+      "grammi": 280,
+      "confidenza": 0.95
+     }
+    ]
+   },
+   "voci": [
+    "Insalata mista con carote e formaggio 280g -> Mixed salad greens, raw 58.8"
+   ]
+  },
+  {
+   "id": "dish_1557863170",
+   "foto": "alto",
+   "kcal_vere": 129.820007,
+   "grammi_veri": 142.0,
+   "kcal": 37.8,
+   "grammi": 180.0,
+   "err_kcal_pct": 70.88276231567296,
+   "err_grammi_pct": 26.76056338028169,
+   "riconoscimento": 0.8309859154929577,
+   "secondi": 3.11,
+   "token": 130,
+   "ingredienti_veri": "avocado 47g, spinach (raw) 24g, cucumbers 31g, olives 40g",
+   "risposta": {
+    "osservazioni": "Insalata mista con spinaci freschi, olive nere intere (circa 10-12 pezzi), fette di cetriolo e avocado. Ingredienti crudi, senza condimento visibile.",
+    "piatto": "Insalata mista fresca",
+    "alimenti": [
+     {
+      "nome": "Insalata mista",
+      "nome_en": "Mixed salad",
+      "grammi": 180,
+      "confidenza": 0.95
+     }
+    ]
+   },
+   "voci": [
+    "Insalata mista 180g -> Mixed salad greens, raw 37.8"
+   ]
+  },
+  {
+   "id": "dish_1559061752",
+   "foto": "inclinata",
+   "kcal_vere": 192.819992,
+   "grammi_veri": 124.0,
+   "kcal": 223.5,
+   "grammi": 150.0,
+   "err_kcal_pct": 15.911217338915762,
+   "err_grammi_pct": 20.967741935483872,
+   "riconoscimento": 1.0,
+   "secondi": 3.17,
+   "token": 133,
+   "ingredienti_veri": "eggs 124g",
+   "risposta": {
+    "osservazioni": "Uova strapazzate gialle con pezzetti di pomodoro rosso su un piatto quadrato bianco (circa 26 cm). La porzione occupa circa metà del piatto.",
+    "piatto": "Uova strapazzate con pomodoro",
+    "alimenti": [
+     {
+      "nome": "uova strapazzate con pomodoro",
+      "nome_en": "Scrambled eggs, with tomato",
+      "grammi": 150,
+      "confidenza": 0.9
+     }
+    ]
+   },
+   "voci": [
+    "uova strapazzate con pomodoro 150g -> Egg, whole, cooked, scrambled 223.5"
+   ]
+  },
+  {
+   "id": "dish_1562949205",
+   "foto": "alto",
+   "kcal_vere": 80.220001,
+   "grammi_veri": 57.0,
+   "kcal": 61.2,
+   "grammi": 180.0,
+   "err_kcal_pct": 23.709799006360015,
+   "err_grammi_pct": 215.78947368421052,
+   "riconoscimento": 1.0,
+   "secondi": 3.29,
+   "token": 137,
+   "ingredienti_veri": "cantaloupe 45g, bacon 12g",
+   "risposta": {
+    "osservazioni": "Piatto bianco con fette di melone arancione (circa 10-12 pezzi) e strisce di bacon croccante (circa 3-4 pezzi).",
+    "piatto": "Melone e bacon su piatto bianco quadrato.",
+    "alimenti": [
+     {
+      "nome": "Melone e bacon",
+      "nome_en": "Melon, cantaloupe with bacon",
+      "grammi": 180,
+      "confidenza": 0.95
+     }
+    ]
+   },
+   "voci": [
+    "Melone e bacon 180g -> Melons, cantaloupe, raw 61.2"
+   ]
+  },
+  {
+   "id": "dish_1562689519",
+   "foto": "inclinata",
+   "kcal_vere": 169.540009,
+   "grammi_veri": 173.0,
+   "kcal": 148.0,
+   "grammi": 200.0,
+   "err_kcal_pct": 12.704971013656133,
+   "err_grammi_pct": 15.606936416184972,
+   "riconoscimento": 0.0,
+   "secondi": 3.43,
+   "token": 145,
+   "ingredienti_veri": "cottage cheese 173g",
+   "risposta": {
+    "osservazioni": "Ciotola bianca di circa 15 cm contenente una porzione di yogurt bianco cremoso con pezzi di frutta (probabilmente mirtilli o lamponi). La ciotola è piena per circa i 3/4.",
+    "piatto": "Yogurt bianco con frutti di bosco",
+    "alimenti": [
+     {
+      "nome": "Yogurt con frutti di bosco",
+      "nome_en": "Yogurt, with berries",
+      "grammi": 200,
+      "confidenza": 0.95
+     }
+    ]
+   },
+   "voci": [
+    "Yogurt con frutti di bosco 200g -> Yogurt, liquid 148.0"
+   ]
+  },
+  {
+   "id": "dish_1563217804",
+   "foto": "alto",
+   "kcal_vere": 492.934601,
+   "grammi_veri": 459.0,
+   "kcal": 949.5,
+   "grammi": 450.0,
+   "err_kcal_pct": 92.6219011758925,
+   "err_grammi_pct": 1.9607843137254901,
+   "riconoscimento": 0.34030387122402533,
+   "secondi": 3.54,
+   "token": 158,
+   "ingredienti_veri": "cherry tomatoes 20g, white rice 20g, pork 149g, arugula 65g, zucchini 10g, broccoli 67g, mangos 20g, onions 11g, cucumbers 20g, mustard greens 40g, tomatoes 20g",
+   "risposta": {
+    "osservazioni": "Piatto quadrato bianco con insalata mista (lattuga, cetriolo, pomodorini, broccoli, mais), riso bianco e pezzi di carne arrosto (probabilmente pollo o tacchino) con verdure cotte (zucchine gialle/verdi).",
+    "piatto": "Insalata mista con riso e carne arrosto.",
+    "alimenti": [
+     {
+      "nome": "Insalata mista con riso e carne",
+      "nome_en": "Mixed salad with rice and roasted meat",
+      "grammi": 450,
+      "confidenza": 0.9
+     }
+    ]
+   },
+   "voci": [
+    "Insalata mista con riso e carne 450g -> Macaroni or pasta salad with meat 949.5"
+   ]
+  },
+  {
+   "id": "dish_1558031526",
+   "foto": "inclinata",
+   "kcal_vere": 76.942001,
+   "grammi_veri": 62.0,
+   "kcal": 172.5,
+   "grammi": 150.0,
+   "err_kcal_pct": 124.19484515355923,
+   "err_grammi_pct": 141.93548387096774,
+   "riconoscimento": 0.0,
+   "secondi": 2.93,
+   "token": 121,
+   "ingredienti_veri": "yam 62g",
+   "risposta": {
+    "osservazioni": "Trocce di patate dolci arrosto su un piatto bianco quadrato (circa 26 cm). Si contano circa 8-9 pezzi irregolari.",
+    "piatto": "Patate dolci arrosto",
+    "alimenti": [
+     {
+      "nome": "Patate dolci arrosto",
+      "nome_en": "Sweet potato, roasted",
+      "grammi": 150,
+      "confidenza": 0.95
+     }
+    ]
+   },
+   "voci": [
+    "Patate dolci arrosto 150g -> Sweet potato, baked, fat added 172.5"
+   ]
+  },
+  {
+   "id": "dish_1563984199",
+   "foto": "alto",
+   "kcal_vere": 322.679993,
+   "grammi_veri": 670.0,
+   "kcal": 459.6,
+   "grammi": 300.0,
+   "err_kcal_pct": 42.43213399350731,
+   "err_grammi_pct": 55.223880597014926,
+   "riconoscimento": 0.0,
+   "secondi": 4.46,
+   "token": 210,
+   "ingredienti_veri": "egg whites 472g, cantaloupe 136g, pineapple 62g",
+   "risposta": {
+    "osservazioni": "Piatto quadrato bianco con formaggio fresco tagliato a cubetti (circa 1/3 del piatto), anguria o melone giallo aranciato (1/4) e mango o ananas giallo (1/6).",
+    "piatto": "Insalata di frutta e formaggio fresco.",
+    "alimenti": [
+     {
+      "nome": "Formaggio fresco, cubetti",
+      "nome_en": "Cheese, fresh, cubed",
+      "grammi": 120,
+      "confidenza": 0.95
+     },
+     {
+      "nome": "Frutta mista, cubetti (anguria/melone e mango/ananas)",
+      "nome_en": "Mixed fruit, cubed",
+      "grammi": 180,
+      "confidenza": 0.9
+     }
+    ]
+   },
+   "voci": [
+    "Formaggio fresco, cubetti 120g -> Cheese, fresh, queso fresco 358.8",
+    "Frutta mista, cubetti (anguria/melone e mango/ananas) 180g -> Mango, fresco 100.8"
+   ]
+  },
+  {
+   "id": "dish_1562007866",
+   "foto": "inclinata",
+   "kcal_vere": 497.861359,
+   "grammi_veri": 465.0,
+   "kcal": 418.5,
+   "grammi": 404.0,
+   "err_kcal_pct": 15.940453615320646,
+   "err_grammi_pct": 13.118279569892474,
+   "riconoscimento": 0.3223420806028292,
+   "secondi": 5.64,
+   "token": 276,
+   "ingredienti_veri": "caesar salad 65g, quinoa 199g, pork 50g, garlic 6g, cherry tomatoes 31g, arugula 20g, wheat berry 7g, brussels sprouts 24g, cabbage 7g, couscous 43g",
+   "risposta": {
+    "osservazioni": "Piatto bianco con pollo al forno (petto), insalata verde condita, couscous giallo e tre pomodorini ciliegino.",
+    "piatto": "Pollo al forno con insalata mista e couscous",
+    "alimenti": [
+     {
+      "nome": "Pollo al forno",
+      "nome_en": "Chicken breast, roasted",
+      "grammi": 180,
+      "confidenza": 0.95
+     },
+     {
+      "nome": "Insalata mista",
+      "nome_en": "Mixed green salad",
+      "grammi": 120,
+      "confidenza": 0.9
+     },
+     {
+      "nome": "Couscous",
+      "nome_en": "Couscous",
+      "grammi": 80,
+      "confidenza": 0.95
+     },
+     {
+      "nome": "Pomodoro ciliegino",
+      "nome_en": "Cherry tomato",
+      "grammi": 24,
+      "confidenza": 1.0
+     }
+    ]
+   },
+   "voci": [
+    "Pollo al forno 180g -> Chicken breast, roll, oven-roasted 241.2",
+    "Insalata mista 120g -> Mixed salad greens, raw 25.2",
+    "Couscous 80g -> Couscous, cotto 143.2",
+    "Pomodoro ciliegino 24g -> Pomodorini ciliegino, freschi 8.9"
+   ]
+  },
+  {
+   "id": "dish_1563555100",
+   "foto": "alto",
+   "kcal_vere": 190.920013,
+   "grammi_veri": 186.0,
+   "kcal": 189.8,
+   "grammi": 220.0,
+   "err_kcal_pct": 0.5866399139622938,
+   "err_grammi_pct": 18.27956989247312,
+   "riconoscimento": 0.6021505376344086,
+   "secondi": 4.27,
+   "token": 194,
+   "ingredienti_veri": "cantaloupe 74g, scrambled eggs 112g",
+   "risposta": {
+    "osservazioni": "Piatto quadrato bianco con uova strapazzate gialle (circa 1/3 del piatto) e cubetti di zucca o melone arancione (circa 2/3).",
+    "piatto": "Uova strapazzate con frutta fresca.",
+    "alimenti": [
+     {
+      "nome": "Uova strapazzate",
+      "nome_en": "Scrambled eggs",
+      "grammi": 100,
+      "confidenza": 0.95
+     },
+     {
+      "nome": "Frutta fresca (zucca/melone)",
+      "nome_en": "Melon or pumpkin, cubed",
+      "grammi": 120,
+      "confidenza": 0.85
+     }
+    ]
+   },
+   "voci": [
+    "Uova strapazzate 100g -> Egg, whole, cooked, scrambled 149.0",
+    "Frutta fresca (zucca/melone) 120g -> Melone, d'estate, fresco 40.8"
+   ]
+  },
+  {
+   "id": "dish_1563479655",
+   "foto": "inclinata",
+   "kcal_vere": 321.230652,
+   "grammi_veri": 282.0,
+   "kcal": 673.2,
+   "grammi": 520.0,
+   "err_kcal_pct": 109.56904199789751,
+   "err_grammi_pct": 84.39716312056737,
+   "riconoscimento": 0.22532268924186116,
+   "secondi": 5.72,
+   "token": 273,
+   "ingredienti_veri": "olive oil 5g, cauliflower 34g, beef 30g, broccoli 34g, brussels sprouts 31g, brown rice 9g, spinach (raw) 5g, figs 5g, arugula 5g, apple 5g, salmon 46g, pasta 24g, mustard greens 27g",
+   "risposta": {
+    "osservazioni": "Piatto bianco quadrato con insalata mista (spinaci, cavolo riccio, carote), pasta penne condita con salsa cremosa e pezzi di carne/pesce, e un pezzo di pesce al forno con crosta verde. Porzione media.",
+    "piatto": "Insalata mista con pasta penne e pesce al forno",
+    "alimenti": [
+     {
+      "nome": "Insalata mista con verdure cotte",
+      "nome_en": "Mixed greens salad with cooked vegetables",
+      "grammi": 180,
+      "confidenza": 0.95
+     },
+     {
+      "nome": "Penne con salsa cremosa e carne",
+      "nome_en": "Penne pasta with creamy sauce and meat",
+      "grammi": 220,
+      "confidenza": 0.85
+     },
+     {
+      "nome": "Pesce al forno con crosta verde",
+      "nome_en": "Baked fish with green crust",
+      "grammi": 120,
+      "confidenza": 0.9
+     }
+    ]
+   },
+   "voci": [
+    "Insalata mista con verdure cotte 180g -> Mixed salad greens, raw 37.8",
+    "Penne con salsa cremosa e carne 220g -> Pasta with cream sauce and meat, restaurant 468.6",
+    "Pesce al forno con crosta verde 120g -> Fish, perch, baked or broiled 166.8"
+   ]
+  },
+  {
+   "id": "dish_1558457577",
+   "foto": "alto",
+   "kcal_vere": 172.604996,
+   "grammi_veri": 111.0,
+   "kcal": 409.4,
+   "grammi": 230.0,
+   "err_kcal_pct": 137.18896294288027,
+   "err_grammi_pct": 107.2072072072072,
+   "riconoscimento": 0.0,
+   "secondi": 3.12,
+   "token": 131,
+   "ingredienti_veri": "eggs 111g",
+   "risposta": {
+    "osservazioni": "Piatto bianco con insalata di patate e carote (circa 1/3 del contenitore occupato), circa 200-250 g.",
+    "piatto": "Insalata di patate e carote",
+    "alimenti": [
+     {
+      "nome": "Insalata di patate e carote",
+      "nome_en": "Potato salad with carrots",
+      "grammi": 230,
+      "confidenza": 0.95
+     }
+    ]
+   },
+   "voci": [
+    "Insalata di patate e carote 230g -> Potato salad, from restaurant 409.4"
+   ]
+  },
+  {
+   "id": "dish_1565987298",
+   "foto": "inclinata",
+   "kcal_vere": 211.138992,
+   "grammi_veri": 88.0,
+   "kcal": 372.0,
+   "grammi": 150.0,
+   "err_kcal_pct": 76.18725772831198,
+   "err_grammi_pct": 70.45454545454545,
+   "riconoscimento": 0.6033210329134953,
+   "secondi": 3.12,
+   "token": 132,
+   "ingredienti_veri": "ground turkey 30g, cheese pizza 45g",
+   "risposta": {
+    "osservazioni": "Una fetta quadrata di pizza con mozzarella fusa e condimento scuro (probabilmente salsa pomodoro o barbecue), circa 1/6 del diametro di un piatto da 26 cm.",
+    "piatto": "Pizza al taglio, fetta quadrata con mozzarella e condimento scuro.",
+    "alimenti": [
+     {
+      "nome": "Pizza",
+      "nome_en": "Pizza",
+      "grammi": 150,
+      "confidenza": 0.9
+     }
+    ]
+   },
+   "voci": [
+    "Pizza 150g -> Pizza con pomodoro 372.0"
+   ]
+  },
+  {
+   "id": "dish_1558549008",
+   "foto": "alto",
+   "kcal_vere": 20.700001,
+   "grammi_veri": 115.0,
+   "kcal": 44.4,
+   "grammi": 120.0,
+   "err_kcal_pct": 114.49274326122011,
+   "err_grammi_pct": 4.3478260869565215,
+   "riconoscimento": 1.0,
+   "secondi": 3.05,
+   "token": 129,
+   "ingredienti_veri": "cherry tomatoes 115g",
+   "risposta": {
+    "osservazioni": "Piatto quadrato bianco con circa 10 pomodorini ciliegino rossi interi (circa 12-15 g l'uno).",
+    "piatto": "Piatto di pomodorini ciliegino.",
+    "alimenti": [
+     {
+      "nome": "Pomodoro, ciliegino",
+      "nome_en": "Tomato, cherry",
+      "grammi": 120,
+      "confidenza": 0.95
+     }
+    ]
+   },
+   "voci": [
+    "Pomodoro, ciliegino 120g -> Pomodorini ciliegino, freschi 44.4"
+   ]
+  },
+  {
+   "id": "dish_1563911156",
+   "foto": "inclinata",
+   "kcal_vere": 140.448929,
+   "grammi_veri": 96.0,
+   "kcal": 230.4,
+   "grammi": 120.0,
+   "err_kcal_pct": 64.04539474985958,
+   "err_grammi_pct": 25.0,
+   "riconoscimento": 0.8000000058489583,
+   "secondi": 2.96,
+   "token": 122,
+   "ingredienti_veri": "tomatoes 7g, millet 14g, bell peppers 7g, chicken 55g",
+   "risposta": {
+    "osservazioni": "Pezzo di pollo arrosto con crosta dorata e spezie, circa 1/3 del piatto quadrato (26 cm).",
+    "piatto": "Pollo al forno con condimento speziato.",
+    "alimenti": [
+     {
+      "nome": "Pollo al forno",
+      "nome_en": "Chicken breast, roasted with spices",
+      "grammi": 120,
+      "confidenza": 0.95
+     }
+    ]
+   },
+   "voci": [
+    "Pollo al forno 120g -> Chicken breast, baked, broiled, or roasted, skin eaten, from raw 230.4"
+   ]
+  },
+  {
+   "id": "dish_1563823423",
+   "foto": "alto",
+   "kcal_vere": 700.530396,
+   "grammi_veri": 441.0,
+   "kcal": 573.4,
+   "grammi": 500.0,
+   "err_kcal_pct": 18.147734448913194,
+   "err_grammi_pct": 13.378684807256235,
+   "riconoscimento": 0.5225364259545617,
+   "secondi": 6.25,
+   "token": 308,
+   "ingredienti_veri": "white rice 10g, cauliflower 20g, caesar salad 69g, steak 152g, tofu 39g, chicken 103g, wheat berry 30g",
+   "risposta": {
+    "osservazioni": "Piatto quadrato bianco con insalata mista (lattuga, pomodorini), riso integrale o marrone con pezzetti di pollo o tofu, verdure saltate (zucchine, patate, broccoli) e fette di seitan o carne vegetale. Porzioni medie: insalata ~1/3 piatto, riso+pollo ~1/4, verdure ~1/6, fette ~1/8.",
+    "piatto": "Piatto unico misto con insalata, riso integrale e verdure saltate",
+    "alimenti": [
+     {
+      "nome": "Insalata mista",
+      "nome_en": "Mixed salad",
+      "grammi": 120,
+      "confidenza": 0.95
+     },
+     {
+      "nome": "Riso con pollo e verdure saltate",
+      "nome_en": "Brown rice with chicken and sautéed vegetables",
+      "grammi": 280,
+      "confidenza": 0.85
+     },
+     {
+      "nome": "Fette di seitan o carne vegetale",
+      "nome_en": "Sliced seitan or plant-based meat",
+      "grammi": 100,
+      "confidenza": 0.75
+     }
+    ]
+   },
+   "voci": [
+    "Insalata mista 120g -> Mixed salad greens, raw 25.2",
+    "Riso con pollo e verdure saltate 280g -> Rice, brown, with other vegetables, fat added 333.2",
+    "Fette di seitan o carne vegetale 100g -> Meat, NFS 215.0"
+   ]
+  },
+  {
+   "id": "dish_1560874548",
+   "foto": "inclinata",
+   "kcal_vere": 41.040001,
+   "grammi_veri": 72.0,
+   "kcal": 217.0,
+   "grammi": 100.0,
+   "err_kcal_pct": 428.7524237633425,
+   "err_grammi_pct": 38.88888888888889,
+   "riconoscimento": 0.0,
+   "secondi": 2.8,
+   "token": 112,
+   "ingredienti_veri": "berries 72g",
+   "risposta": {
+    "osservazioni": "Fette di fragole e due mirtilli su un piatto bianco.",
+    "piatto": "Frutta fresca: fette di fragola e mirtilli.",
+    "alimenti": [
+     {
+      "nome": "Frutta mista",
+      "nome_en": "Mixed fruit, strawberries and blueberries",
+      "grammi": 100,
+      "confidenza": 0.95
+     }
+    ]
+   },
+   "voci": [
+    "Frutta mista 100g -> Frutta mista caramellata 217.0"
+   ]
+  },
+  {
+   "id": "dish_1565811588",
+   "foto": "alto",
+   "kcal_vere": 348.484161,
+   "grammi_veri": 263.0,
+   "kcal": 58.8,
+   "grammi": 280.0,
+   "err_kcal_pct": 83.12692323482673,
+   "err_grammi_pct": 6.4638783269961975,
+   "riconoscimento": 0.5211018344150358,
+   "secondi": 3.98,
+   "token": 183,
+   "ingredienti_veri": "radishes 11g, chicken thighs 119g, olive oil 11g, tomatoes 8g, chili 7g, spinach (raw) 66g, vinegar 5g, blueberries 11g, cabbage 12g, hominy 8g",
+   "risposta": {
+    "osservazioni": "Insalata mista con lattuga verde, radicchio viola, fette di melograno o frutta rossa, carote tagliate a julienne, e un composto di riso o pasta corta (tipo orzo) mescolato a verdure cotte (pomodori, cipolle), probabilmente in una salsa agrodolce. Il piatto occupa circa metà della superficie del piatto quadrato bianco.",
+    "piatto": "Insalata mista con insalata di riso e frutta",
+    "alimenti": [
+     {
+      "nome": "Insalata mista con insalata di riso",
+      "nome_en": "Mixed greens with rice salad",
+      "grammi": 280,
+      "confidenza": 0.95
+     }
+    ]
+   },
+   "voci": [
+    "Insalata mista con insalata di riso 280g -> Mixed salad greens, raw 58.8"
+   ]
+  },
+  {
+   "id": "dish_1568315132",
+   "foto": "inclinata",
+   "kcal_vere": 591.265503,
+   "grammi_veri": 440.0,
+   "kcal": 1103.9,
+   "grammi": 640.0,
+   "err_kcal_pct": 86.70123563762186,
+   "err_grammi_pct": 45.45454545454545,
+   "riconoscimento": 0.5061943663640421,
+   "secondi": 9.68,
+   "token": 503,
+   "ingredienti_veri": "quinoa 35g, mushroom 39g, green beans 17g, olives 23g, shallots 6g, tomatoes 44g, beef 55g, millet 7g, salmon 86g, avocado 90g, brown rice 17g",
+   "risposta": {
+    "osservazioni": "Piatto bianco con: avocado affettato (3 fette), pomodorini cherry (5 pezzi), ceci o legumi scuri (1 porzione), fagiolini verdi (1 porzione), couscous o riso integrale (1 porzione), pesce al forno con crosta bianca e erbe (2-3 pezzi), carne arrosto (1 pezzo grande).",
+    "piatto": "Piatto misto con proteine animali, verdure cotte e cereali integrali.",
+    "alimenti": [
+     {
+      "nome": "Pesce al forno con crosta erbe",
+      "nome_en": "Fish fillet, baked with herb crust",
+      "grammi": 180,
+      "confidenza": 0.9
+     },
+     {
+      "nome": "Carne arrosto",
+      "nome_en": "Beef roast",
+      "grammi": 120,
+      "confidenza": 0.85
+     },
+     {
+      "nome": "Couscous con verdure miste",
+      "nome_en": "Couscous with mixed vegetables",
+      "grammi": 150,
+      "confidenza": 0.9
+     },
+     {
+      "nome": "Avocado affettato",
+      "nome_en": "Avocado, sliced",
+      "grammi": 60,
+      "confidenza": 0.95
+     },
+     {
+      "nome": "Pomodori cherry",
+      "nome_en": "Cherry tomatoes",
+      "grammi": 40,
+      "confidenza": 0.98
+     },
+     {
+      "nome": "Legumi scuri (ceci o fagioli)",
+      "nome_en": "Dark legumes (chickpeas or beans)",
+      "grammi": 50,
+      "confidenza": 0.75
+     },
+     {
+      "nome": "Fagiolini verdi",
+      "nome_en": "Green beans",
+      "grammi": 40,
+      "confidenza": 0.92
+     }
+    ]
+   },
+   "voci": [
+    "Pesce al forno con crosta erbe 180g -> Fish, perch, baked or broiled 250.2",
+    "Carne arrosto 120g -> Beef, roast 247.2",
+    "Couscous con verdure miste 150g -> Couscous, cotto 268.5",
+    "Avocado affettato 60g -> Avocado, fresco 142.8",
+    "Pomodori cherry 40g -> Pomodori, conserva 40.0",
+    "Legumi scuri (ceci o fagioli) 50g -> Ceci, secchi, cotti, bolliti 66.0",
+    "Fagiolini verdi 40g -> Fried green beans 89.2"
+   ]
+  },
+  {
+   "id": "dish_1562945332",
+   "foto": "alto",
+   "kcal_vere": 246.650803,
+   "grammi_veri": 325.0,
+   "kcal": 453.8,
+   "grammi": 220.0,
+   "err_kcal_pct": 83.9848054336154,
+   "err_grammi_pct": 32.30769230769231,
+   "riconoscimento": 0.5299441789546524,
+   "secondi": 5.64,
+   "token": 276,
+   "ingredienti_veri": "chia seeds 16g, broccoli 65g, greek yogurt 65g, egg whites 106g, milk 70g",
+   "risposta": {
+    "osservazioni": "Piatto bianco con: uovo sodo schiacciato (circa 1/3 dell'uovo), broccoli al vapore (2 pezzi medi), polpette di carne o hamburger casereccio (1 pezzo, circa 1/4 del diametro di un hamburger standard).",
+    "piatto": "Piatto misto con uovo sodo, broccoli e polpetta.",
+    "alimenti": [
+     {
+      "nome": "Uovo sodo schiacciato",
+      "nome_en": "Egg, hard-boiled, chopped",
+      "grammi": 40,
+      "confidenza": 0.95
+     },
+     {
+      "nome": "Broccoli al vapore",
+      "nome_en": "Broccoli, steamed",
+      "grammi": 60,
+      "confidenza": 0.98
+     },
+     {
+      "nome": "Polpetta di carne o hamburger casereccio",
+      "nome_en": "Hamburger patty, homemade",
+      "grammi": 120,
+      "confidenza": 0.85
+     }
+    ]
+   },
+   "voci": [
+    "Uovo sodo schiacciato 40g -> Egg, whole, cooked, hard-boiled 62.0",
+    "Broccoli al vapore 60g -> Broccoli, cooked, from restaurant 46.2",
+    "Polpetta di carne o hamburger casereccio 120g -> Hamburger, from fast food, 1 medium patty 345.6"
+   ]
+  },
+  {
+   "id": "dish_1559849412",
+   "foto": "inclinata",
+   "kcal_vere": 352.641022,
+   "grammi_veri": 61.0,
+   "kcal": 188.4,
+   "grammi": 30.0,
+   "err_kcal_pct": 46.574564997716,
+   "err_grammi_pct": 50.81967213114754,
+   "riconoscimento": 1.0,
+   "secondi": 3.2,
+   "token": 133,
+   "ingredienti_veri": "almonds 61g",
+   "risposta": {
+    "osservazioni": "Nello scatto si vedono circa 25-30 mandorle intere (o semi-schiacciate) su un piatto bianco quadrato di circa 26 cm. Non ci sono salse o altri ingredienti.",
+    "piatto": "Mandorle",
+    "alimenti": [
+     {
+      "nome": "Mandorle",
+      "nome_en": "Almonds, raw",
+      "grammi": 30,
+      "confidenza": 0.95
+     }
+    ]
+   },
+   "voci": [
+    "Mandorle 30g -> Mandorle dolci, secche 188.4"
+   ]
+  },
+  {
+   "id": "dish_1565123783",
+   "foto": "alto",
+   "kcal_vere": 93.064995,
+   "grammi_veri": 35.0,
+   "kcal": 411.0,
+   "grammi": 150.0,
+   "err_kcal_pct": 341.6268436913364,
+   "err_grammi_pct": 328.57142857142856,
+   "riconoscimento": 1.0,
+   "secondi": 2.96,
+   "token": 121,
+   "ingredienti_veri": "cheese pizza 35g",
+   "risposta": {
+    "osservazioni": "Una fetta di pizza quadrata con mozzarella fusa, pomodoro e basilico su un piatto bianco da 26 cm.",
+    "piatto": "Pizza quadrata con mozzarella e pomodoro",
+    "alimenti": [
+     {
+      "nome": "Pizza quadrata",
+      "nome_en": "Pizza, square with cheese and tomato sauce",
+      "grammi": 150,
+      "confidenza": 0.95
+     }
+    ]
+   },
+   "voci": [
+    "Pizza quadrata 150g -> Pizza, cheese, stuffed crust 411.0"
+   ]
+  },
+  {
+   "id": "dish_1562168800",
+   "foto": "inclinata",
+   "kcal_vere": 237.524826,
+   "grammi_veri": 242.0,
+   "kcal": 652.2,
+   "grammi": 300.0,
+   "err_kcal_pct": 174.5818241331961,
+   "err_grammi_pct": 23.96694214876033,
+   "riconoscimento": 0.7051748248037165,
+   "secondi": 4.22,
+   "token": 194,
+   "ingredienti_veri": "roasted potatoes 101g, mixed greens 21g, berries 68g, honeydew melons 41g, granola 5g",
+   "risposta": {
+    "osservazioni": "Piatto bianco con patatine fritte dorate (circa 10 pezzi), insalata mista (lattuga verde, fragole tagliate a metà, mirtilli, melone cubettato).",
+    "piatto": "Insalata mista con frutta fresca e patatine fritte.",
+    "alimenti": [
+     {
+      "nome": "Patatine fritte",
+      "nome_en": "Potato chips",
+      "grammi": 120,
+      "confidenza": 0.95
+     },
+     {
+      "nome": "Insalata mista con frutta fresca",
+      "nome_en": "Mixed salad with fresh fruit",
+      "grammi": 180,
+      "confidenza": 0.9
+     }
+    ]
+   },
+   "voci": [
+    "Patatine fritte 120g -> Patatine, fritte, confezionate in busta 614.4",
+    "Insalata mista con frutta fresca 180g -> Mixed salad greens, raw 37.8"
+   ]
+  },
+  {
+   "id": "dish_1565640195",
+   "foto": "alto",
+   "kcal_vere": 21.6,
+   "grammi_veri": 54.0,
+   "kcal": 13.0,
+   "grammi": 50.0,
+   "err_kcal_pct": 39.81481481481482,
+   "err_grammi_pct": 7.4074074074074066,
+   "riconoscimento": 1.0,
+   "secondi": 2.94,
+   "token": 124,
+   "ingredienti_veri": "bell peppers 54g",
+   "risposta": {
+    "osservazioni": "Piatto bianco quadrato con circa 50-60g di peperoni crudi (verdi e rossi) tagliati a julienne.",
+    "piatto": "Contorno di peperoni crudi",
+    "alimenti": [
+     {
+      "nome": "Peperoni crudi",
+      "nome_en": "Vegetables, peppers, raw",
+      "grammi": 50,
+      "confidenza": 0.95
+     }
+    ]
+   },
+   "voci": [
+    "Peperoni crudi 50g -> Peperoni, crudi 13.0"
+   ]
+  },
+  {
+   "id": "dish_1561753623",
+   "foto": "inclinata",
+   "kcal_vere": 159.310791,
+   "grammi_veri": 149.0,
+   "kcal": 352.8,
+   "grammi": 200.0,
+   "err_kcal_pct": 121.45392523975356,
+   "err_grammi_pct": 34.22818791946309,
+   "riconoscimento": 0.9165202850549622,
+   "secondi": 3.93,
+   "token": 177,
+   "ingredienti_veri": "squash 70g, salmon 59g, brown rice 12g",
+   "risposta": {
+    "osservazioni": "Salmon al forno con erbe aromatiche, circa 120 g; zucchine gialle fritte o grigliate, circa 80 g.",
+    "piatto": "Salmon al forno con verdure",
+    "alimenti": [
+     {
+      "nome": "Salmon al forno",
+      "nome_en": "Salmon fillet, baked with herbs",
+      "grammi": 120,
+      "confidenza": 0.95
+     },
+     {
+      "nome": "Zucchine fritte",
+      "nome_en": "Yellow zucchini slices, fried",
+      "grammi": 80,
+      "confidenza": 0.9
+     }
+    ]
+   },
+   "voci": [
+    "Salmon al forno 120g -> Fish, salmon, baked or broiled 328.8",
+    "Zucchine fritte 80g -> Zucchine, cotte, bollite 24.0"
+   ]
+  },
+  {
+   "id": "dish_1564168739",
+   "foto": "alto",
+   "kcal_vere": 585.302002,
+   "grammi_veri": 164.0,
+   "kcal": 884.2,
+   "grammi": 330.0,
+   "err_kcal_pct": 51.067311743109336,
+   "err_grammi_pct": 101.21951219512195,
+   "riconoscimento": 0.47560975609756095,
+   "secondi": 3.99,
+   "token": 180,
+   "ingredienti_veri": "pepperoni 78g, sandwiches 86g",
+   "risposta": {
+    "osservazioni": "Due fette di pizza con salame e formaggio su base bianca; due fette di pane integrale (una intera, una tagliata a metà).",
+    "piatto": "Piatto bianco quadrato con due fette di pizza e due fette di pane.",
+    "alimenti": [
+     {
+      "nome": "Pizza al salame",
+      "nome_en": "Pizza, pepperoni",
+      "grammi": 250,
+      "confidenza": 0.95
+     },
+     {
+      "nome": "Pane integrale",
+      "nome_en": "Bread, whole wheat",
+      "grammi": 80,
+      "confidenza": 0.9
+     }
+    ]
+   },
+   "voci": [
+    "Pizza al salame 250g -> Pizza with pepperoni, from restaurant or fast food,  medium crust 705.0",
+    "Pane integrale 80g -> Pane di tipo integrale 179.2"
+   ]
+  },
+  {
+   "id": "dish_1560368395",
+   "foto": "inclinata",
+   "kcal_vere": 49.320004,
+   "grammi_veri": 137.0,
+   "kcal": 36.0,
+   "grammi": 120.0,
+   "err_kcal_pct": 27.007305189999574,
+   "err_grammi_pct": 12.408759124087592,
+   "riconoscimento": 1.0,
+   "secondi": 2.98,
+   "token": 123,
+   "ingredienti_veri": "honeydew melons 137g",
+   "risposta": {
+    "osservazioni": "Fette di anguria o melone verde su un piatto bianco quadrato (circa 26 cm).",
+    "piatto": "Anguria o melone tagliato a cubetti.",
+    "alimenti": [
+     {
+      "nome": "Anguria o melone, cubetti",
+      "nome_en": "Melon or watermelon, cubed",
+      "grammi": 120,
+      "confidenza": 0.95
+     }
+    ]
+   },
+   "voci": [
+    "Anguria o melone, cubetti 120g -> Watermelon, raw 36.0"
+   ]
+  },
+  {
+   "id": "dish_1562690112",
+   "foto": "alto",
+   "kcal_vere": 428.202332,
+   "grammi_veri": 207.0,
+   "kcal": 73.5,
+   "grammi": 350.0,
+   "err_kcal_pct": 82.83521725425821,
+   "err_grammi_pct": 69.08212560386472,
+   "riconoscimento": 0.42345415478443466,
+   "secondi": 3.38,
+   "token": 148,
+   "ingredienti_veri": "lettuce 16g, chicken apple sausage 103g, mixed greens 24g, olive oil 6g, cucumbers 8g, bacon 36g, cherry tomatoes 6g",
+   "risposta": {
+    "osservazioni": "Piatto bianco quadrato con insalata mista (spinaci, pomodorini, carote a julienne), 6 polpette di soia o simili, 3 fette di bacon croccante.",
+    "piatto": "Insalata mista con polpette e bacon",
+    "alimenti": [
+     {
+      "nome": "Insalata mista con bacon e polpette",
+      "nome_en": "Mixed salad with tofu balls and bacon",
+      "grammi": 350,
+      "confidenza": 0.9
+     }
+    ]
+   },
+   "voci": [
+    "Insalata mista con bacon e polpette 350g -> Mixed salad greens, raw 73.5"
+   ]
+  },
+  {
+   "id": "dish_1558378634",
+   "foto": "inclinata",
+   "kcal_vere": 874.966003,
+   "grammi_veri": 315.0,
+   "kcal": 431.6,
+   "grammi": 205.0,
+   "err_kcal_pct": 50.67236915261037,
+   "err_grammi_pct": 34.92063492063492,
+   "riconoscimento": 0.6412698412698413,
+   "secondi": 5.15,
+   "token": 247,
+   "ingredienti_veri": "grapes 134g, almonds 68g, sausage 113g",
+   "risposta": {
+    "osservazioni": "Piatto rosso con uva rossa (circa 25 pezzi), uva verde (3 pezzi), noci sgusciate (10 pezzi) e mandorle intere (25 pezzi).",
+    "piatto": "Frutta secca mista e uva fresca in un piatto rosso.",
+    "alimenti": [
+     {
+      "nome": "Uva, mista",
+      "nome_en": "Grapes, mixed",
+      "grammi": 150,
+      "confidenza": 0.95
+     },
+     {
+      "nome": "Noci, sgusciate",
+      "nome_en": "Walnuts, shelled",
+      "grammi": 25,
+      "confidenza": 0.98
+     },
+     {
+      "nome": "Mandorle, intere",
+      "nome_en": "Almonds, whole",
+      "grammi": 30,
+      "confidenza": 0.98
+     }
+    ]
+   },
+   "voci": [
+    "Uva, mista 150g -> Uva, fresca 96.0",
+    "Noci, sgusciate 25g -> Noci 147.2",
+    "Mandorle, intere 30g -> Mandorle dolci, secche 188.4"
+   ]
+  }
+ ]
+}

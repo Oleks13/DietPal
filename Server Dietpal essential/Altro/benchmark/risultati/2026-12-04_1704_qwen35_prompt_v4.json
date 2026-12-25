@@ -1,0 +1,256 @@
+{
+ "modello": "qwen3.5:9b",
+ "prompt": "Sei un nutrizionista italiano. Analizza la porzione di cibo nella foto (in un piatto, una ciotola, una teglia, una confezione o in mano).\n- 'piatto': breve descrizione in italiano di ciò che vedi (es. 'riso con verdure grigliate').\n- 'alimenti': le voci da registrare nel diario, seguendo queste regole:\n  1. Una preparazione composta (pizza, lasagna, zuppa, panino, torta, dessert, piatto di pasta condita) va indicata come UNA sola voce con il suo nome e il peso totale; non elencare anche i suoi ingredienti.\n  2. Aggiungi voci separate solo per cibi chiaramente distinti nella stessa porzione (un contorno, il pane accanto, una salsa servita a parte).\n  3. Ignora gli ingredienti di decorazione o di scena intorno al piatto (ortaggi interi sul tavolo, tavolette di cioccolato, frutta secca sparsa, ciotoline di condimento non usate).\n  4. Se ci sono più pezzi uguali (biscotti, ciambelle, fette), usa una sola voce con il peso totale e scrivi il numero di pezzi nel nome.\n- Per ciascuna voce:\n  'nome': solo in italiano;\n  'nome_en': nome inglese generico come in una banca dati nutrizionale (per i piatti composti il nome del piatto, es. 'rice with vegetables');\n  'grammi': peso stimato così come è nella foto, cotto. Pesi tipici: pizza intera tonda 300-450 g, trancio di pizza 120-180 g, fetta di lasagna 250-350 g, piatto di pasta 250-350 g, scodella di zuppa 300-400 g, hamburger completo 200-300 g, ciambella 60-80 g, biscotto o pasticcino 10-30 g, budino o mousse 100-150 g, teglia piena 1-1,5 kg;\n  'confidenza': da 0 a 1.\nSolo se nella foto non c'è nessun cibo, restituisci piatto vuoto e alimenti vuoto.",
+ "risultati": [
+  {
+   "foto": "3239048519.jpg",
+   "secondi": 8.7,
+   "piatto": "Pasta alfredo con formaggio grattugiato",
+   "alimenti": [
+    {
+     "nome": "pasta alfredo con formaggio grattugiato",
+     "nome_en": "creamy pasta with cheese",
+     "grammi": 320,
+     "confidenza": 0.95
+    }
+   ]
+  },
+  {
+   "foto": "bsgrgaegfaeg.jpg",
+   "secondi": 2.4,
+   "piatto": "lasagna al ragù con formaggio fuso",
+   "alimenti": [
+    {
+     "nome": "lasagna al ragù con formaggio fuso",
+     "nome_en": "lasagna with meat sauce and melted cheese",
+     "grammi": 320,
+     "confidenza": 0.95
+    }
+   ]
+  },
+  {
+   "foto": "dgerrg.jpg",
+   "secondi": 3.0,
+   "piatto": "zuppa di verdure miste",
+   "alimenti": [
+    {
+     "nome": "zuppa di verdure miste",
+     "nome_en": "vegetable soup",
+     "grammi": 350,
+     "confidenza": 0.9
+    },
+    {
+     "nome": "pane tostato (parziale)",
+     "nome_en": "toasted bread (partial piece)",
+     "grammi": 60,
+     "confidenza": 0.85
+    }
+   ]
+  },
+  {
+   "foto": "dgfdndfb.jpg",
+   "secondi": 2.1,
+   "piatto": "budino al cioccolato",
+   "alimenti": [
+    {
+     "nome": "budino al cioccolato",
+     "nome_en": "chocolate pudding",
+     "grammi": 140,
+     "confidenza": 0.95
+    }
+   ]
+  },
+  {
+   "foto": "dvcsdvsv.jpg",
+   "secondi": 8.0,
+   "piatto": "piatto giallo con ciambelle decorate",
+   "alimenti": [
+    {
+     "nome": "ciambella con glassa bianca e scaglie di cioccolato",
+     "nome_en": "donut with white glaze and chocolate shavings",
+     "grammi": 75,
+     "confidenza": 0.9
+    },
+    {
+     "nome": "ciambella con glassa rosa e cocco",
+     "nome_en": "pink frosted donut with coconut flakes",
+     "grammi": 70,
+     "confidenza": 0.95
+    },
+    {
+     "nome": "ciambella con glassa colorata a strisce e scintillii",
+     "nome_en": "colorful striped frosted donut with sprinkles",
+     "grammi": 72,
+     "confidenza": 0.9
+    },
+    {
+     "nome": "ciambella con glassa colorata e scintillii multicolori",
+     "nome_en": "colorful frosted donut with multi-colored sprinkles",
+     "grammi": 73,
+     "confidenza": 0.92
+    },
+    {
+     "nome": "ciambella glassata con zucchero a velo",
+     "nome_en": "plain glazed donut with powdered sugar",
+     "grammi": 68,
+     "confidenza": 0.93
+    },
+    {
+     "nome": "ciambelle al cioccolato con scintillii",
+     "nome_en": "chocolate-covered donuts with sprinkles",
+     "grammi": 45,
+     "confidenza": 0.88
+    }
+   ]
+  },
+  {
+   "foto": "ethehet.jpg",
+   "secondi": 1.9,
+   "piatto": "Tiramisù",
+   "alimenti": [
+    {
+     "nome": "tiramisù",
+     "nome_en": "tiramisu",
+     "grammi": 180,
+     "confidenza": 0.95
+    }
+   ]
+  },
+  {
+   "foto": "For23234no2323no2342no.jpg",
+   "secondi": 2.6,
+   "piatto": "Pasta penne al sugo di pomodoro con formaggio fuso",
+   "alimenti": [
+    {
+     "nome": "pasta penne al sugo con formaggio",
+     "nome_en": "penne pasta with tomato sauce and cheese",
+     "grammi": 850,
+     "confidenza": 0.92
+    }
+   ]
+  },
+  {
+   "foto": "fwegfwegf.jpg",
+   "secondi": 2.2,
+   "piatto": "spaghetti al pomodoro con basilico",
+   "alimenti": [
+    {
+     "nome": "spaghetti al pomodoro con basilico",
+     "nome_en": "spaghetti with tomato sauce and basil",
+     "grammi": 320,
+     "confidenza": 0.95
+    }
+   ]
+  },
+  {
+   "foto": "gjkfhjfhj.jpg",
+   "secondi": 2.1,
+   "piatto": "pizza con crema al cioccolato",
+   "alimenti": [
+    {
+     "nome": "pizza con crema al cioccolato",
+     "nome_en": "chocolate cream pizza",
+     "grammi": 150,
+     "confidenza": 0.9
+    }
+   ]
+  },
+  {
+   "foto": "gngfgnfgnn.jpg",
+   "secondi": 3.1,
+   "piatto": "Zuppa di fagioli con brodo cremoso",
+   "alimenti": [
+    {
+     "nome": "Zuppa di fagioli",
+     "nome_en": "bean soup",
+     "grammi": 350,
+     "confidenza": 0.95
+    },
+    {
+     "nome": "Tostapane",
+     "nome_en": "toasted bread",
+     "grammi": 60,
+     "confidenza": 0.85
+    }
+   ]
+  },
+  {
+   "foto": "gwsvs.jpg",
+   "secondi": 2.3,
+   "piatto": "dolcetti al cioccolato ricoperti di cocco con cuore cremoso",
+   "alimenti": [
+    {
+     "nome": "6 dolcetti al cioccolato con cocco",
+     "nome_en": "chocolate truffles with coconut coating",
+     "grammi": 180,
+     "confidenza": 0.95
+    }
+   ]
+  },
+  {
+   "foto": "rgrsgsg.jpg",
+   "secondi": 2.2,
+   "piatto": "Patate al forno con erbe aromatiche",
+   "alimenti": [
+    {
+     "nome": "patate al forno con erbe",
+     "nome_en": "roasted potatoes with herbs",
+     "grammi": 320,
+     "confidenza": 0.95
+    }
+   ]
+  },
+  {
+   "foto": "sdvwvwv.jpg",
+   "secondi": 2.5,
+   "piatto": "hamburger completo con pane al sesamo, lattuga, cipolla rossa, pomodoro e formaggio",
+   "alimenti": [
+    {
+     "nome": "hamburger completo",
+     "nome_en": "hamburger with lettuce, tomato, onion and cheese",
+     "grammi": 250,
+     "confidenza": 0.95
+    }
+   ]
+  },
+  {
+   "foto": "tjybv.jpg",
+   "secondi": 2.3,
+   "piatto": "pizza con verdure grigliate (zucchine, peperoni, cipolle rosse, basilico)",
+   "alimenti": [
+    {
+     "nome": "pizza con verdure",
+     "nome_en": "vegetable pizza",
+     "grammi": 420,
+     "confidenza": 0.95
+    }
+   ]
+  },
+  {
+   "foto": "ykyk.jpg",
+   "secondi": 2.2,
+   "piatto": "pizza margherita con basilico",
+   "alimenti": [
+    {
+     "nome": "pizza margherita con basilico",
+     "nome_en": "pizza with tomato sauce, mozzarella and basil",
+     "grammi": 320,
+     "confidenza": 0.95
+    }
+   ]
+  },
+  {
+   "foto": "yukug.jpg",
+   "secondi": 2.3,
+   "piatto": "pizza con funghi, olive nere e pomodoro",
+   "alimenti": [
+    {
+     "nome": "pizza con funghi, olive nere e pomodoro",
+     "nome_en": "pizza with mushrooms and black olives",
+     "grammi": 420,
+     "confidenza": 0.95
+    }
+   ]
+  }
+ ]
+}

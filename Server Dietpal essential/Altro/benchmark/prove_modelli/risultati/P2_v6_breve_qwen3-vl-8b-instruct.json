@@ -1,0 +1,866 @@
+{
+ "riepilogo": {
+  "modello": "qwen3-vl:8b-instruct",
+  "etichetta": "P2_v6_breve",
+  "prompt_file": "v6_breve.txt",
+  "think": false,
+  "num_ctx": 3072,
+  "gpu": "88% in GPU, 6.2 GB",
+  "giusta": 18,
+  "approssimata": 6,
+  "sbagliata": 9,
+  "nomi_giusti": 26,
+  "senza_cibo_ok": 2,
+  "secondi_medi": 3.3,
+  "secondi_mediana": 2.9,
+  "secondi_max": 9.4
+ },
+ "prompt": "Sei un nutrizionista italiano. Registra nel diario il cibo della porzione nella foto.\n- 'piatto': breve descrizione in italiano.\n- 'alimenti': una voce per ogni cibo distinto. Regole:\n  1. Usa il nome della ricetta se la riconosci (italiana o straniera), non l'elenco degli ingredienti.\n  2. Un piatto composto (pizza, lasagna, zuppa, panino, torta, pasta condita, piatto unico) è UNA sola voce con il peso totale.\n  3. Voci separate solo per contorni, pane o condimenti serviti a parte.\n  4. Ignora cibi di scena intorno al piatto, in altri piatti o tagliati dal bordo della foto.\n  5. Più pezzi uguali: una voce con il numero di pezzi nel nome; peso = pezzi x peso di un pezzo.\n- Per ogni voce: 'nome' in italiano; 'nome_en' in inglese stile USDA ('cibo principale, dettagli', es. 'Chicken breast, grilled'); 'grammi' = peso della parte che si mangia, cotto, senza gusci né ossa; 'confidenza' da 0 a 1.\nPesi tipici: pizza intera 300-450 g, piatto di pasta o riso 250-350 g, scodella di zuppa 300-400 g, panino 200-300 g, fetta di torta 80-150 g, pasticcino 30-80 g, biscotto 10-25 g, frutto 120-180 g, teglia piena 1-1,5 kg.\nSe nella foto non c'è cibo: piatto vuoto e alimenti vuoto.",
+ "risultati": [
+  {
+   "cartella": "benchmark",
+   "foto": "3239048519.jpg",
+   "cosa": "linguine con panna e formaggio",
+   "secondi": 1.9,
+   "token": 80,
+   "esito": "giusta",
+   "nome_ok": true,
+   "kcal_ok": true,
+   "osservazioni": null,
+   "piatto": "Pasta al burro e formaggio",
+   "voci": [
+    {
+     "nome": "Pasta al burro e formaggio",
+     "nome_en": "Pasta, with butter and cheese",
+     "grammi": 300.0,
+     "voce_db": "Pasta burro e parmigiano",
+     "kcal": 552.0
+    }
+   ],
+   "totale_kcal": 552.0
+  },
+  {
+   "cartella": "benchmark",
+   "foto": "bsgrgaegfaeg.jpg",
+   "cosa": "fetta di lasagna",
+   "secondi": 2.6,
+   "token": 64,
+   "esito": "giusta",
+   "nome_ok": true,
+   "kcal_ok": true,
+   "osservazioni": null,
+   "piatto": "Lasagna",
+   "voci": [
+    {
+     "nome": "Lasagna",
+     "nome_en": "Lasagna, baked",
+     "grammi": 350.0,
+     "voce_db": "Lasagna",
+     "kcal": 686.0
+    }
+   ],
+   "totale_kcal": 686.0
+  },
+  {
+   "cartella": "benchmark",
+   "foto": "dgerrg.jpg",
+   "cosa": "zuppa di verza e carote",
+   "secondi": 2.9,
+   "token": 80,
+   "esito": "giusta",
+   "nome_ok": true,
+   "kcal_ok": true,
+   "osservazioni": null,
+   "piatto": "Zuppa di cavolo e carote",
+   "voci": [
+    {
+     "nome": "Zuppa di cavolo e carote",
+     "nome_en": "Cabbage and carrot soup",
+     "grammi": 350.0,
+     "voce_db": "Soup, vegetable",
+     "kcal": 94.5
+    }
+   ],
+   "totale_kcal": 94.5
+  },
+  {
+   "cartella": "benchmark",
+   "foto": "dgfdndfb.jpg",
+   "cosa": "budino al cioccolato intero",
+   "secondi": 2.8,
+   "token": 75,
+   "esito": "approssimata",
+   "nome_ok": false,
+   "kcal_ok": true,
+   "osservazioni": null,
+   "piatto": "Torta al cioccolato",
+   "voci": [
+    {
+     "nome": "Torta al cioccolato",
+     "nome_en": "Chocolate cake, baked",
+     "grammi": 220.0,
+     "voce_db": "Cake, torte",
+     "kcal": 530.2
+    }
+   ],
+   "totale_kcal": 530.2
+  },
+  {
+   "cartella": "benchmark",
+   "foto": "dvcsdvsv.jpg",
+   "cosa": "5 ciambelle glassate e 4 cioccolatini",
+   "secondi": 9.4,
+   "token": 360,
+   "esito": "sbagliata",
+   "nome_ok": true,
+   "kcal_ok": false,
+   "osservazioni": null,
+   "piatto": "Piatti di dolci variopinti",
+   "voci": [
+    {
+     "nome": "Donut con glassa rosa",
+     "nome_en": "Donut, pink glaze",
+     "grammi": 120.0,
+     "voce_db": "Doughnut, NFS",
+     "kcal": 511.2
+    },
+    {
+     "nome": "Donut con glassa bianca e granella",
+     "nome_en": "Donut, white glaze with sprinkles",
+     "grammi": 120.0,
+     "voce_db": "Doughnut, chocolate",
+     "kcal": 500.4
+    },
+    {
+     "nome": "Donut con glassa colorata e cioccolato",
+     "nome_en": "Donut, multicolored glaze with chocolate",
+     "grammi": 120.0,
+     "voce_db": "Doughnut, chocolate",
+     "kcal": 500.4
+    },
+    {
+     "nome": "Donut con glassa colorata e granella",
+     "nome_en": "Donut, multicolored glaze with sprinkles",
+     "grammi": 120.0,
+     "voce_db": "Doughnut, chocolate",
+     "kcal": 500.4
+    },
+    {
+     "nome": "Donut con glassa di zucchero",
+     "nome_en": "Donut, sugar glaze",
+     "grammi": 120.0,
+     "voce_db": "Doughnut, chocolate",
+     "kcal": 500.4
+    },
+    {
+     "nome": "Biscotti al cioccolato",
+     "nome_en": "Chocolate truffles",
+     "grammi": 60.0,
+     "voce_db": "Biscotti, alla soia",
+     "kcal": 225.0
+    }
+   ],
+   "totale_kcal": 2737.8
+  },
+  {
+   "cartella": "benchmark",
+   "foto": "ethehet.jpg",
+   "cosa": "fetta di tiramisù",
+   "secondi": 2.8,
+   "token": 72,
+   "esito": "giusta",
+   "nome_ok": true,
+   "kcal_ok": true,
+   "osservazioni": null,
+   "piatto": "Fetta di tiramisù",
+   "voci": [
+    {
+     "nome": "Tiramisù",
+     "nome_en": "Tiramisù",
+     "grammi": 120.0,
+     "voce_db": "Tiramisu",
+     "kcal": 423.6
+    }
+   ],
+   "totale_kcal": 423.6
+  },
+  {
+   "cartella": "benchmark",
+   "foto": "For23234no2323no2342no.jpg",
+   "cosa": "pasta al forno, teglia intera",
+   "secondi": 3.2,
+   "token": 89,
+   "esito": "sbagliata",
+   "nome_ok": true,
+   "kcal_ok": false,
+   "osservazioni": null,
+   "piatto": "Pasta al forno con sugo e formaggio",
+   "voci": [
+    {
+     "nome": "Pasta al forno con sugo e formaggio",
+     "nome_en": "Pasta, baked, with tomato sauce and cheese",
+     "grammi": 320.0,
+     "voce_db": "Pasta with tomato-based sauce and cheese",
+     "kcal": 380.8
+    }
+   ],
+   "totale_kcal": 380.8
+  },
+  {
+   "cartella": "benchmark",
+   "foto": "fwegfwegf.jpg",
+   "cosa": "spaghetti al pomodoro",
+   "secondi": 2.8,
+   "token": 74,
+   "esito": "giusta",
+   "nome_ok": true,
+   "kcal_ok": true,
+   "osservazioni": null,
+   "piatto": "Spaghetti alla pomodoro",
+   "voci": [
+    {
+     "nome": "Spaghetti alla pomodoro",
+     "nome_en": "Spaghetti, tomato sauce",
+     "grammi": 300.0,
+     "voce_db": "Pasta al sugo di pomodoro",
+     "kcal": 339.0
+    }
+   ],
+   "totale_kcal": 339.0
+  },
+  {
+   "cartella": "benchmark",
+   "foto": "gjkfhjfhj.jpg",
+   "cosa": "pizza alla Nutella",
+   "secondi": 2.8,
+   "token": 73,
+   "esito": "approssimata",
+   "nome_ok": true,
+   "kcal_ok": false,
+   "osservazioni": null,
+   "piatto": "Pizza al cioccolato",
+   "voci": [
+    {
+     "nome": "Pizza al cioccolato",
+     "nome_en": "Pizza, chocolate spread",
+     "grammi": 350.0,
+     "voce_db": "Pizza con pomodoro",
+     "kcal": 868.0
+    }
+   ],
+   "totale_kcal": 868.0
+  },
+  {
+   "cartella": "benchmark",
+   "foto": "gngfgnfgnn.jpg",
+   "cosa": "zuppa di fagioli con crostini",
+   "secondi": 2.9,
+   "token": 75,
+   "esito": "sbagliata",
+   "nome_ok": true,
+   "kcal_ok": false,
+   "osservazioni": null,
+   "piatto": "Zuppa di fagioli",
+   "voci": [
+    {
+     "nome": "Zuppa di fagioli",
+     "nome_en": "Bean soup, cooked",
+     "grammi": 350.0,
+     "voce_db": "Soup, bean",
+     "kcal": 234.5
+    }
+   ],
+   "totale_kcal": 234.5
+  },
+  {
+   "cartella": "benchmark",
+   "foto": "gwsvs.jpg",
+   "cosa": "8 dolcetti natalizi ricoperti di zucchero",
+   "secondi": 3.7,
+   "token": 113,
+   "esito": "sbagliata",
+   "nome_ok": false,
+   "kcal_ok": false,
+   "osservazioni": null,
+   "piatto": "Pasticciotti di Natale con glassa al cioccolato e granella di zucchero",
+   "voci": [
+    {
+     "nome": "Pasticciotti di Natale con glassa al cioccolato e granella di zucchero",
+     "nome_en": "Christmas pastries with chocolate glaze and sugar coating",
+     "grammi": 450.0,
+     "voce_db": "Chocolate candy",
+     "kcal": 2407.5
+    }
+   ],
+   "totale_kcal": 2407.5
+  },
+  {
+   "cartella": "benchmark",
+   "foto": "rgrsgsg.jpg",
+   "cosa": "patate arrosto",
+   "secondi": 2.9,
+   "token": 80,
+   "esito": "giusta",
+   "nome_ok": true,
+   "kcal_ok": true,
+   "osservazioni": null,
+   "piatto": "Patate arrosto con erbe",
+   "voci": [
+    {
+     "nome": "Patate arrosto con erbe",
+     "nome_en": "Potatoes, roasted, with herbs",
+     "grammi": 350.0,
+     "voce_db": "Patate, cotte, arrosto",
+     "kcal": 532.0
+    }
+   ],
+   "totale_kcal": 532.0
+  },
+  {
+   "cartella": "benchmark",
+   "foto": "sdvwvwv.jpg",
+   "cosa": "cheeseburger",
+   "secondi": 2.6,
+   "token": 63,
+   "esito": "giusta",
+   "nome_ok": true,
+   "kcal_ok": true,
+   "osservazioni": null,
+   "piatto": "Hamburger",
+   "voci": [
+    {
+     "nome": "Hamburger",
+     "nome_en": "Hamburger",
+     "grammi": 250.0,
+     "voce_db": "Hamburger, fast food",
+     "kcal": 627.5
+    }
+   ],
+   "totale_kcal": 627.5
+  },
+  {
+   "cartella": "benchmark",
+   "foto": "tjybv.jpg",
+   "cosa": "pizza alle verdure intera",
+   "secondi": 2.7,
+   "token": 68,
+   "esito": "giusta",
+   "nome_ok": true,
+   "kcal_ok": true,
+   "osservazioni": null,
+   "piatto": "Pizza con verdure",
+   "voci": [
+    {
+     "nome": "Pizza con verdure",
+     "nome_en": "Pizza, vegetable",
+     "grammi": 380.0,
+     "voce_db": "Pizza with beans and vegetables, thick crust",
+     "kcal": 855.0
+    }
+   ],
+   "totale_kcal": 855.0
+  },
+  {
+   "cartella": "benchmark",
+   "foto": "ykyk.jpg",
+   "cosa": "pizza margherita",
+   "secondi": 2.6,
+   "token": 70,
+   "esito": "giusta",
+   "nome_ok": true,
+   "kcal_ok": true,
+   "osservazioni": null,
+   "piatto": "Pizza margherita",
+   "voci": [
+    {
+     "nome": "Pizza margherita",
+     "nome_en": "Pizza, margherita",
+     "grammi": 350.0,
+     "voce_db": "Pizza Napoletana Margherita STG",
+     "kcal": 822.5
+    }
+   ],
+   "totale_kcal": 822.5
+  },
+  {
+   "cartella": "benchmark",
+   "foto": "yukug.jpg",
+   "cosa": "pizza quattro stagioni",
+   "secondi": 3.0,
+   "token": 85,
+   "esito": "giusta",
+   "nome_ok": true,
+   "kcal_ok": true,
+   "osservazioni": null,
+   "piatto": "Pizza con funghi, olive e carote",
+   "voci": [
+    {
+     "nome": "Pizza con funghi, olive e carote",
+     "nome_en": "Pizza, with mushrooms, olives, and carrots",
+     "grammi": 380.0,
+     "voce_db": "Pizza con pomodoro",
+     "kcal": 942.4
+    }
+   ],
+   "totale_kcal": 942.4
+  },
+  {
+   "cartella": "Foto benchmark",
+   "foto": "323rwefqe.webp",
+   "cosa": "fette di zucca al forno",
+   "secondi": 2.8,
+   "token": 78,
+   "esito": "giusta",
+   "nome_ok": true,
+   "kcal_ok": true,
+   "osservazioni": null,
+   "piatto": "Fette di zucca arrostita",
+   "voci": [
+    {
+     "nome": "Zucca arrostita",
+     "nome_en": "Acorn squash, roasted",
+     "grammi": 350.0,
+     "voce_db": "Squash, winter, acorn, cooked, baked, with salt",
+     "kcal": 196.0
+    }
+   ],
+   "totale_kcal": 196.0
+  },
+  {
+   "cartella": "Foto benchmark",
+   "foto": "cgjk.webp",
+   "cosa": "trofie al pesto",
+   "secondi": 2.8,
+   "token": 73,
+   "esito": "giusta",
+   "nome_ok": true,
+   "kcal_ok": true,
+   "osservazioni": null,
+   "piatto": "Pasta con pesto",
+   "voci": [
+    {
+     "nome": "Pasta con pesto",
+     "nome_en": "Pasta, with pesto",
+     "grammi": 300.0,
+     "voce_db": "Pasta al pesto alla genovese",
+     "kcal": 525.0
+    }
+   ],
+   "totale_kcal": 525.0
+  },
+  {
+   "cartella": "Foto benchmark",
+   "foto": "cyl.webp",
+   "cosa": "spaghetti alla carbonara",
+   "secondi": 3.1,
+   "token": 88,
+   "esito": "sbagliata",
+   "nome_ok": false,
+   "kcal_ok": false,
+   "osservazioni": null,
+   "piatto": "Pasta al burro e formaggio con pancetta",
+   "voci": [
+    {
+     "nome": "Pasta al burro e formaggio con pancetta",
+     "nome_en": "Pasta, butter and cheese sauce with bacon",
+     "grammi": 300.0,
+     "voce_db": "Pasta with sauce, NFS",
+     "kcal": 375.0
+    }
+   ],
+   "totale_kcal": 375.0
+  },
+  {
+   "cartella": "Foto benchmark",
+   "foto": "dgsfb.webp",
+   "cosa": "panino di focaccia con mozzarella, pomodoro, rucola e pesto",
+   "secondi": 3.0,
+   "token": 81,
+   "esito": "sbagliata",
+   "nome_ok": true,
+   "kcal_ok": false,
+   "osservazioni": null,
+   "piatto": "Panino al formaggio e pomodoro",
+   "voci": [
+    {
+     "nome": "Panino al formaggio e pomodoro",
+     "nome_en": "Sandwich, tomato and cheese",
+     "grammi": 400.0,
+     "voce_db": "Cheese as ingredient in sandwiches",
+     "kcal": 1432.0
+    }
+   ],
+   "totale_kcal": 1432.0
+  },
+  {
+   "cartella": "Foto benchmark",
+   "foto": "download.webp",
+   "cosa": "eba (o fufu) con zuppa egusi",
+   "secondi": 4.0,
+   "token": 129,
+   "esito": "approssimata",
+   "nome_ok": false,
+   "kcal_ok": true,
+   "osservazioni": null,
+   "piatto": "Piatto di frittata di verdure con polenta",
+   "voci": [
+    {
+     "nome": "Frittata di verdure",
+     "nome_en": "Vegetable omelette, cooked",
+     "grammi": 280.0,
+     "voce_db": "Frittata",
+     "kcal": 518.0
+    },
+    {
+     "nome": "Polenta",
+     "nome_en": "Polenta, cooked",
+     "grammi": 120.0,
+     "voce_db": "Polenta, cotta",
+     "kcal": 87.6
+    }
+   ],
+   "totale_kcal": 605.6
+  },
+  {
+   "cartella": "Foto benchmark",
+   "foto": "dtnhdf.webp",
+   "cosa": "12 lumache alla bourguignonne",
+   "secondi": 2.8,
+   "token": 75,
+   "esito": "giusta",
+   "nome_ok": true,
+   "kcal_ok": true,
+   "osservazioni": null,
+   "piatto": "Coquilles Saint-Jacques",
+   "voci": [
+    {
+     "nome": "Coquilles Saint-Jacques",
+     "nome_en": "Snails, cooked",
+     "grammi": 600.0,
+     "voce_db": "Lumaca, cruda",
+     "kcal": 402.0
+    }
+   ],
+   "totale_kcal": 402.0
+  },
+  {
+   "cartella": "Foto benchmark",
+   "foto": "faed.webp",
+   "cosa": "fetta di ciambellone con cioccolato",
+   "secondi": 2.9,
+   "token": 78,
+   "esito": "giusta",
+   "nome_ok": true,
+   "kcal_ok": true,
+   "osservazioni": null,
+   "piatto": "Fetta di torta al cioccolato",
+   "voci": [
+    {
+     "nome": "Torta al cioccolato",
+     "nome_en": "Chocolate cake, baked",
+     "grammi": 120.0,
+     "voce_db": "Cake, torte",
+     "kcal": 289.2
+    }
+   ],
+   "totale_kcal": 289.2
+  },
+  {
+   "cartella": "Foto benchmark",
+   "foto": "farfallesalmoneepanna.webp",
+   "cosa": "farfalle al salmone e panna",
+   "secondi": 3.0,
+   "token": 84,
+   "esito": "giusta",
+   "nome_ok": true,
+   "kcal_ok": true,
+   "osservazioni": null,
+   "piatto": "Pasta con crema di pesce",
+   "voci": [
+    {
+     "nome": "Pasta con crema di pesce",
+     "nome_en": "Pasta, bow-tie, with fish cream sauce",
+     "grammi": 300.0,
+     "voce_db": "Pasta with cream sauce, restaurant",
+     "kcal": 612.0
+    }
+   ],
+   "totale_kcal": 612.0
+  },
+  {
+   "cartella": "Foto benchmark",
+   "foto": "fkugk.webp",
+   "cosa": "3 zeppole di San Giuseppe",
+   "secondi": 3.0,
+   "token": 83,
+   "esito": "approssimata",
+   "nome_ok": true,
+   "kcal_ok": false,
+   "osservazioni": null,
+   "piatto": "Tre pasticcini con crema e frutta",
+   "voci": [
+    {
+     "nome": "Pasticcino con crema e frutta",
+     "nome_en": "Pastry with cream and fruit",
+     "grammi": 240.0,
+     "voce_db": "Pastry, fruit-filled",
+     "kcal": 960.0
+    }
+   ],
+   "totale_kcal": 960.0
+  },
+  {
+   "cartella": "Foto benchmark",
+   "foto": "gjmfh.webp",
+   "cosa": "struffoli",
+   "secondi": 3.2,
+   "token": 96,
+   "esito": "sbagliata",
+   "nome_ok": false,
+   "kcal_ok": false,
+   "osservazioni": null,
+   "piatto": "Piramide di frittelle di riso con zucchero e canditi",
+   "voci": [
+    {
+     "nome": "Frittelle di riso con zucchero e canditi",
+     "nome_en": "Rice balls, sweetened, candied",
+     "grammi": 500.0,
+     "voce_db": "Riso, brillato, cotto, bollito",
+     "kcal": 500.0
+    }
+   ],
+   "totale_kcal": 500.0
+  },
+  {
+   "cartella": "Foto benchmark",
+   "foto": "iiv.webp",
+   "cosa": "spaghetti all'amatriciana",
+   "secondi": 3.2,
+   "token": 91,
+   "esito": "sbagliata",
+   "nome_ok": false,
+   "kcal_ok": false,
+   "osservazioni": null,
+   "piatto": "Spaghetti con sugo di pomodoro e peperoni",
+   "voci": [
+    {
+     "nome": "Spaghetti con sugo di pomodoro e peperoni",
+     "nome_en": "Spaghetti, with tomato sauce and peppers",
+     "grammi": 300.0,
+     "voce_db": "Pasta al sugo di pomodoro",
+     "kcal": 339.0
+    }
+   ],
+   "totale_kcal": 339.0
+  },
+  {
+   "cartella": "Foto benchmark",
+   "foto": "OIP.webp",
+   "cosa": "cous cous con carne e verdure, piatto grande",
+   "secondi": 3.0,
+   "token": 85,
+   "esito": "approssimata",
+   "nome_ok": true,
+   "kcal_ok": false,
+   "osservazioni": null,
+   "piatto": "Tagine marocchino con couscous",
+   "voci": [
+    {
+     "nome": "Tagine marocchino con couscous",
+     "nome_en": "Moroccan tagine with couscous",
+     "grammi": 400.0,
+     "voce_db": "Couscous, cotto",
+     "kcal": 716.0
+    }
+   ],
+   "totale_kcal": 716.0
+  },
+  {
+   "cartella": "Foto benchmark",
+   "foto": "sfymfy.webp",
+   "cosa": "4 pannocchie grigliate e burro",
+   "secondi": 3.0,
+   "token": 82,
+   "esito": "sbagliata",
+   "nome_ok": true,
+   "kcal_ok": false,
+   "osservazioni": null,
+   "piatto": "Cobbi di mais grigliati con erbe",
+   "voci": [
+    {
+     "nome": "Mais grigliato con erbe",
+     "nome_en": "Corn, grilled, with herbs",
+     "grammi": 1000.0,
+     "voce_db": "Mais",
+     "kcal": 3570.0
+    }
+   ],
+   "totale_kcal": 3570.0
+  },
+  {
+   "cartella": "Foto benchmark",
+   "foto": "tuk.webp",
+   "cosa": "insalata di riso con tonno",
+   "secondi": 3.0,
+   "token": 81,
+   "esito": "giusta",
+   "nome_ok": true,
+   "kcal_ok": true,
+   "osservazioni": null,
+   "piatto": "Riso con tonno e verdure",
+   "voci": [
+    {
+     "nome": "Riso con tonno e verdure",
+     "nome_en": "Rice, mixed with tuna and vegetables",
+     "grammi": 320.0,
+     "voce_db": "Rice with raisins",
+     "kcal": 518.4
+    }
+   ],
+   "totale_kcal": 518.4
+  },
+  {
+   "cartella": "Foto benchmark",
+   "foto": "tuxzfyf.webp",
+   "cosa": "pelmeni con panna acida",
+   "secondi": 7.2,
+   "token": 265,
+   "esito": "approssimata",
+   "nome_ok": false,
+   "kcal_ok": true,
+   "osservazioni": null,
+   "piatto": "Zuppa di gnocchi con crema di yogurt",
+   "voci": [
+    {
+     "nome": "Gnocchi di patate",
+     "nome_en": "Potato gnocchi, boiled",
+     "grammi": 350.0,
+     "voce_db": "Gnocchi di patate, cotti",
+     "kcal": 514.5
+    },
+    {
+     "nome": "Yogurt greco",
+     "nome_en": "Greek yogurt, plain",
+     "grammi": 60.0,
+     "voce_db": "Yogurt greco, 0% lipidi",
+     "kcal": 30.6
+    },
+    {
+     "nome": "Cipolla verde",
+     "nome_en": "Green onion, raw",
+     "grammi": 15.0,
+     "voce_db": "Onions, green, raw",
+     "kcal": 4.8
+    },
+    {
+     "nome": "Cipolla rossa",
+     "nome_en": "Red onion, raw",
+     "grammi": 5.0,
+     "voce_db": "Onions, red, raw",
+     "kcal": 2.2
+    },
+    {
+     "nome": "Pepe nero",
+     "nome_en": "Black pepper, ground",
+     "grammi": 1.0,
+     "voce_db": "Pepe nero",
+     "kcal": 3.1
+    }
+   ],
+   "totale_kcal": 555.2
+  },
+  {
+   "cartella": "Foto benchmark",
+   "foto": "yil,f.webp",
+   "cosa": "fetta di cheesecake ai lamponi",
+   "secondi": 3.3,
+   "token": 92,
+   "esito": "giusta",
+   "nome_ok": true,
+   "kcal_ok": true,
+   "osservazioni": null,
+   "piatto": "Fetta di torta al formaggio con marmellata di fragole",
+   "voci": [
+    {
+     "nome": "Torta al formaggio con marmellata di fragole",
+     "nome_en": "Cheesecake with raspberry sauce",
+     "grammi": 120.0,
+     "voce_db": "Cheesecake, plain",
+     "kcal": 478.8
+    }
+   ],
+   "totale_kcal": 478.8
+  },
+  {
+   "cartella": "Foto benchmark",
+   "foto": "ztj.webp",
+   "cosa": "ramen con maiale e uova",
+   "secondi": 6.1,
+   "token": 212,
+   "esito": "giusta",
+   "nome_ok": true,
+   "kcal_ok": true,
+   "osservazioni": null,
+   "piatto": "Ramen giapponese",
+   "voci": [
+    {
+     "nome": "Ramen giapponese",
+     "nome_en": "Ramen, Japanese",
+     "grammi": 350.0,
+     "voce_db": "Ramen bowl, NFS",
+     "kcal": 444.5
+    },
+    {
+     "nome": "Uovo sodo",
+     "nome_en": "Hard-boiled egg, cooked",
+     "grammi": 60.0,
+     "voce_db": "Egg, whole, cooked, hard-boiled",
+     "kcal": 93.0
+    },
+    {
+     "nome": "Cipolla verde",
+     "nome_en": "Green onion, raw",
+     "grammi": 15.0,
+     "voce_db": "Onions, green, raw",
+     "kcal": 4.8
+    },
+    {
+     "nome": "Carne di maiale",
+     "nome_en": "Pork, cooked",
+     "grammi": 60.0,
+     "voce_db": "Maiale in agrodolce",
+     "kcal": 139.8
+    }
+   ],
+   "totale_kcal": 682.1
+  },
+  {
+   "cartella": "senza_cibo",
+   "foto": "paesaggio.jpg",
+   "cosa": "paesaggio, nessun cibo",
+   "secondi": 1.7,
+   "token": 20,
+   "esito": "giusta",
+   "nome_ok": true,
+   "kcal_ok": true,
+   "osservazioni": null,
+   "piatto": "piatto vuoto",
+   "voci": [],
+   "totale_kcal": 0.0
+  },
+  {
+   "cartella": "senza_cibo",
+   "foto": "sfondo.jpg",
+   "cosa": "sfondo di Windows, nessun cibo",
+   "secondi": 2.0,
+   "token": 20,
+   "esito": "giusta",
+   "nome_ok": true,
+   "kcal_ok": true,
+   "osservazioni": null,
+   "piatto": "piatto vuoto",
+   "voci": [],
+   "totale_kcal": 0.0
+  }
+ ]
+}

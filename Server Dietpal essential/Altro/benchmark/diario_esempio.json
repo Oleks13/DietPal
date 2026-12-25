@@ -1,0 +1,89 @@
+{
+  "profilo": {
+    "eta": 22,
+    "sesso": "M",
+    "peso_kg": 75,
+    "altezza_cm": 178,
+    "attivita": "moderata",
+    "obiettivo": "mangiare più sano e perdere qualche chilo",
+    "allergie": [],
+    "preferenze": []
+  },
+  "diario": [
+    {"data": "2026-11-28", "ora": "08:00", "tipo": "colazione", "voci": [
+      {"nome": "cornetto", "grammi": 70},
+      {"nome": "cappuccino", "grammi": 200}
+    ]},
+    {"data": "2026-11-28", "ora": "13:15", "tipo": "pranzo", "voci": [
+      {"nome": "pizza margherita", "grammi": 380, "kcal": 893, "proteine": 40.7, "carboidrati": 104.1, "grassi": 35.3, "fibre": 6.8, "zuccheri": 6.1, "sodio_mg": 2280}
+    ]},
+    {"data": "2026-11-28", "ora": "20:30", "tipo": "cena", "voci": [
+      {"nome": "hamburger completo", "grammi": 250, "kcal": 628, "proteine": 32.8, "carboidrati": 75.2, "grassi": 22.8, "fibre": 5.0, "zuccheri": 12.5, "sodio_mg": 1200},
+      {"nome": "patatine fritte", "grammi": 150},
+      {"nome": "coca cola", "grammi": 330}
+    ]},
+    {"data": "2026-11-29", "ora": "10:30", "tipo": "colazione", "voci": [
+      {"nome": "biscotti", "grammi": 50},
+      {"nome": "latte intero", "grammi": 200}
+    ]},
+    {"data": "2026-11-29", "ora": "13:30", "tipo": "pranzo", "voci": [
+      {"nome": "lasagna", "grammi": 350, "kcal": 686, "proteine": 40.9, "carboidrati": 46.9, "grassi": 37.8, "fibre": 3.5, "zuccheri": 7.0, "sodio_mg": 1330}
+    ]},
+    {"data": "2026-11-29", "ora": "21:00", "tipo": "cena", "voci": [
+      {"nome": "pizza con verdure grigliate", "grammi": 400, "kcal": 900, "proteine": 37.8, "carboidrati": 114.6, "grassi": 32.7, "fibre": 8.0, "zuccheri": 10.0, "sodio_mg": 1900},
+      {"nome": "birra", "grammi": 400},
+      {"nome": "tiramisù", "grammi": 150, "kcal": 529, "proteine": 8.5, "carboidrati": 44.2, "grassi": 35.8, "fibre": 0.5, "zuccheri": 30.0, "sodio_mg": 120}
+    ]},
+    {"data": "2026-11-30", "ora": "09:00", "tipo": "colazione", "voci": [
+      {"nome": "yogurt bianco", "grammi": 125},
+      {"nome": "banana", "grammi": 120}
+    ]},
+    {"data": "2026-11-30", "ora": "13:00", "tipo": "pranzo", "voci": [
+      {"nome": "spaghetti al pomodoro", "grammi": 300, "kcal": 339, "proteine": 9.9, "carboidrati": 58.5, "grassi": 7.8, "fibre": 4.2, "zuccheri": 6.0, "sodio_mg": 700},
+      {"nome": "insalata verde", "grammi": 80, "kcal": 16, "proteine": 1.1, "carboidrati": 2.3, "grassi": 0.2, "fibre": 1.7, "zuccheri": 1.0, "sodio_mg": 22}
+    ]},
+    {"data": "2026-11-30", "ora": "20:00", "tipo": "cena", "voci": [
+      {"nome": "zuppa di fagioli", "grammi": 350, "kcal": 234, "proteine": 13.2, "carboidrati": 40.7, "grassi": 2.7, "fibre": 9.0, "zuccheri": 3.0, "sodio_mg": 900},
+      {"nome": "pane tostato", "grammi": 60}
+    ]},
+    {"data": "2026-12-02", "ora": "07:45", "tipo": "colazione", "voci": [
+      {"nome": "caffè espresso", "grammi": 30},
+      {"nome": "fette biscottate", "grammi": 30},
+      {"nome": "marmellata", "grammi": 20}
+    ]},
+    {"data": "2026-12-02", "ora": "13:00", "tipo": "pranzo", "voci": [
+      {"nome": "petto di pollo alla griglia", "grammi": 150},
+      {"nome": "riso bianco", "grammi": 200},
+      {"nome": "zucchine grigliate", "grammi": 150}
+    ]},
+    {"data": "2026-12-02", "ora": "16:30", "tipo": "spuntino", "voci": [
+      {"nome": "mela", "grammi": 150}
+    ]},
+    {"data": "2026-12-02", "ora": "20:30", "tipo": "cena", "voci": [
+      {"nome": "salmone al forno", "grammi": 150},
+      {"nome": "patate arrosto", "grammi": 200, "kcal": 304, "proteine": 5.8, "carboidrati": 51.4, "grassi": 9.0, "fibre": 4.0, "zuccheri": 1.5, "sodio_mg": 20}
+    ]},
+    {"data": "2026-12-03", "ora": "08:00", "tipo": "colazione", "voci": [
+      {"nome": "cornetto", "grammi": 70},
+      {"nome": "cappuccino", "grammi": 200}
+    ]},
+    {"data": "2026-12-03", "ora": "13:30", "tipo": "pranzo", "voci": [
+      {"nome": "panino con prosciutto crudo e mozzarella", "grammi": 220}
+    ]},
+    {"data": "2026-12-03", "ora": "17:00", "tipo": "spuntino", "voci": [
+      {"nome": "ciambella glassata", "grammi": 70, "kcal": 302, "proteine": 3.0, "carboidrati": 35.9, "grassi": 16.2, "fibre": 1.0, "zuccheri": 18.0, "sodio_mg": 250}
+    ]},
+    {"data": "2026-12-03", "ora": "21:00", "tipo": "cena", "voci": [
+      {"nome": "pasta al forno", "grammi": 400, "kcal": 452, "proteine": 13.2, "carboidrati": 78.0, "grassi": 10.4, "fibre": 5.0, "zuccheri": 6.0, "sodio_mg": 950},
+      {"nome": "gelato", "grammi": 120}
+    ]},
+    {"data": "2026-12-04", "ora": "08:00", "tipo": "colazione", "voci": [
+      {"nome": "yogurt bianco", "grammi": 125},
+      {"nome": "cereali", "grammi": 40}
+    ]},
+    {"data": "2026-12-04", "ora": "13:00", "tipo": "pranzo", "voci": [
+      {"nome": "lenticchie in umido", "grammi": 250},
+      {"nome": "pane", "grammi": 50}
+    ]}
+  ]
+}

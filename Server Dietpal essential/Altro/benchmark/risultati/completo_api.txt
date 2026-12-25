@@ -1,0 +1,181 @@
+﻿== Stato (http://127.0.0.1:8000/salute)
+{"api":"ok","database":"ok","alimenti":14587,"ricerca":"ok","ollama":"ok"}
+
+== 3239048519.jpg
+Piatto: pasta con sugo e formaggio   (10,2 s totali, 9,8 s nel modello)
+
+alimento                   grammi confidenza voce banca dati                  kcal prot carb grassi
+--------                   ------ ---------- ---------------                  ---- ---- ---- ------
+pasta con sugo e formaggio  300,0       0,95 [crea] Pasta al sugo di pomodoro  339  9,9 58,5    7,8
+
+
+
+TOTALE: 339 kcal, proteine 9,9 g, carboidrati 58,5 g, grassi 7,8 g
+
+== bsgrgaegfaeg.jpg
+Piatto: lasagna   (3,1 s totali, 2,8 s nel modello)
+
+alimento grammi confidenza voce banca dati kcal prot carb grassi
+-------- ------ ---------- --------------- ---- ---- ---- ------
+lasagna   350,0       0,95 [crea] Lasagna   686 40,9 46,9   37,8
+
+
+
+TOTALE: 686 kcal, proteine 40,9 g, carboidrati 46,9 g, grassi 37,8 g
+
+== dgerrg.jpg
+Piatto: zuppa di cavolo e carote   (3,6 s totali, 3,2 s nel modello)
+
+alimento                 grammi confidenza voce banca dati              kcal prot carb grassi
+--------                 ------ ---------- ---------------              ---- ---- ---- ------
+zuppa di cavolo e carote  350,0       0,95 [usda_fndds] Soup, vegetable   94  2,9 17,8    1,6
+
+
+
+TOTALE: 95 kcal, proteine 2,9 g, carboidrati 17,8 g, grassi 1,6 g
+
+== dgfdndfb.jpg
+Piatto: budino al cioccolato   (3,3 s totali, 3,0 s nel modello)
+
+alimento             grammi confidenza voce banca dati                      kcal prot carb grassi
+--------             ------ ---------- ---------------                      ---- ---- ---- ------
+budino al cioccolato  220,0       0,95 [usda_fndds] Pudding, chocolate, NFS  312  4,6 50,6   10,1
+
+
+
+TOTALE: 312 kcal, proteine 4,6 g, carboidrati 50,6 g, grassi 10,1 g
+
+== dvcsdvsv.jpg
+Piatto: Ciambelle colorate con glassa e granella   (3,8 s totali, 3,4 s nel modello)
+
+alimento                                  grammi confidenza voce banca dati                              kcal prot  carb grassi
+--------                                  ------ ---------- ---------------                              ---- ----  ---- ------
+Ciambella con glassa e granella (5 pezzi)  350,0       0,95 [usda_fndds] Doughnut, cake type, with icing 1508 14,9 179,3   81,2
+
+
+
+TOTALE: 1.509 kcal, proteine 14,9 g, carboidrati 179,3 g, grassi 81,2 g
+
+== ethehet.jpg
+Piatto: Tiramisù   (3,2 s totali, 2,9 s nel modello)
+
+alimento grammi confidenza voce banca dati       kcal prot carb grassi
+-------- ------ ---------- ---------------       ---- ---- ---- ------
+Tiramisù  250,0       0,95 [usda_fndds] Tiramisu  882 14,1 73,6   59,6
+
+
+
+TOTALE: 883 kcal, proteine 14,1 g, carboidrati 73,6 g, grassi 59,6 g
+
+== For23234no2323no2342no.jpg
+Piatto: pasta al forno con sugo e formaggio   (3,9 s totali, 3,4 s nel modello)
+
+alimento                            grammi confidenza voce banca dati                  kcal prot carb grassi
+--------                            ------ ---------- ---------------                  ---- ---- ---- ------
+pasta al forno con sugo e formaggio  500,0       0,95 [crea] Pasta al sugo di pomodoro  565 16,5 97,5   13,0
+
+
+
+TOTALE: 565 kcal, proteine 16,5 g, carboidrati 97,5 g, grassi 13,0 g
+
+== fwegfwegf.jpg
+Piatto: spaghetti con sugo di pomodoro e basilico   (3,7 s totali, 3,4 s nel modello)
+
+alimento                                  grammi confidenza voce banca dati                  kcal prot carb grassi
+--------                                  ------ ---------- ---------------                  ---- ---- ---- ------
+spaghetti con sugo di pomodoro e basilico  300,0       0,95 [crea] Pasta al sugo di pomodoro  339  9,9 58,5    7,8
+
+
+
+TOTALE: 339 kcal, proteine 9,9 g, carboidrati 58,5 g, grassi 7,8 g
+
+== gjkfhjfhj.jpg
+Piatto: pizza con crema di cioccolato   (3,5 s totali, 3,2 s nel modello)
+
+alimento                      grammi confidenza voce banca dati            kcal prot  carb grassi
+--------                      ------ ---------- ---------------            ---- ----  ---- ------
+pizza con crema di cioccolato  350,0       0,95 [usda_fndds] Dessert pizza  714  6,4 113,3   26,4
+
+
+
+TOTALE: 714 kcal, proteine 6,4 g, carboidrati 113,3 g, grassi 26,4 g
+
+== gngfgnfgnn.jpg
+Piatto: zuppa di fagioli   (4,7 s totali, 4,3 s nel modello)
+
+alimento              grammi confidenza voce banca dati                 kcal prot carb grassi
+--------              ------ ---------- ---------------                 ---- ---- ---- ------
+zuppa di fagioli       350,0       0,95 [usda_fndds] Soup, bean          234 13,2 40,7    2,7
+fette di pane tostato  120,0        0,9 [usda_sr] Bread, wheat, toasted  376 15,6 66,9    5,1
+
+
+
+TOTALE: 610 kcal, proteine 28,8 g, carboidrati 107,6 g, grassi 7,8 g
+
+== gwsvs.jpg
+Limite di 10 foto al minuto raggiunto: aspetto 60 secondi...
+Piatto: Biscotti di Natale con glassa al cioccolato e granella di zucchero   (4,7 s totali, 4,3 s nel modello)
+
+alimento                                                                     grammi confidenza voce banca dati               kcal prot  carb grassi
+--------                                                                     ------ ---------- ---------------               ---- ----  ---- ------
+Biscotti di Natale con glassa al cioccolato e granella di zucchero (8 pezzi)  350,0       0,95 [usda_fndds] Cookie, biscotti 1306 26,7 234,5   29,3
+
+
+
+TOTALE: 1.306 kcal, proteine 26,7 g, carboidrati 234,5 g, grassi 29,3 g
+
+== rgrsgsg.jpg
+Piatto: patate arrosto con erbe   (3,6 s totali, 3,2 s nel modello)
+
+alimento                grammi confidenza voce banca dati               kcal prot  carb grassi
+--------                ------ ---------- ---------------               ---- ----  ---- ------
+patate arrosto con erbe  450,0       0,95 [crea] Patate, cotte, arrosto  684 13,1 115,7   20,2
+
+
+
+TOTALE: 684 kcal, proteine 13,1 g, carboidrati 115,7 g, grassi 20,2 g
+
+== sdvwvwv.jpg
+Piatto: hamburger con formaggio e pomodoro   (3,3 s totali, 3,0 s nel modello)
+
+alimento           grammi confidenza voce banca dati             kcal prot carb grassi
+--------           ------ ---------- ---------------             ---- ---- ---- ------
+hamburger completo  250,0       0,95 [crea] Hamburger, fast food  628                 
+
+
+
+TOTALE: 628 kcal, proteine 0,0 g, carboidrati 0,0 g, grassi 0,0 g
+
+== tjybv.jpg
+Piatto: pizza con verdure grigliate   (3,5 s totali, 3,1 s nel modello)
+
+alimento                    grammi confidenza voce banca dati                                           kcal prot  carb grassi
+--------                    ------ ---------- ---------------                                           ---- ----  ---- ------
+pizza con verdure grigliate  400,0       0,95 [usda_fndds] Pizza with beans and vegetables, thick crust  900 37,8 114,6   32,7
+
+
+
+TOTALE: 900 kcal, proteine 37,8 g, carboidrati 114,6 g, grassi 32,7 g
+
+== ykyk.jpg
+Piatto: pizza margherita   (3,2 s totali, 2,9 s nel modello)
+
+alimento         grammi confidenza voce banca dati                        kcal prot  carb grassi
+--------         ------ ---------- ---------------                        ---- ----  ---- ------
+pizza margherita  380,0       0,95 [crea] Pizza Napoletana Margherita STG  893 40,7 104,1   35,3
+
+
+
+TOTALE: 893 kcal, proteine 40,7 g, carboidrati 104,1 g, grassi 35,3 g
+
+== yukug.jpg
+Piatto: pizza con funghi, olive e carote   (3,7 s totali, 3,3 s nel modello)
+
+alimento                         grammi confidenza voce banca dati           kcal prot carb grassi
+--------                         ------ ---------- ---------------           ---- ---- ---- ------
+pizza con funghi, olive e carote  400,0       0,95 [crea] Pizza con pomodoro  992                 
+
+
+
+TOTALE: 992 kcal, proteine 0,0 g, carboidrati 0,0 g, grassi 0,0 g
+

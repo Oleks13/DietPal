@@ -1,0 +1,514 @@
+{
+ "modello": "qwen3-vl:8b-instruct",
+ "prompt": "Sei un nutrizionista italiano. Descrivi il cibo nella foto (può essere in un piatto, una ciotola, una teglia, una confezione o in mano).\n- 'piatto': breve descrizione in italiano (es. 'riso con verdure grigliate').\n- 'alimenti': gli alimenti visibili, compresi i condimenti che si vedono (salse, formaggio grattugiato, olio), descritti per colore e aspetto reali. Non aggiungere ingredienti che non si vedono.\nPer ciascun alimento:\n  'nome': solo in italiano (es. 'riso', 'zucchine');\n  'nome_en': nome inglese generico per una banca dati nutrizionale (es. 'rice, white, cooked');\n  'grammi': peso stimato di quell'alimento così com'è nella foto, cotto. Se c'è una teglia o un piatto da portata intero, stima il totale. Riferimenti: porzione di pasta cotta 180-250 g, teglia media piena 1-1,5 kg;\n  'confidenza': da 0 a 1.\nSolo se nella foto non c'è nessun cibo, restituisci piatto vuoto e alimenti vuoto.",
+ "risultati": [
+  {
+   "foto": "3239048519.jpg",
+   "secondi": 11.8,
+   "piatto": "spaghetti con sugo di pomodoro e formaggio grattugiato",
+   "alimenti": [
+    {
+     "nome": "spaghetti",
+     "nome_en": "pasta, spaghetti",
+     "grammi": 220,
+     "confidenza": 0.95
+    },
+    {
+     "nome": "formaggio grattugiato",
+     "nome_en": "parmesan cheese, grated",
+     "grammi": 25,
+     "confidenza": 0.9
+    },
+    {
+     "nome": "olio d'oliva",
+     "nome_en": "olive oil",
+     "grammi": 10,
+     "confidenza": 0.85
+    }
+   ]
+  },
+  {
+   "foto": "bsgrgaegfaeg.jpg",
+   "secondi": 6.0,
+   "piatto": "lasagna al sugo e formaggio",
+   "alimenti": [
+    {
+     "nome": "lasagna",
+     "nome_en": "lasagna, cooked",
+     "grammi": 220,
+     "confidenza": 0.95
+    },
+    {
+     "nome": "sugo di carne",
+     "nome_en": "meat sauce",
+     "grammi": 150,
+     "confidenza": 0.9
+    },
+    {
+     "nome": "formaggio",
+     "nome_en": "mozzarella, cooked",
+     "grammi": 100,
+     "confidenza": 0.9
+    },
+    {
+     "nome": "basilico",
+     "nome_en": "basil",
+     "grammi": 5,
+     "confidenza": 0.8
+    }
+   ]
+  },
+  {
+   "foto": "dgerrg.jpg",
+   "secondi": 3.2,
+   "piatto": "zuppa di cavolo e carote",
+   "alimenti": [
+    {
+     "nome": "zuppa di cavolo e carote",
+     "nome_en": "vegetable soup",
+     "grammi": 350,
+     "confidenza": 0.95
+    }
+   ]
+  },
+  {
+   "foto": "dgfdndfb.jpg",
+   "secondi": 5.2,
+   "piatto": "budino al cioccolato",
+   "alimenti": [
+    {
+     "nome": "budino al cioccolato",
+     "nome_en": "chocolate pudding",
+     "grammi": 200,
+     "confidenza": 0.95
+    },
+    {
+     "nome": "nocciole",
+     "nome_en": "hazelnuts",
+     "grammi": 50,
+     "confidenza": 0.9
+    },
+    {
+     "nome": "cioccolato fondente",
+     "nome_en": "dark chocolate",
+     "grammi": 80,
+     "confidenza": 0.85
+    }
+   ]
+  },
+  {
+   "foto": "dvcsdvsv.jpg",
+   "secondi": 10.4,
+   "piatto": "Dolci variopinti con glassa e granella",
+   "alimenti": [
+    {
+     "nome": "donut con glassa bianca e granella marrone",
+     "nome_en": "donut, glazed, with sprinkles",
+     "grammi": 120,
+     "confidenza": 0.95
+    },
+    {
+     "nome": "donut con glassa arcobaleno e granella multicolore",
+     "nome_en": "donut, glazed, with sprinkles",
+     "grammi": 120,
+     "confidenza": 0.95
+    },
+    {
+     "nome": "donut con glassa rosa e granella rosa",
+     "nome_en": "donut, glazed, with sprinkles",
+     "grammi": 120,
+     "confidenza": 0.95
+    },
+    {
+     "nome": "donut con glassa bianca e zucchero a velo",
+     "nome_en": "donut, glazed, with powdered sugar",
+     "grammi": 120,
+     "confidenza": 0.95
+    },
+    {
+     "nome": "donut con glassa blu e gialla e granella multicolore",
+     "nome_en": "donut, glazed, with sprinkles",
+     "grammi": 120,
+     "confidenza": 0.95
+    },
+    {
+     "nome": "trattini di cioccolato",
+     "nome_en": "chocolate truffles",
+     "grammi": 60,
+     "confidenza": 0.9
+    }
+   ]
+  },
+  {
+   "foto": "ethehet.jpg",
+   "secondi": 3.0,
+   "piatto": "Tiramisù",
+   "alimenti": [
+    {
+     "nome": "tiramisù",
+     "nome_en": "tiramisu",
+     "grammi": 150,
+     "confidenza": 0.98
+    }
+   ]
+  },
+  {
+   "foto": "For23234no2323no2342no.jpg",
+   "secondi": 5.5,
+   "piatto": "pasta al forno con sugo e formaggio",
+   "alimenti": [
+    {
+     "nome": "pasta rigatoni",
+     "nome_en": "pasta, rigatoni",
+     "grammi": 1200,
+     "confidenza": 0.95
+    },
+    {
+     "nome": "sugo di pomodoro",
+     "nome_en": "tomato sauce",
+     "grammi": 300,
+     "confidenza": 0.9
+    },
+    {
+     "nome": "formaggio grattugiato",
+     "nome_en": "cheese, grated",
+     "grammi": 150,
+     "confidenza": 0.85
+    }
+   ]
+  },
+  {
+   "foto": "fwegfwegf.jpg",
+   "secondi": 7.5,
+   "piatto": "spaghetti con sugo di pomodoro e basilico",
+   "alimenti": [
+    {
+     "nome": "spaghetti",
+     "nome_en": "pasta, spaghetti",
+     "grammi": 220,
+     "confidenza": 0.95
+    },
+    {
+     "nome": "sugo di pomodoro",
+     "nome_en": "tomato sauce",
+     "grammi": 80,
+     "confidenza": 0.9
+    },
+    {
+     "nome": "basilico",
+     "nome_en": "basil",
+     "grammi": 5,
+     "confidenza": 0.9
+    },
+    {
+     "nome": "formaggio grattugiato",
+     "nome_en": "parmesan cheese",
+     "grammi": 10,
+     "confidenza": 0.8
+    },
+    {
+     "nome": "pomodori ciliegino",
+     "nome_en": "cherry tomato",
+     "grammi": 120,
+     "confidenza": 0.85
+    }
+   ]
+  },
+  {
+   "foto": "gjkfhjfhj.jpg",
+   "secondi": 4.1,
+   "piatto": "pizza con crema di cioccolato",
+   "alimenti": [
+    {
+     "nome": "pizza",
+     "nome_en": "pizza",
+     "grammi": 600,
+     "confidenza": 0.95
+    },
+    {
+     "nome": "crema di cioccolato",
+     "nome_en": "chocolate spread",
+     "grammi": 250,
+     "confidenza": 0.95
+    }
+   ]
+  },
+  {
+   "foto": "gngfgnfgnn.jpg",
+   "secondi": 12.1,
+   "piatto": "zuppa di fagioli con salsa rossa",
+   "alimenti": [
+    {
+     "nome": "fagioli",
+     "nome_en": "beans, white, cooked",
+     "grammi": 350,
+     "confidenza": 0.95
+    },
+    {
+     "nome": "salsa rossa",
+     "nome_en": "tomato sauce",
+     "grammi": 250,
+     "confidenza": 0.9
+    },
+    {
+     "nome": "carota",
+     "nome_en": "carrot, raw",
+     "grammi": 100,
+     "confidenza": 0.85
+    },
+    {
+     "nome": "cipolla",
+     "nome_en": "onion, raw",
+     "grammi": 100,
+     "confidenza": 0.85
+    },
+    {
+     "nome": "peperone rosso",
+     "nome_en": "pepper, red, raw",
+     "grammi": 50,
+     "confidenza": 0.8
+    },
+    {
+     "nome": "pomodoro",
+     "nome_en": "tomato, raw",
+     "grammi": 150,
+     "confidenza": 0.85
+    },
+    {
+     "nome": "foglie di basilico",
+     "nome_en": "basil, fresh",
+     "grammi": 10,
+     "confidenza": 0.7
+    },
+    {
+     "nome": "foglie di salvia",
+     "nome_en": "sage, fresh",
+     "grammi": 5,
+     "confidenza": 0.6
+    },
+    {
+     "nome": "pane tostato",
+     "nome_en": "bread, toasted",
+     "grammi": 100,
+     "confidenza": 0.75
+    }
+   ]
+  },
+  {
+   "foto": "gwsvs.jpg",
+   "secondi": 5.9,
+   "piatto": "Biscotti di Natale coperti di zucchero a velo e decorati con foglie di menta, alcuni tagliati a metà per mostrare il ripieno.",
+   "alimenti": [
+    {
+     "nome": "biscotti di Natale",
+     "nome_en": "Christmas cookies",
+     "grammi": 250,
+     "confidenza": 0.95
+    },
+    {
+     "nome": "zucchero a velo",
+     "nome_en": "powdered sugar",
+     "grammi": 50,
+     "confidenza": 0.9
+    },
+    {
+     "nome": "menta",
+     "nome_en": "mint",
+     "grammi": 5,
+     "confidenza": 0.8
+    }
+   ]
+  },
+  {
+   "foto": "rgrsgsg.jpg",
+   "secondi": 4.2,
+   "piatto": "patate arrosto con erbe aromatiche",
+   "alimenti": [
+    {
+     "nome": "patate",
+     "nome_en": "potato, cooked, roasted",
+     "grammi": 450,
+     "confidenza": 0.95
+    },
+    {
+     "nome": "erbe aromatiche",
+     "nome_en": "herbs, fresh",
+     "grammi": 15,
+     "confidenza": 0.85
+    }
+   ]
+  },
+  {
+   "foto": "sdvwvwv.jpg",
+   "secondi": 8.9,
+   "piatto": "hamburger con panino, carne, formaggio, pomodoro, lattuga e cipolla",
+   "alimenti": [
+    {
+     "nome": "panino",
+     "nome_en": "bread, white, whole wheat",
+     "grammi": 120,
+     "confidenza": 0.95
+    },
+    {
+     "nome": "carne",
+     "nome_en": "beef, ground, cooked",
+     "grammi": 100,
+     "confidenza": 0.9
+    },
+    {
+     "nome": "formaggio",
+     "nome_en": "cheese, cheddar, cooked",
+     "grammi": 30,
+     "confidenza": 0.85
+    },
+    {
+     "nome": "pomodoro",
+     "nome_en": "tomato, red, raw",
+     "grammi": 60,
+     "confidenza": 0.9
+    },
+    {
+     "nome": "lattuga",
+     "nome_en": "lettuce, green leaf, raw",
+     "grammi": 40,
+     "confidenza": 0.9
+    },
+    {
+     "nome": "cipolla",
+     "nome_en": "onion, red, raw",
+     "grammi": 20,
+     "confidenza": 0.85
+    }
+   ]
+  },
+  {
+   "foto": "tjybv.jpg",
+   "secondi": 10.6,
+   "piatto": "pizza con verdure grigliate e basilico",
+   "alimenti": [
+    {
+     "nome": "pizza",
+     "nome_en": "pizza",
+     "grammi": 1200,
+     "confidenza": 0.98
+    },
+    {
+     "nome": "zucchine",
+     "nome_en": "zucchini",
+     "grammi": 120,
+     "confidenza": 0.95
+    },
+    {
+     "nome": "melanzane",
+     "nome_en": "eggplant",
+     "grammi": 80,
+     "confidenza": 0.92
+    },
+    {
+     "nome": "peperoni gialli",
+     "nome_en": "yellow bell pepper",
+     "grammi": 60,
+     "confidenza": 0.9
+    },
+    {
+     "nome": "cipolle rosse",
+     "nome_en": "red onion",
+     "grammi": 40,
+     "confidenza": 0.85
+    },
+    {
+     "nome": "basilico",
+     "nome_en": "basil",
+     "grammi": 30,
+     "confidenza": 0.8
+    },
+    {
+     "nome": "formaggio grattugiato",
+     "nome_en": "parmesan cheese",
+     "grammi": 30,
+     "confidenza": 0.75
+    },
+    {
+     "nome": "peperoncino",
+     "nome_en": "red pepper flakes",
+     "grammi": 15,
+     "confidenza": 0.7
+    }
+   ]
+  },
+  {
+   "foto": "ykyk.jpg",
+   "secondi": 5.9,
+   "piatto": "pizza margherita",
+   "alimenti": [
+    {
+     "nome": "pizza",
+     "nome_en": "pizza",
+     "grammi": 500,
+     "confidenza": 0.95
+    },
+    {
+     "nome": "mozzarella",
+     "nome_en": "mozzarella, fresh",
+     "grammi": 100,
+     "confidenza": 0.9
+    },
+    {
+     "nome": "basilico",
+     "nome_en": "basil",
+     "grammi": 5,
+     "confidenza": 0.85
+    },
+    {
+     "nome": "salsa di pomodoro",
+     "nome_en": "tomato sauce",
+     "grammi": 80,
+     "confidenza": 0.9
+    }
+   ]
+  },
+  {
+   "foto": "yukug.jpg",
+   "secondi": 8.7,
+   "piatto": "pizza con funghi, olive nere e carote grattugiate",
+   "alimenti": [
+    {
+     "nome": "pizza",
+     "nome_en": "pizza",
+     "grammi": 1000,
+     "confidenza": 1.0
+    },
+    {
+     "nome": "salsa di pomodoro",
+     "nome_en": "tomato sauce",
+     "grammi": 200,
+     "confidenza": 0.95
+    },
+    {
+     "nome": "formaggio",
+     "nome_en": "cheese, pizza cheese",
+     "grammi": 150,
+     "confidenza": 0.9
+    },
+    {
+     "nome": "funghi",
+     "nome_en": "mushrooms",
+     "grammi": 100,
+     "confidenza": 0.9
+    },
+    {
+     "nome": "olive nere",
+     "nome_en": "black olives",
+     "grammi": 30,
+     "confidenza": 0.9
+    },
+    {
+     "nome": "carote grattugiate",
+     "nome_en": "carrots, grated",
+     "grammi": 50,
+     "confidenza": 0.85
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,17 @@
+pgdata/
+modelli/
+Altro/codici passati/dati/grezzi/
+Altro/backup/*.dump
+
+api/.venv/
+__pycache__/
+*.pyc
+
+Altro/benchmark/*.jpg
+Altro/benchmark/*.jpeg
+Altro/benchmark/*.png
+Altro/benchmark/*.webp
+Altro/benchmark/Foto benchmark/
+Altro/benchmark/prove_modelli/senza_cibo/
+Altro/benchmark/nutrition5k/dati/
+Altro/benchmark/nutrition5k/.venv_video/

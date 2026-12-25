@@ -1,0 +1,40 @@
+[
+ {
+  "cartella": "senza_cibo",
+  "foto": "paesaggio.jpg",
+  "finto": false,
+  "modello": "qwen3-vl:8b-instruct",
+  "secondi": 4.2,
+  "piatto": "piatto vuoto",
+  "alimenti": [],
+  "totale": {
+   "kcal": 0.0,
+   "proteine": 0.0,
+   "carboidrati": 0.0,
+   "grassi": 0.0,
+   "fibre": 0.0,
+   "zuccheri": 0.0,
+   "sodio_mg": 0.0
+  },
+  "avvisi": []
+ },
+ {
+  "cartella": "senza_cibo",
+  "foto": "sfondo.jpg",
+  "finto": false,
+  "modello": "qwen3-vl:8b-instruct",
+  "secondi": 4.2,
+  "piatto": "piatto vuoto",
+  "alimenti": [],
+  "totale": {
+   "kcal": 0.0,
+   "proteine": 0.0,
+   "carboidrati": 0.0,
+   "grassi": 0.0,
+   "fibre": 0.0,
+   "zuccheri": 0.0,
+   "sodio_mg": 0.0
+  },
+  "avvisi": []
+ }
+]
