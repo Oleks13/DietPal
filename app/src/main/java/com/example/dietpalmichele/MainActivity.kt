@@ -162,12 +162,19 @@ fun DietPalApp(onEsci: () -> Unit) {
                                     erroreServer = "Non riesco a leggere la foto: riprova."
                                 } else {
                                     when (val esito = Server.analizzaFoto(jpeg)) {
-                                        is EsitoAnalisi.Ok ->
+                                        is EsitoAnalisi.Ok -> {
+                                            val senzaValori = esito.risultato.alimenti.any { voce ->
+                                                val a: Any? = voce.alimento
+                                                a == null
+                                            }
                                             if (esito.risultato.alimenti.isEmpty()) {
                                                 erroreServer = "Cibo non riconosciuto, riprova."
+                                            } else if (senzaValori) {
+                                                erroreServer = "Non riesco a calcolare i valori nutritivi in questo momento. Riprova più tardi."
                                             } else {
                                                 risultato = esito.risultato
                                             }
+                                        }
                                         is EsitoAnalisi.Errore -> erroreServer = esito.messaggio
                                     }
                                 }

@@ -11,6 +11,7 @@ import androidx.room.Query
 import androidx.room.Room
 import androidx.room.RoomDatabase
 import kotlinx.coroutines.flow.Flow
+import com.google.firebase.auth.FirebaseAuth
 
 // Un alimento salvato nel diario (una riga della tabella)
 @Entity(tableName = "voci_diario")
@@ -55,16 +56,20 @@ abstract class DietPalDatabase : RoomDatabase() {
     abstract fun diarioDao(): DiarioDao
 
     companion object {
-        @Volatile
-        private var istanza: DietPalDatabase? = null
+        // un database separato per ogni utente (identificato dall'UID di Firebase)
+        private val istanze = mutableMapOf<String, DietPalDatabase>()
 
-        fun ottieni(context: Context): DietPalDatabase =
-            istanza ?: synchronized(this) {
-                istanza ?: Room.databaseBuilder(
-                    context.applicationContext,
-                    DietPalDatabase::class.java,
-                    "dietpal.db"
-                ).build().also { istanza = it }
+        fun ottieni(context: Context): DietPalDatabase {
+            val uid = FirebaseAuth.getInstance().currentUser?.uid ?: "anonimo"
+            return synchronized(istanze) {
+                istanze.getOrPut(uid) {
+                    Room.databaseBuilder(
+                        context.applicationContext,
+                        DietPalDatabase::class.java,
+                        "dietpal_$uid.db"
+                    ).build()
+                }
             }
+        }
     }
 }

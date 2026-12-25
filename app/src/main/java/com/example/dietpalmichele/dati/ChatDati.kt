@@ -57,7 +57,7 @@ suspend fun caricaDatiChat(context: Context): Pair<ProfiloChat?, List<PastoChat>
     val dao = DietPalDatabase.ottieni(context).diarioDao()
     val giorno = Calendar.getInstance().apply { add(Calendar.DAY_OF_YEAR, -6) }
     val da = SimpleDateFormat("yyyy-MM-dd", Locale.US).format(giorno.time)
-    val profilo: ProfiloChat? = null   // il profilo non viene inviato alla chat
+    val profilo = leggiProfilo(context)?.let { profiloPerChat(it) }
     return profilo to diarioPerChat(dao.vociDa(da))
 }
 

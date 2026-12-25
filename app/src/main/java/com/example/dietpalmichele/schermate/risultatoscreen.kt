@@ -6,6 +6,7 @@ import java.util.Calendar
 import java.util.Date
 import java.util.Locale
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -21,9 +22,13 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateListOf
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
@@ -55,8 +60,22 @@ fun RisultatoScreen(
             risultato.alimenti.forEach { add(it.grammi.toInt().toString()) }
         }
     }
+    // per ogni alimento: true se l'utente lo ha tolto dal pasto
+    val rimosse = remember(risultato) {
+        mutableStateListOf<Boolean>().apply { repeat(risultato.alimenti.size) { add(false) } }
+    }
+    var messaggioErrore by remember(risultato) { mutableStateOf<String?>(null) }
 
-    fun grammiDi(i: Int): Double = testiGrammi[i].toDoubleOrNull() ?: 0.0
+    // accetta sia la virgola sia il punto
+    fun grammiDi(i: Int): Double = testiGrammi[i].replace(',', '.').toDoubleOrNull() ?: 0.0
+
+    fun pesoValido(i: Int): Boolean {
+        val g = grammiDi(i)
+        return g > 0.0 && g <= 5000.0
+    }
+
+    // gli indici degli alimenti non rimossi
+    fun presenti(): List<Int> = risultato.alimenti.indices.filter { !rimosse[it] }
 
     fun valoriScelti(i: Int): Valori {
         val voce = risultato.alimenti[i]
@@ -65,9 +84,10 @@ fun RisultatoScreen(
     }
 
     fun totale(estrai: (Valori) -> Double?): Double =
-        risultato.alimenti.indices.sumOf { i ->
+        presenti().sumOf { i ->
             porzione(estrai(valoriScelti(i)), grammiDi(i) / 100.0)
         }
+
     fun creaVoci(): List<VoceDiario> {
         val adesso = Date()
         val data = SimpleDateFormat("yyyy-MM-dd", Locale.US).format(adesso)
@@ -79,7 +99,8 @@ fun RisultatoScreen(
             oraDelGiorno < 18 -> "spuntino"
             else -> "cena"
         }
-        return risultato.alimenti.mapIndexed { i, voce ->
+        return presenti().map { i ->
+            val voce = risultato.alimenti[i]
             val scelta = (listOf(voce.alimento) + voce.alternative)[scelte[i]]
             val g = grammiDi(i)
             val f = g / 100.0
@@ -123,75 +144,113 @@ fun RisultatoScreen(
             Spacer(Modifier.height(12.dp))
 
             risultato.alimenti.forEachIndexed { i, voce ->
-                val opzioni = listOf(voce.alimento) + voce.alternative
-                val valori = valoriScelti(i)
-                val fattore = grammiDi(i) / 100.0
+                if (!rimosse[i]) {
+                    val opzioni = listOf(voce.alimento) + voce.alternative
+                    val valori = valoriScelti(i)
+                    val fattore = grammiDi(i) / 100.0
 
-                Card(modifier = Modifier.fillMaxWidth().padding(bottom = 12.dp)) {
-                    Column(modifier = Modifier.padding(12.dp)) {
-                        Text(
-                            voce.nome,
-                            style = MaterialTheme.typography.titleMedium,
-                            fontWeight = FontWeight.Bold
-                        )
-                        voce.confidenza?.let {
-                            Text("Sicurezza dell'AI: ${(it * 100).toInt()}%")
-                        }
-                        Spacer(Modifier.height(8.dp))
-
-                        Text("Scegli la voce del database:")
-                        opzioni.forEachIndexed { j, opzione ->
+                    Card(modifier = Modifier.fillMaxWidth().padding(bottom = 12.dp)) {
+                        Column(modifier = Modifier.padding(12.dp)) {
                             Row(
-                                modifier = Modifier
-                                    .fillMaxWidth()
-                                    .clickable { scelte[i] = j },
+                                modifier = Modifier.fillMaxWidth(),
+                                horizontalArrangement = Arrangement.SpaceBetween,
                                 verticalAlignment = Alignment.CenterVertically
                             ) {
-                                RadioButton(
-                                    selected = scelte[i] == j,
-                                    onClick = { scelte[i] = j }
+                                Text(
+                                    voce.nome,
+                                    style = MaterialTheme.typography.titleMedium,
+                                    fontWeight = FontWeight.Bold,
+                                    modifier = Modifier.weight(1f)
                                 )
-                                Text(opzione.nome)
+                                TextButton(onClick = {
+                                    rimosse[i] = true
+                                    messaggioErrore = null
+                                }) {
+                                    Text("Rimuovi")
+                                }
                             }
-                        }
+                            voce.confidenza?.let {
+                                Text("Sicurezza dell'AI: ${(it * 100).toInt()}%")
+                            }
+                            Spacer(Modifier.height(8.dp))
 
-                        OutlinedTextField(
-                            value = testiGrammi[i],
-                            onValueChange = { testiGrammi[i] = it },
-                            label = { Text("Peso in grammi") },
-                            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
-                            singleLine = true
-                        )
-                        Spacer(Modifier.height(8.dp))
-                        Text(
-                            "${intero(porzione(valori.kcal, fattore))} kcal | " +
-                                    "P ${uno(porzione(valori.proteine, fattore))} g | " +
-                                    "C ${uno(porzione(valori.carboidrati, fattore))} g | " +
-                                    "G ${uno(porzione(valori.grassi, fattore))} g"
-                        )
+                            Text("Scegli la voce del database:")
+                            opzioni.forEachIndexed { j, opzione ->
+                                Row(
+                                    modifier = Modifier
+                                        .fillMaxWidth()
+                                        .clickable { scelte[i] = j },
+                                    verticalAlignment = Alignment.CenterVertically
+                                ) {
+                                    RadioButton(
+                                        selected = scelte[i] == j,
+                                        onClick = { scelte[i] = j }
+                                    )
+                                    Text(opzione.nome)
+                                }
+                            }
+
+                            OutlinedTextField(
+                                value = testiGrammi[i],
+                                onValueChange = {
+                                    testiGrammi[i] = it
+                                    messaggioErrore = null
+                                },
+                                label = { Text("Peso in grammi") },
+                                keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
+                                singleLine = true,
+                                isError = !pesoValido(i),
+                                supportingText = {
+                                    if (!pesoValido(i)) Text("Inserisci un peso tra 1 e 5000 g")
+                                }
+                            )
+                            Spacer(Modifier.height(8.dp))
+                            Text(
+                                "${intero(porzione(valori.kcal, fattore))} kcal | " +
+                                        "P ${uno(porzione(valori.proteine, fattore))} g | " +
+                                        "C ${uno(porzione(valori.carboidrati, fattore))} g | " +
+                                        "G ${uno(porzione(valori.grassi, fattore))} g"
+                            )
+                        }
                     }
                 }
             }
 
-            Text(
-                "Totale del pasto (stima indicativa)",
-                style = MaterialTheme.typography.titleMedium,
-                fontWeight = FontWeight.Bold
-            )
-            Text("Calorie: ${intero(totale { it.kcal })} kcal")
-            Text("Proteine: ${uno(totale { it.proteine })} g")
-            Text("Carboidrati: ${uno(totale { it.carboidrati })} g")
-            Text("Grassi: ${uno(totale { it.grassi })} g")
-            Text("Fibre: ${uno(totale { it.fibre })} g")
-            Text("Zuccheri: ${uno(totale { it.zuccheri })} g")
-            Text("Sodio: ${intero(totale { it.sodio_mg })} mg")
+            if (presenti().isEmpty()) {
+                Text("Hai tolto tutti gli alimenti di questo pasto.")
+                Spacer(Modifier.height(12.dp))
+                Button(onClick = { onConferma(emptyList()) }) { Text("Torna indietro") }
+            } else {
+                Text(
+                    "Totale del pasto (stima indicativa)",
+                    style = MaterialTheme.typography.titleMedium,
+                    fontWeight = FontWeight.Bold
+                )
+                Text("Calorie: ${intero(totale { it.kcal })} kcal")
+                Text("Proteine: ${uno(totale { it.proteine })} g")
+                Text("Carboidrati: ${uno(totale { it.carboidrati })} g")
+                Text("Grassi: ${uno(totale { it.grassi })} g")
+                Text("Fibre: ${uno(totale { it.fibre })} g")
+                Text("Zuccheri: ${uno(totale { it.zuccheri })} g")
+                Text("Sodio: ${intero(totale { it.sodio_mg })} mg")
 
-            Spacer(Modifier.height(16.dp))
-            AvvisoMedico()
-            Spacer(Modifier.height(12.dp))
-            Button(onClick = { onConferma(creaVoci()) }) { Text("Conferma") }
+                messaggioErrore?.let {
+                    Spacer(Modifier.height(8.dp))
+                    Text(it, color = MaterialTheme.colorScheme.error)
+                }
 
-
+                Spacer(Modifier.height(16.dp))
+                AvvisoMedico()
+                Spacer(Modifier.height(12.dp))
+                Button(onClick = {
+                    if (presenti().any { !pesoValido(it) }) {
+                        messaggioErrore = "Controlla i pesi: devono essere tra 1 e 5000 grammi."
+                    } else {
+                        messaggioErrore = null
+                        onConferma(creaVoci())
+                    }
+                }) { Text("Conferma") }
+            }
         }
     }
 }

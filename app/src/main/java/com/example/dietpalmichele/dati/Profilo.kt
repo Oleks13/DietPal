@@ -1,6 +1,7 @@
 package com.example.dietpalmichele.dati
 
 import android.content.Context
+import com.google.firebase.auth.FirebaseAuth
 
 data class ProfiloUtente(
     val eta: Int,
@@ -34,10 +35,11 @@ fun fabbisognoGiornaliero(p: ProfiloUtente): Double {
     return maxOf(corretto, metabolismoBasale(p))
 }
 
-private const val NOME_FILE = "profilo"
+private fun nomeFile(): String =
+    "profilo_" + (FirebaseAuth.getInstance().currentUser?.uid ?: "anonimo")
 
 fun salvaProfilo(context: Context, p: ProfiloUtente) {
-    context.getSharedPreferences(NOME_FILE, Context.MODE_PRIVATE).edit()
+    context.getSharedPreferences(nomeFile(), Context.MODE_PRIVATE).edit()
         .putInt("eta", p.eta)
         .putString("sesso", p.sesso)
         .putFloat("peso", p.pesoKg.toFloat())
@@ -48,7 +50,7 @@ fun salvaProfilo(context: Context, p: ProfiloUtente) {
 }
 
 fun leggiProfilo(context: Context): ProfiloUtente? {
-    val pref = context.getSharedPreferences(NOME_FILE, Context.MODE_PRIVATE)
+    val pref = context.getSharedPreferences(nomeFile(), Context.MODE_PRIVATE)
     if (!pref.contains("eta")) return null
     return ProfiloUtente(
         eta = pref.getInt("eta", 0),
