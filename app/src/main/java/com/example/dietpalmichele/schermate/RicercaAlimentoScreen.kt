@@ -43,6 +43,7 @@ import java.util.Locale
 @Composable
 fun RicercaAlimentoScreen(
     tipoPasto: String,
+    giorno: String,
     onIndietro: () -> Unit,
     onSalvato: () -> Unit,
     modifier: Modifier = Modifier
@@ -180,7 +181,7 @@ fun RicercaAlimentoScreen(
                 } else {
                     val adesso = Date()
                     val nuova = VoceDiario(
-                        data = SimpleDateFormat("yyyy-MM-dd", Locale.US).format(adesso),
+                        data = giorno,
                         ora = SimpleDateFormat("HH:mm", Locale.US).format(adesso),
                         tipoPasto = tipoPasto,
                         nome = voce.nome,

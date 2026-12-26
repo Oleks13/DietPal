@@ -49,7 +49,7 @@ import com.example.dietpalmichele.schermate.DiarioScreen
 import com.example.dietpalmichele.schermate.ProfiloScreen
 import com.example.dietpalmichele.schermate.RisultatoScreen
 import com.example.dietpalmichele.schermate.ScannerScreen
-import com.example.dietpalmichele.schermate.StatisticheScreen
+import com.example.dietpalmichele.schermate.CalendarioScreen
 import com.example.dietpalmichele.schermate.RicercaAlimentoScreen
 import com.example.dietpalmichele.ui.theme.DietPalMicheleTheme
 import com.google.firebase.auth.FirebaseAuth
@@ -65,7 +65,7 @@ val sezioni = listOf(
     Sezione("Diario", Icons.Filled.Home),
     Sezione("Scanner", Icons.Filled.Add),
     Sezione("AI Chat", Icons.Filled.Face),
-    Sezione("Statistiche", Icons.Filled.DateRange),
+    Sezione("Calendario", Icons.Filled.DateRange),
     Sezione("Profilo", Icons.Filled.Person)
 )
 
@@ -95,6 +95,8 @@ fun DietPalApp(onEsci: () -> Unit) {
     var inAttesa by remember { mutableStateOf(false) }
     var erroreServer by remember { mutableStateOf<String?>(null) }
     var pastoRicerca by remember { mutableStateOf<String?>(null) }
+    var giornoAperto by remember { mutableStateOf<String?>(null) }
+    var meseCalendario by remember { mutableStateOf(java.time.YearMonth.now()) }
 
     val context = LocalContext.current
     val database = remember { DietPalDatabase.ottieni(context) }
@@ -114,7 +116,7 @@ fun DietPalApp(onEsci: () -> Unit) {
                         onClick = {
                             selezionata = indice
                             risultato = null
-                            pastoRicerca = null
+                            giornoAperto = null
                         },
                         icon = { Icon(sezione.icona, contentDescription = sezione.titolo) },
                         label = { Text(sezione.titolo) }
@@ -130,11 +132,9 @@ fun DietPalApp(onEsci: () -> Unit) {
         if (pastoCorrente != null) {
             RicercaAlimentoScreen(
                 tipoPasto = pastoCorrente,
+                giorno = giornoAperto ?: java.time.LocalDate.now().toString(),
                 onIndietro = { pastoRicerca = null },
-                onSalvato = {
-                    pastoRicerca = null
-                    selezionata = 0
-                },
+                onSalvato = { pastoRicerca = null },
                 modifier = modifier
             )
         } else if (risultatoCorrente != null) {
@@ -209,7 +209,26 @@ fun DietPalApp(onEsci: () -> Unit) {
                     }
                 }
                 2 -> AiChatScreen(statoChat, modifier)
-                3 -> StatisticheScreen(modifier)
+                3 -> {
+                    val giorno = giornoAperto
+                    if (giorno == null) {
+                        CalendarioScreen(
+                            modifier = modifier,
+                            meseIniziale = meseCalendario,
+                            onGiorno = { scelto ->
+                                meseCalendario = java.time.YearMonth.from(scelto)
+                                giornoAperto = scelto.toString()
+                            }
+                        )
+                    } else {
+                        DiarioScreen(
+                            modifier = modifier,
+                            onAggiungi = { pastoRicerca = it },
+                            giorno = giorno,
+                            onIndietro = { giornoAperto = null }
+                        )
+                    }
+                }
                 else -> ProfiloScreen(modifier, onEsci)
             }
         }

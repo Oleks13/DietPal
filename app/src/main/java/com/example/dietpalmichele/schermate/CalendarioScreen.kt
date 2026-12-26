@@ -1,0 +1,150 @@
+package com.example.dietpalmichele.schermate
+
+import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.aspectRatio
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.dp
+import com.example.dietpalmichele.dati.DietPalDatabase
+import com.kizitonwose.calendar.compose.HorizontalCalendar
+import com.kizitonwose.calendar.compose.rememberCalendarState
+import com.kizitonwose.calendar.core.CalendarDay
+import com.kizitonwose.calendar.core.DayPosition
+import kotlinx.coroutines.launch
+import java.time.DayOfWeek
+import java.time.LocalDate
+import java.time.YearMonth
+import java.time.format.TextStyle
+import java.util.Locale
+
+@Composable
+fun CalendarioScreen(
+    modifier: Modifier = Modifier,
+    meseIniziale: YearMonth = YearMonth.now(),
+    onGiorno: (LocalDate) -> Unit = {}
+) {
+    val context = LocalContext.current
+    val dao = remember { DietPalDatabase.ottieni(context).diarioDao() }
+    val flusso = remember { dao.giorniConVoci() }
+    val giorniConPasti = flusso.collectAsState(initial = emptyList())
+
+    val oggi = remember { LocalDate.now() }
+    val meseCorrente = remember { YearMonth.now() }
+    val primoMese = remember { meseCorrente.minusMonths(24) }
+    val stato = rememberCalendarState(
+        startMonth = primoMese,
+        endMonth = meseCorrente,
+        firstVisibleMonth = meseIniziale,
+        firstDayOfWeek = DayOfWeek.MONDAY
+    )
+    val scope = rememberCoroutineScope()
+
+    val meseVisibile = stato.firstVisibleMonth.yearMonth
+    val nomeMese = meseVisibile.month
+        .getDisplayName(TextStyle.FULL, Locale.ITALIAN)
+        .replaceFirstChar { it.uppercase() }
+
+    Column(
+        modifier = modifier
+            .fillMaxSize()
+            .padding(16.dp)
+    ) {
+        // Riga in alto: freccia, mese e anno, freccia
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.SpaceBetween,
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            TextButton(
+                onClick = { scope.launch { stato.animateScrollToMonth(meseVisibile.minusMonths(1)) } },
+                enabled = meseVisibile > primoMese
+            ) {
+                Text("‹", style = MaterialTheme.typography.headlineMedium)
+            }
+            Text("$nomeMese ${meseVisibile.year}", style = MaterialTheme.typography.titleLarge)
+            TextButton(
+                onClick = { scope.launch { stato.animateScrollToMonth(meseVisibile.plusMonths(1)) } },
+                enabled = meseVisibile < meseCorrente
+            ) {
+                Text("›", style = MaterialTheme.typography.headlineMedium)
+            }
+        }
+        Spacer(Modifier.height(8.dp))
+
+        // Nomi dei giorni della settimana
+        Row(modifier = Modifier.fillMaxWidth()) {
+            listOf("Lun", "Mar", "Mer", "Gio", "Ven", "Sab", "Dom").forEach { nome ->
+                Text(nome, modifier = Modifier.weight(1f), textAlign = TextAlign.Center)
+            }
+        }
+
+        // La griglia del mese
+        HorizontalCalendar(
+            state = stato,
+            dayContent = { giorno ->
+                val haPasti = giorno.date.toString() in giorniConPasti.value
+                CasellaGiorno(giorno, oggi, haPasti, onGiorno)
+            }
+        )
+    }
+}
+
+@Composable
+private fun CasellaGiorno(
+    giorno: CalendarDay,
+    oggi: LocalDate,
+    haPasti: Boolean,
+    onGiorno: (LocalDate) -> Unit
+) {
+    val delMese = giorno.position == DayPosition.MonthDate
+    val eOggi = giorno.date == oggi
+    val sfondo = when {
+        !delMese -> Color.Transparent
+        eOggi -> MaterialTheme.colorScheme.primary
+        haPasti -> MaterialTheme.colorScheme.secondaryContainer
+        else -> Color.Transparent
+    }
+    Box(
+        modifier = Modifier
+            .aspectRatio(1f)
+            .padding(4.dp)
+            .clip(CircleShape)
+            .background(sfondo)
+            .clickable(enabled = delMese && !giorno.date.isAfter(oggi)) { onGiorno(giorno.date) },
+        contentAlignment = Alignment.Center
+    ) {
+        // i giorni del mese prima e dopo restano vuoti
+        if (delMese) {
+            Text(
+                giorno.date.dayOfMonth.toString(),
+                color = when {
+                    eOggi -> MaterialTheme.colorScheme.onPrimary
+                    giorno.date.isAfter(oggi) -> MaterialTheme.colorScheme.outline
+                    else -> MaterialTheme.colorScheme.onSurface
+                }
+            )
+        }
+    }
+}

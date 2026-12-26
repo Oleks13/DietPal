@@ -7,25 +7,5 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 
-@Composable
-fun SchermataSegnaposto(titolo: String, modifier: Modifier = Modifier) {
-    Box(
-        modifier = modifier.fillMaxSize(),
-        contentAlignment = Alignment.Center
-    ) {
-        Text(text = "Schermata: $titolo")
-    }
-}
-
-
-
-
-
-
-
-@Composable
-fun StatisticheScreen(modifier: Modifier = Modifier) {
-    SchermataSegnaposto("Statistiche", modifier)
-}
 
 

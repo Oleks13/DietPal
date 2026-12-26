@@ -1,5 +1,6 @@
 package com.example.dietpalmichele.schermate
 
+import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -18,37 +19,48 @@ import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import androidx.compose.material3.AlertDialog
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.setValue
 import com.example.dietpalmichele.dati.DietPalDatabase
 import com.example.dietpalmichele.dati.fabbisognoGiornaliero
 import com.example.dietpalmichele.dati.leggiProfilo
 import kotlinx.coroutines.launch
-import java.text.SimpleDateFormat
-import java.util.Date
+import java.time.LocalDate
+import java.time.format.DateTimeFormatter
 import java.util.Locale
 
 @Composable
 fun DiarioScreen(
     modifier: Modifier = Modifier,
-    onAggiungi: (String) -> Unit = {}
+    onAggiungi: (String) -> Unit = {},
+    giorno: String = LocalDate.now().toString(),
+    onIndietro: (() -> Unit)? = null
 ) {
     val context = LocalContext.current
     val dao = remember { DietPalDatabase.ottieni(context).diarioDao() }
-    val oggi = remember { SimpleDateFormat("yyyy-MM-dd", Locale.US).format(Date()) }
-    val flusso = remember { dao.vociDelGiorno(oggi) }
+    val flusso = remember(giorno) { dao.vociDelGiorno(giorno) }
     val voci by flusso.collectAsState(initial = emptyList())
     val scope = rememberCoroutineScope()
     var mostraInfo by remember { mutableStateOf(false) }
     val fabbisogno = remember { leggiProfilo(context)?.let { fabbisognoGiornaliero(it) } }
+
+    val eOggi = giorno == LocalDate.now().toString()
+    val titolo = if (eOggi) {
+        "Diario di oggi"
+    } else {
+        "Diario - " + LocalDate.parse(giorno)
+            .format(DateTimeFormatter.ofPattern("d MMMM yyyy", Locale.ITALIAN))
+    }
+
+    // il tasto "indietro" del telefono torna al calendario
+    BackHandler(enabled = onIndietro != null) { onIndietro?.invoke() }
 
     Column(
         modifier = modifier
@@ -56,7 +68,10 @@ fun DiarioScreen(
             .verticalScroll(rememberScrollState())
             .padding(16.dp)
     ) {
-        Text("Diario di oggi", style = MaterialTheme.typography.headlineSmall)
+        if (onIndietro != null) {
+            TextButton(onClick = onIndietro) { Text("← Calendario") }
+        }
+        Text(titolo, style = MaterialTheme.typography.headlineSmall)
         Spacer(Modifier.height(16.dp))
         OutlinedButton(onClick = { mostraInfo = true }) {
             Text("Informazioni e fonti dei dati")
@@ -101,8 +116,12 @@ fun DiarioScreen(
             )
             val resto = fabbisogno - assunte
             Text(
-                if (resto > 0) "Restano circa ${"%.0f".format(resto)} kcal"
-                else "Fabbisogno giornaliero raggiunto"
+                if (resto > 0) {
+                    (if (eOggi) "Restano circa " else "Mancavano circa ") +
+                            "${"%.0f".format(resto)} kcal"
+                } else {
+                    "Fabbisogno giornaliero raggiunto"
+                }
             )
         } else {
             Text("Calorie assunte: ${"%.0f".format(assunte)} kcal")
@@ -110,7 +129,7 @@ fun DiarioScreen(
         }
         Spacer(Modifier.height(12.dp))
         Text(
-            "Macronutrienti di oggi",
+            "Macronutrienti del giorno",
             style = MaterialTheme.typography.titleSmall,
             fontWeight = FontWeight.Bold
         )

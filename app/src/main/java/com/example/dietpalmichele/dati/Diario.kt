@@ -48,6 +48,9 @@ interface DiarioDao {
 
     @Query("SELECT * FROM voci_diario WHERE data >= :da ORDER BY data, ora")
     suspend fun vociDa(da: String): List<VoceDiario>
+
+    @Query("SELECT DISTINCT data FROM voci_diario")
+    fun giorniConVoci(): Flow<List<String>>
 }
 
 // Il database
