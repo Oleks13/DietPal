@@ -1,0 +1,151 @@
+package com.example.dietpalmichele.schermate
+
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.material3.FilterChip
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.unit.dp
+import com.example.dietpalmichele.dati.DiarioDao
+import com.example.dietpalmichele.dati.fabbisognoGiornaliero
+import com.example.dietpalmichele.dati.leggiProfilo
+import com.patrykandpatrick.vico.compose.cartesian.CartesianChartHost
+import com.patrykandpatrick.vico.compose.cartesian.axis.rememberBottom
+import com.patrykandpatrick.vico.compose.cartesian.axis.rememberStart
+import com.patrykandpatrick.vico.compose.cartesian.layer.rememberColumnCartesianLayer
+import com.patrykandpatrick.vico.compose.cartesian.rememberCartesianChart
+import com.patrykandpatrick.vico.compose.cartesian.rememberVicoScrollState
+import com.patrykandpatrick.vico.compose.common.ProvideVicoTheme
+import com.patrykandpatrick.vico.compose.common.component.rememberLineComponent
+import com.patrykandpatrick.vico.compose.common.fill
+import com.patrykandpatrick.vico.compose.m3.common.rememberM3VicoTheme
+import com.patrykandpatrick.vico.core.cartesian.axis.HorizontalAxis
+import com.patrykandpatrick.vico.core.cartesian.axis.VerticalAxis
+import com.patrykandpatrick.vico.core.cartesian.data.CartesianChartModelProducer
+import com.patrykandpatrick.vico.core.cartesian.data.CartesianLayerRangeProvider
+import com.patrykandpatrick.vico.core.cartesian.data.CartesianValueFormatter
+import com.patrykandpatrick.vico.core.cartesian.data.columnSeries
+import com.patrykandpatrick.vico.core.cartesian.decoration.HorizontalLine
+import com.patrykandpatrick.vico.core.cartesian.layer.ColumnCartesianLayer
+import com.patrykandpatrick.vico.core.common.shape.CorneredShape
+import com.patrykandpatrick.vico.core.common.shape.DashedShape
+import java.time.DayOfWeek
+import java.time.LocalDate
+import java.time.YearMonth
+import java.time.temporal.TemporalAdjusters
+import kotlin.math.ceil
+
+@Composable
+fun GraficoCalorie(dao: DiarioDao, meseVisibile: YearMonth) {
+    val context = LocalContext.current
+    val obiettivo = remember { leggiProfilo(context)?.let { fabbisognoGiornaliero(it) } }
+    var mensile by remember { mutableStateOf(false) }
+
+    // quali giorni mostrare
+    val primo = if (mensile) meseVisibile.atDay(1)
+    else LocalDate.now().with(TemporalAdjusters.previousOrSame(DayOfWeek.MONDAY))
+    val quanti = if (mensile) meseVisibile.lengthOfMonth() else 7
+    val giorni = (0 until quanti).map { primo.plusDays(it.toLong()) }
+
+    val flusso = remember(primo, quanti) {
+        dao.totaliPerGiorno(giorni.first().toString(), giorni.last().toString())
+    }
+    val totali by flusso.collectAsState(initial = emptyList())
+
+    val valori = giorni.map { g -> totali.firstOrNull { it.data == g.toString() }?.kcal ?: 0.0 }
+    val etichette = if (mensile) giorni.map { it.dayOfMonth.toString() }
+    else listOf("Lun", "Mar", "Mer", "Gio", "Ven", "Sab", "Dom")
+    // la media conta solo i giorni in cui hai registrato qualcosa
+    val registrati = valori.filter { it > 0 }
+
+    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        FilterChip(selected = !mensile, onClick = { mensile = false }, label = { Text("Settimana") })
+        FilterChip(selected = mensile, onClick = { mensile = true }, label = { Text("Mese") })
+    }
+    Text(
+        if (registrati.isEmpty()) "Nessun pasto registrato in questo periodo"
+        else "Media: ${"%.0f".format(registrati.average())} kcal nei giorni registrati"
+    )
+    Text(
+        if (obiettivo != null) "Obiettivo (linea tratteggiata): ${"%.0f".format(obiettivo)} kcal"
+        else "Imposta il profilo per vedere l'obiettivo"
+    )
+    Spacer(Modifier.height(8.dp))
+
+    // key: ricrea il grafico quando cambi tra settimana e mese
+    key(mensile) {
+        Colonne(valori, etichette, obiettivo, mensile)
+    }
+}
+
+@Composable
+private fun Colonne(
+    valori: List<Double>,
+    etichette: List<String>,
+    obiettivo: Double?,
+    mensile: Boolean
+) {
+    val produttore = remember { CartesianChartModelProducer() }
+    LaunchedEffect(valori) {
+        produttore.runTransaction { columnSeries { series(valori) } }
+    }
+
+    // altezza dell'asse: un po' sopra il valore più alto, a passi di 500
+    val cima = ceil(maxOf(valori.maxOrNull() ?: 0.0, obiettivo ?: 0.0, 500.0) * 1.1 / 500) * 500
+    val intervallo = remember(cima) { CartesianLayerRangeProvider.fixed(minY = 0.0, maxY = cima) }
+    val formato = remember(etichette) {
+        CartesianValueFormatter { _, x, _ -> etichette.getOrNull(x.toInt()) ?: "-" }
+    }
+    val posizioni = remember(mensile) {
+        HorizontalAxis.ItemPlacer.aligned(spacing = { if (mensile) 5 else 1 })
+    }
+
+    ProvideVicoTheme(rememberM3VicoTheme()) {
+        val colonna = rememberLineComponent(
+            fill = fill(MaterialTheme.colorScheme.primary),
+            thickness = if (mensile) 6.dp else 20.dp,
+            shape = CorneredShape.rounded(allPercent = 30)
+        )
+        val tratteggio = rememberLineComponent(
+            fill = fill(MaterialTheme.colorScheme.error),
+            thickness = 2.dp,
+            shape = DashedShape()
+        )
+        val linee = remember(obiettivo, tratteggio) {
+            if (obiettivo != null) listOf(HorizontalLine(y = { obiettivo }, line = tratteggio))
+            else emptyList()
+        }
+
+        CartesianChartHost(
+            chart = rememberCartesianChart(
+                rememberColumnCartesianLayer(
+                    columnProvider = ColumnCartesianLayer.ColumnProvider.series(colonna),
+                    rangeProvider = intervallo
+                ),
+                startAxis = VerticalAxis.rememberStart(),
+                bottomAxis = HorizontalAxis.rememberBottom(
+                    valueFormatter = formato,
+                    guideline = null,
+                    itemPlacer = posizioni
+                ),
+                decorations = linee
+            ),
+            modelProducer = produttore,
+            modifier = Modifier.fillMaxWidth().height(220.dp),
+            scrollState = rememberVicoScrollState(scrollEnabled = false)
+        )
+    }
+}

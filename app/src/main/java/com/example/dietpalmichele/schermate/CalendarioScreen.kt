@@ -38,7 +38,8 @@ import java.time.LocalDate
 import java.time.YearMonth
 import java.time.format.TextStyle
 import java.util.Locale
-
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 @Composable
 fun CalendarioScreen(
     modifier: Modifier = Modifier,
@@ -69,6 +70,7 @@ fun CalendarioScreen(
     Column(
         modifier = modifier
             .fillMaxSize()
+            .verticalScroll(rememberScrollState())
             .padding(16.dp)
     ) {
         // Riga in alto: freccia, mese e anno, freccia
@@ -108,6 +110,9 @@ fun CalendarioScreen(
                 CasellaGiorno(giorno, oggi, haPasti, onGiorno)
             }
         )
+
+        Spacer(Modifier.height(16.dp))
+        GraficoCalorie(dao, meseVisibile)
     }
 }
 

@@ -35,8 +35,11 @@ data class VoceDiario(
 )
 
 // I comandi per scrivere e leggere
+// Le calorie totali di un giorno
+data class TotaleGiorno(val data: String, val kcal: Double)
 @Dao
 interface DiarioDao {
+
     @Insert
     suspend fun inserisci(voci: List<VoceDiario>)
 
@@ -51,6 +54,9 @@ interface DiarioDao {
 
     @Query("SELECT DISTINCT data FROM voci_diario")
     fun giorniConVoci(): Flow<List<String>>
+
+    @Query("SELECT data, SUM(kcal) AS kcal FROM voci_diario WHERE data BETWEEN :da AND :a GROUP BY data")
+    fun totaliPerGiorno(da: String, a: String): Flow<List<TotaleGiorno>>
 }
 
 // Il database
