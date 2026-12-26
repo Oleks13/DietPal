@@ -19,6 +19,7 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Text
@@ -36,6 +37,8 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import com.example.dietpalmichele.dati.RisultatoRiconoscimento
 import com.example.dietpalmichele.dati.Valori
+import com.example.dietpalmichele.dati.Voce
+import com.example.dietpalmichele.dati.VoceBancaDati
 
 // valore della porzione = valore per 100 g x grammi / 100 (null conta come 0)
 private fun porzione(valore: Double?, fattore: Double): Double = (valore ?: 0.0) * fattore
@@ -50,6 +53,10 @@ fun RisultatoScreen(
     modifier: Modifier = Modifier,
     onConferma: (List<VoceDiario>) -> Unit = {}
 ) {
+    // gli alimenti del pasto: quelli riconosciuti dall'AI più quelli aggiunti a mano
+    val alimenti = remember(risultato) {
+        mutableStateListOf<Voce>().apply { addAll(risultato.alimenti) }
+    }
     // per ogni alimento: quale voce del database è scelta (0 = la principale)
     val scelte = remember(risultato) {
         mutableStateListOf<Int>().apply { repeat(risultato.alimenti.size) { add(0) } }
@@ -66,6 +73,30 @@ fun RisultatoScreen(
     }
     var messaggioErrore by remember(risultato) { mutableStateOf<String?>(null) }
 
+    // true mentre è aperta la ricerca per aggiungere un alimento
+    var cercando by remember(risultato) { mutableStateOf(false) }
+    // ricorda a che punto della pagina eravamo
+    val scorrimento = rememberScrollState()
+
+    // aggiunge al pasto l'alimento scelto nella ricerca
+    fun aggiungi(scelta: VoceBancaDati, grammi: Double) {
+        scelte.add(0)
+        testiGrammi.add(if (grammi % 1.0 == 0.0) grammi.toInt().toString() else grammi.toString())
+        rimosse.add(false)
+        alimenti.add(
+            Voce(
+                nome = scelta.nome,
+                nome_en = scelta.nome_en ?: "",
+                grammi = grammi,
+                confidenza = null,
+                alimento = scelta,
+                alternative = emptyList()
+            )
+        )
+        messaggioErrore = null
+        cercando = false
+    }
+
     // accetta sia la virgola sia il punto
     fun grammiDi(i: Int): Double = testiGrammi[i].replace(',', '.').toDoubleOrNull() ?: 0.0
 
@@ -75,10 +106,10 @@ fun RisultatoScreen(
     }
 
     // gli indici degli alimenti non rimossi
-    fun presenti(): List<Int> = risultato.alimenti.indices.filter { !rimosse[it] }
+    fun presenti(): List<Int> = alimenti.indices.filter { !rimosse[it] }
 
     fun valoriScelti(i: Int): Valori {
-        val voce = risultato.alimenti[i]
+        val voce = alimenti[i]
         val opzioni = listOf(voce.alimento) + voce.alternative
         return opzioni[scelte[i]].per_100g
     }
@@ -100,7 +131,7 @@ fun RisultatoScreen(
             else -> "cena"
         }
         return presenti().map { i ->
-            val voce = risultato.alimenti[i]
+            val voce = alimenti[i]
             val scelta = (listOf(voce.alimento) + voce.alternative)[scelte[i]]
             val g = grammiDi(i)
             val f = g / 100.0
@@ -123,10 +154,20 @@ fun RisultatoScreen(
         }
     }
 
+    // se sto cercando, mostro la ricerca al posto del risultato
+    if (cercando) {
+        RicercaAlimentoScreen(
+            onIndietro = { cercando = false },
+            modifier = modifier,
+            onScelto = { scelta, grammi -> aggiungi(scelta, grammi) }
+        )
+        return
+    }
+
     Column(
         modifier = modifier
             .fillMaxWidth()
-            .verticalScroll(rememberScrollState())
+            .verticalScroll(scorrimento)
             .padding(16.dp)
     ) {
         Text("Risultato del riconoscimento", style = MaterialTheme.typography.titleLarge)
@@ -143,7 +184,7 @@ fun RisultatoScreen(
             }
             Spacer(Modifier.height(12.dp))
 
-            risultato.alimenti.forEachIndexed { i, voce ->
+            alimenti.forEachIndexed { i, voce ->
                 if (!rimosse[i]) {
                     val opzioni = listOf(voce.alimento) + voce.alternative
                     val valori = valoriScelti(i)
@@ -215,6 +256,14 @@ fun RisultatoScreen(
                     }
                 }
             }
+
+            OutlinedButton(
+                onClick = { cercando = true },
+                modifier = Modifier.fillMaxWidth()
+            ) {
+                Text("+ Aggiungi alimento")
+            }
+            Spacer(Modifier.height(12.dp))
 
             if (presenti().isEmpty()) {
                 Text("Hai tolto tutti gli alimenti di questo pasto.")

@@ -42,11 +42,13 @@ import java.util.Locale
 
 @Composable
 fun RicercaAlimentoScreen(
-    tipoPasto: String,
-    giorno: String,
     onIndietro: () -> Unit,
-    onSalvato: () -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    tipoPasto: String = "",
+    giorno: String = "",
+    onSalvato: () -> Unit = {},
+    // se c'è, l'alimento scelto viene restituito a chi ha aperto la ricerca, senza salvarlo
+    onScelto: ((VoceBancaDati, Double) -> Unit)? = null
 ) {
     val context = LocalContext.current
     val dao = remember { DietPalDatabase.ottieni(context).diarioDao() }
@@ -99,7 +101,8 @@ fun RicercaAlimentoScreen(
             Text("← Indietro")
         }
         Text(
-            "Aggiungi a ${tipoPasto.replaceFirstChar { it.uppercase() }}",
+            if (onScelto != null) "Aggiungi al pasto"
+            else "Aggiungi a ${tipoPasto.replaceFirstChar { it.uppercase() }}",
             style = MaterialTheme.typography.headlineSmall
         )
         Spacer(Modifier.height(12.dp))
@@ -178,6 +181,8 @@ fun RicercaAlimentoScreen(
             Button(onClick = {
                 if (g <= 0.0 || g > 5000.0) {
                     erroreGrammi = "Inserisci un peso tra 1 e 5000 grammi."
+                } else if (onScelto != null) {
+                    onScelto(voce, g)
                 } else {
                     val adesso = Date()
                     val nuova = VoceDiario(
@@ -202,7 +207,7 @@ fun RicercaAlimentoScreen(
                     }
                 }
             }) {
-                Text("Aggiungi al diario")
+                Text(if (onScelto != null) "Aggiungi al pasto" else "Aggiungi al diario")
             }
         }
     }
