@@ -31,6 +31,7 @@ import androidx.compose.ui.unit.dp
 import com.example.dietpalmichele.dati.DietPalDatabase
 import com.example.dietpalmichele.dati.fabbisognoGiornaliero
 import com.example.dietpalmichele.dati.leggiProfilo
+import com.example.dietpalmichele.dati.obiettivoMacro
 import kotlinx.coroutines.launch
 import java.time.LocalDate
 import java.time.format.DateTimeFormatter
@@ -50,6 +51,7 @@ fun DiarioScreen(
     val scope = rememberCoroutineScope()
     var mostraInfo by remember { mutableStateOf(false) }
     val fabbisogno = remember { leggiProfilo(context)?.let { fabbisognoGiornaliero(it) } }
+    val macro = remember { leggiProfilo(context)?.let { obiettivoMacro(it) } }
 
     val eOggi = giorno == LocalDate.now().toString()
     val titolo = if (eOggi) {
@@ -136,14 +138,10 @@ fun DiarioScreen(
             style = MaterialTheme.typography.titleSmall,
             fontWeight = FontWeight.Bold
         )
-        Row(
-            modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.SpaceBetween
-        ) {
-            Text("Proteine: ${"%.0f".format(voci.sumOf { it.proteine })} g")
-            Text("Carboidrati: ${"%.0f".format(voci.sumOf { it.carboidrati })} g")
-            Text("Grassi: ${"%.0f".format(voci.sumOf { it.grassi })} g")
-        }
+        Spacer(Modifier.height(8.dp))
+        BarraMacro("Proteine", voci.sumOf { it.proteine }, macro?.proteineG)
+        BarraMacro("Carboidrati", voci.sumOf { it.carboidrati }, macro?.carboidratiG)
+        BarraMacro("Grassi", voci.sumOf { it.grassi }, macro?.grassiG)
         Spacer(Modifier.height(16.dp))
 
         listOf("colazione", "pranzo", "cena", "spuntino").forEach { tipo ->
@@ -184,4 +182,23 @@ fun DiarioScreen(
             Spacer(Modifier.height(16.dp))
         }
     }
+}
+
+// Una riga con nome, grammi mangiati / grammi obiettivo e la barra che si riempie
+@Composable
+private fun BarraMacro(nome: String, assunti: Double, obiettivo: Double?) {
+    if (obiettivo == null) {
+        // senza profilo non c'è un obiettivo: mostro solo quanto ho mangiato
+        Text("$nome: ${"%.0f".format(assunti)} g")
+        return
+    }
+    Text("$nome: ${"%.0f".format(assunti)} / ${"%.0f".format(obiettivo)} g")
+    Spacer(Modifier.height(4.dp))
+    LinearProgressIndicator(
+        progress = {
+            if (obiettivo > 0) (assunti / obiettivo).toFloat().coerceIn(0f, 1f) else 0f
+        },
+        modifier = Modifier.fillMaxWidth()
+    )
+    Spacer(Modifier.height(8.dp))
 }
