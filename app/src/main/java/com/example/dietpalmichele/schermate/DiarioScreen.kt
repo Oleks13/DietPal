@@ -94,8 +94,11 @@ fun DiarioScreen(
                         )
                         Spacer(Modifier.height(12.dp))
                         Text(
-                            "Il diario resta salvato sul tuo telefono. La foto viene inviata " +
-                                    "al server solo per il riconoscimento."
+                            "Il diario resta salvato sul tuo telefono. Per riconoscere un piatto " +
+                                    "inviamo la foto al nostro server, e quando cerchi un alimento " +
+                                    "inviamo le parole che scrivi. Se usi la chat inviamo anche il " +
+                                    "diario degli ultimi 7 giorni, il tuo obiettivo e i valori " +
+                                    "giornalieri indicativi."
                         )
                         Spacer(Modifier.height(12.dp))
                         Text("DietPal è uno strumento educativo e non sostituisce un medico.")
