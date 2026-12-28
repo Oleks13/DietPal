@@ -64,7 +64,7 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import androidx.compose.runtime.DisposableEffect
 import com.example.dietpalmichele.schermate.StatoChat
-
+import androidx.compose.runtime.LaunchedEffect
 data class Sezione(val titolo: String, val icona: ImageVector)
 
 val sezioni = listOf(
@@ -264,7 +264,11 @@ fun DietPalApp(onEsci: () -> Unit) {
                         )
                     }
                 }
-                else -> ProfiloScreen(modifier, onEsci)
+                else -> {
+                    // la chat si riaprirà con i dati nuovi del profilo
+                    LaunchedEffect(Unit) { statoChat.chiudi() }
+                    ProfiloScreen(modifier, onEsci)
+                }
             }
         }
     }

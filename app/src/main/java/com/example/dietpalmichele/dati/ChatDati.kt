@@ -15,11 +15,19 @@ private fun obiettivoPerChat(obiettivo: String): String = when (obiettivo) {
     else -> "mantenere il peso"
 }
 
+// "latte, arachidi" diventa un elenco: massimo 20 voci da 60 lettere
+private fun elenco(testo: String): List<String> =
+    testo.split(",", ";", "\n")
+        .map { it.trim().take(60) }
+        .filter { it.isNotEmpty() }
+        .take(20)
 fun profiloPerChat(p: ProfiloUtente): ProfiloChat {
     val m = obiettivoMacro(p)
     return ProfiloChat(
         obiettivo = obiettivoPerChat(p.obiettivo),
         obiettivo_kcal = Math.round(fabbisognoGiornaliero(p)).toDouble(),
+        allergie = elenco(p.allergie),
+        preferenze = elenco(p.preferenze),
         note = "Obiettivo giornaliero indicativo: " +
                 "proteine ${Math.round(m.proteineG)} g, " +
                 "carboidrati ${Math.round(m.carboidratiG)} g, " +

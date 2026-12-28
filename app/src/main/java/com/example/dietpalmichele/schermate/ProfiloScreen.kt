@@ -34,6 +34,16 @@ import com.example.dietpalmichele.dati.ProfiloUtente
 import com.example.dietpalmichele.dati.fabbisognoGiornaliero
 import com.example.dietpalmichele.dati.leggiProfilo
 import com.example.dietpalmichele.dati.salvaProfilo
+import android.Manifest
+import android.content.pm.PackageManager
+import android.os.Build
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.material3.Switch
+import androidx.core.content.ContextCompat
+import com.example.dietpalmichele.dati.attivaPromemoria
+import com.example.dietpalmichele.dati.disattivaPromemoria
+import com.example.dietpalmichele.dati.promemoriaAttivi
 
 @Composable
 private fun SceltaSingola(
@@ -68,6 +78,8 @@ fun ProfiloScreen(modifier: Modifier = Modifier, onEsci: () -> Unit = {}) {
     var altezza by remember { mutableStateOf(salvato?.altezzaCm?.toString() ?: "") }
     var attivita by remember { mutableStateOf(salvato?.attivita ?: "moderata") }
     var obiettivo by remember { mutableStateOf(salvato?.obiettivo ?: "mantenere") }
+    var allergie by remember { mutableStateOf(salvato?.allergie ?: "") }
+    var preferenze by remember { mutableStateOf(salvato?.preferenze ?: "") }
     var messaggio by remember { mutableStateOf<String?>(null) }
     var mostraInfo by remember { mutableStateOf(false) }
     var fabbisogno by remember {
@@ -133,6 +145,23 @@ fun ProfiloScreen(modifier: Modifier = Modifier, onEsci: () -> Unit = {}) {
             ),
             obiettivo
         ) { obiettivo = it }
+        Text("Allergie, intolleranze e preferenze", fontWeight = FontWeight.Bold)
+        OutlinedTextField(
+            value = allergie,
+            onValueChange = { allergie = it },
+            label = { Text("Allergie e intolleranze") },
+            placeholder = { Text("es. arachidi, lattosio") },
+            modifier = Modifier.fillMaxWidth()
+        )
+        OutlinedTextField(
+            value = preferenze,
+            onValueChange = { preferenze = it },
+            label = { Text("Preferenze") },
+            placeholder = { Text("es. vegetariano") },
+            modifier = Modifier.fillMaxWidth()
+        )
+        Text("Separa le voci con una virgola. Servono per i consigli della chat.")
+        Spacer(Modifier.height(12.dp))
 
         Button(onClick = {
             val e = eta.toIntOrNull()
@@ -144,8 +173,10 @@ fun ProfiloScreen(modifier: Modifier = Modifier, onEsci: () -> Unit = {}) {
                 messaggio = "Inserisci un peso tra 30 e 300 kg."
             } else if (a == null || a !in 100.0..250.0) {
                 messaggio = "Inserisci un'altezza tra 100 e 250 cm."
+            } else if ((allergie + "," + preferenze).split(",", ";", "\n").any { it.trim().length > 60 }) {
+                messaggio = "Separa le voci con una virgola (massimo 60 lettere ciascuna)."
             } else {
-                val profilo = ProfiloUtente(e, sesso, p, a, attivita, obiettivo)
+                val profilo = ProfiloUtente(e, sesso, p, a, attivita, obiettivo, allergie.trim(), preferenze.trim())
                 salvaProfilo(context, profilo)
                 fabbisogno = fabbisognoGiornaliero(profilo)
                 messaggio = "Profilo salvato."
@@ -170,6 +201,8 @@ fun ProfiloScreen(modifier: Modifier = Modifier, onEsci: () -> Unit = {}) {
 
 
         Spacer(Modifier.height(24.dp))
+        InterruttorePromemoria()
+        Spacer(Modifier.height(24.dp))
         Text("Account: ${FirebaseAuth.getInstance().currentUser?.email ?: ""}")
         Spacer(Modifier.height(8.dp))
         OutlinedButton(onClick = {
@@ -178,5 +211,53 @@ fun ProfiloScreen(modifier: Modifier = Modifier, onEsci: () -> Unit = {}) {
         }) {
             Text("Esci")
         }
+    }
+}
+@Composable
+private fun InterruttorePromemoria() {
+    val context = LocalContext.current
+    var attivi by remember { mutableStateOf(promemoriaAttivi(context)) }
+    var negato by remember { mutableStateOf(false) }
+
+    fun accendi() {
+        attivaPromemoria(context)
+        attivi = true
+        negato = false
+    }
+
+    val chiediPermesso = rememberLauncherForActivityResult(
+        ActivityResultContracts.RequestPermission()
+    ) { concesso ->
+        if (concesso) accendi() else negato = true
+    }
+
+    Row(
+        modifier = Modifier.fillMaxWidth(),
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        Column(modifier = Modifier.weight(1f)) {
+            Text("Promemoria pasti", fontWeight = FontWeight.Bold)
+            Text("Colazione 10:00, pranzo 15:00, spuntino 18:00, cena 22:00")
+        }
+        Switch(
+            checked = attivi,
+            onCheckedChange = { acceso ->
+                if (!acceso) {
+                    disattivaPromemoria(context)
+                    attivi = false
+                    negato = false
+                } else if (Build.VERSION.SDK_INT >= 33 &&
+                    ContextCompat.checkSelfPermission(context, Manifest.permission.POST_NOTIFICATIONS)
+                    != PackageManager.PERMISSION_GRANTED
+                ) {
+                    chiediPermesso.launch(Manifest.permission.POST_NOTIFICATIONS)
+                } else {
+                    accendi()
+                }
+            }
+        )
+    }
+    if (negato) {
+        Text("Per i promemoria consenti le notifiche nelle impostazioni del telefono.")
     }
 }

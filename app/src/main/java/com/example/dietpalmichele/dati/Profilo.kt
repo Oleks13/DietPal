@@ -9,7 +9,9 @@ data class ProfiloUtente(
     val pesoKg: Double,
     val altezzaCm: Double,
     val attivita: String,    // sedentaria, leggera, moderata, intensa
-    val obiettivo: String    // mantenere, ridurre, aumentare
+    val obiettivo: String,   // mantenere, ridurre, aumentare
+    val allergie: String = "",
+    val preferenze: String = ""
 )
 
 fun metabolismoBasale(p: ProfiloUtente): Double {
@@ -46,6 +48,8 @@ fun salvaProfilo(context: Context, p: ProfiloUtente) {
         .putFloat("altezza", p.altezzaCm.toFloat())
         .putString("attivita", p.attivita)
         .putString("obiettivo", p.obiettivo)
+        .putString("allergie", p.allergie)
+        .putString("preferenze", p.preferenze)
         .apply()
 }
 
@@ -58,7 +62,9 @@ fun leggiProfilo(context: Context): ProfiloUtente? {
         pesoKg = pref.getFloat("peso", 0f).toDouble(),
         altezzaCm = pref.getFloat("altezza", 0f).toDouble(),
         attivita = pref.getString("attivita", "moderata") ?: "moderata",
-        obiettivo = pref.getString("obiettivo", "mantenere") ?: "mantenere"
+        obiettivo = pref.getString("obiettivo", "mantenere") ?: "mantenere",
+        allergie = pref.getString("allergie", "") ?: "",
+        preferenze = pref.getString("preferenze", "") ?: ""
     )
 }
 
