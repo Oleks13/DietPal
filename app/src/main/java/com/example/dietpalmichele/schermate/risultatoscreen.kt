@@ -1,27 +1,30 @@
 package com.example.dietpalmichele.schermate
 
 import androidx.activity.compose.BackHandler
-import com.example.dietpalmichele.dati.VoceDiario
-import androidx.compose.foundation.clickable
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.Button
-import androidx.compose.material3.Card
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateListOf
@@ -30,13 +33,19 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.input.KeyboardType
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import com.example.dietpalmichele.R
 import com.example.dietpalmichele.dati.RisultatoRiconoscimento
 import com.example.dietpalmichele.dati.Valori
 import com.example.dietpalmichele.dati.Voce
 import com.example.dietpalmichele.dati.VoceBancaDati
+import com.example.dietpalmichele.dati.VoceDiario
 import com.example.dietpalmichele.dati.giornoDelPasto
 import com.example.dietpalmichele.dati.oraAdesso
 import com.example.dietpalmichele.dati.pastoDelleOre
@@ -79,8 +88,6 @@ fun RisultatoScreen(
 
     // true mentre è aperta la ricerca per aggiungere un alimento
     var cercando by remember(risultato) { mutableStateOf(false) }
-    // true mentre chiediamo se uscire senza salvare
-    var chiediUscita by remember(risultato) { mutableStateOf(false) }
     // ricorda a che punto della pagina eravamo
     val scorrimento = rememberScrollState()
 
@@ -174,169 +181,236 @@ fun RisultatoScreen(
         return
     }
 
-    // il tasto "indietro" del telefono: prima di perdere l'analisi chiede conferma
-    BackHandler { chiediUscita = true }
-    if (chiediUscita) {
-        AlertDialog(
-            onDismissRequest = { chiediUscita = false },
-            title = { Text("Uscire senza salvare?") },
-            text = { Text("Il risultato di questa foto andrà perso.") },
-            confirmButton = {
-                TextButton(onClick = {
-                    chiediUscita = false
-                    onIndietro()
-                }) { Text("Esci") }
-            },
-            dismissButton = {
-                TextButton(onClick = { chiediUscita = false }) { Text("Resta") }
-            }
-        )
-    }
+    // il tasto "indietro" del telefono: la conferma la chiede MainActivity, come per il menu
+    BackHandler { onIndietro() }
 
-    Column(
-        modifier = modifier
-            .fillMaxWidth()
-            .verticalScroll(scorrimento)
-            .padding(16.dp)
-    ) {
-        Text("Risultato del riconoscimento", style = MaterialTheme.typography.titleLarge)
-        Spacer(Modifier.height(4.dp))
+    Column(modifier = modifier.fillMaxSize().imePadding()) {
+        Column(
+            modifier = Modifier
+                .weight(1f)
+                .fillMaxWidth()
+                .verticalScroll(scorrimento)
+                .padding(16.dp)
+        ) {
+            Intestazione("Il tuo piatto")
 
-        if (risultato.alimenti.isEmpty()) {
-            Text("Cibo non riconosciuto, riprova.")
-            Spacer(Modifier.height(12.dp))
-            Button(onClick = { onConferma(emptyList()) }) { Text("Torna indietro") }
-        } else {
-            Text(risultato.piatto)
-            if (risultato.avvisi.isNotEmpty()) {
-                Text(risultato.avvisi.joinToString("\n"))
-            }
-            Spacer(Modifier.height(12.dp))
+            if (alimenti.isEmpty()) {
+                Text("Cibo non riconosciuto, riprova.")
+            } else {
+                Text(risultato.piatto, style = MaterialTheme.typography.bodyLarge)
+                TestoSecondario("Controlla alimenti e pesi, e correggi se serve.")
+                if (risultato.avvisi.isNotEmpty()) {
+                    TestoSecondario(risultato.avvisi.joinToString("\n"))
+                }
+                Spacer(Modifier.height(12.dp))
 
-            alimenti.forEachIndexed { i, voce ->
-                if (!rimosse[i]) {
-                    val opzioni = listOf(voce.alimento) + voce.alternative
-                    val valori = valoriScelti(i)
-                    val fattore = grammiDi(i) / 100.0
-
-                    Card(modifier = Modifier.fillMaxWidth().padding(bottom = 12.dp)) {
-                        Column(modifier = Modifier.padding(12.dp)) {
-                            Row(
-                                modifier = Modifier.fillMaxWidth(),
-                                horizontalArrangement = Arrangement.SpaceBetween,
-                                verticalAlignment = Alignment.CenterVertically
-                            ) {
-                                Text(
-                                    voce.nome,
-                                    style = MaterialTheme.typography.titleMedium,
-                                    fontWeight = FontWeight.Bold,
-                                    modifier = Modifier.weight(1f)
-                                )
-                                TextButton(onClick = {
-                                    rimosse[i] = true
-                                    messaggioErrore = null
-                                }) {
-                                    Text("Rimuovi")
-                                }
-                            }
-                            voce.confidenza?.let {
-                                Text("Sicurezza dell'AI: ${(it * 100).toInt()}%")
-                            }
-                            Spacer(Modifier.height(8.dp))
-
-                            Text("Scegli la voce del database:")
-                            opzioni.forEachIndexed { j, opzione ->
-                                Row(
-                                    modifier = Modifier
-                                        .fillMaxWidth()
-                                        .clickable { scelte[i] = j },
-                                    verticalAlignment = Alignment.CenterVertically
-                                ) {
-                                    RadioButton(
-                                        selected = scelte[i] == j,
-                                        onClick = { scelte[i] = j }
-                                    )
-                                    Text(opzione.nome)
-                                }
-                            }
-
-                            OutlinedTextField(
-                                value = testiGrammi[i],
-                                onValueChange = {
-                                    testiGrammi[i] = it
-                                    messaggioErrore = null
-                                },
-                                label = { Text("Peso in grammi") },
-                                keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
-                                singleLine = true,
-                                isError = !pesoValido(i),
-                                supportingText = {
-                                    if (!pesoValido(i)) Text("Inserisci un peso tra 1 e 5000 g")
-                                }
-                            )
-                            Spacer(Modifier.height(8.dp))
-                            Text(
-                                "${testoValore(valori.kcal, fattore, 0, "kcal")} | " +
-                                        "P ${testoValore(valori.proteine, fattore, 1, "g")} | " +
-                                        "C ${testoValore(valori.carboidrati, fattore, 1, "g")} | " +
-                                        "G ${testoValore(valori.grassi, fattore, 1, "g")}"
-                            )
-                        }
+                alimenti.forEachIndexed { i, voce ->
+                    // quando si toglie un alimento il suo riquadro si chiude dolcemente
+                    AnimatedVisibility(visible = !rimosse[i]) {
+                        RiquadroAlimento(
+                            voce = voce,
+                            scelta = scelte[i],
+                            onScelta = { scelte[i] = it },
+                            testoGrammi = testiGrammi[i],
+                            onGrammi = {
+                                testiGrammi[i] = it
+                                messaggioErrore = null
+                            },
+                            pesoValido = pesoValido(i),
+                            fattore = grammiDi(i) / 100.0,
+                            onRimuovi = {
+                                rimosse[i] = true
+                                messaggioErrore = null
+                            },
+                            modifier = Modifier.padding(bottom = 12.dp)
+                        )
                     }
                 }
-            }
 
-            OutlinedButton(
-                onClick = { cercando = true },
-                modifier = Modifier.fillMaxWidth()
-            ) {
-                Text("+ Aggiungi alimento")
-            }
-            Spacer(Modifier.height(12.dp))
-
-            if (presenti().isEmpty()) {
-                Text("Hai tolto tutti gli alimenti di questo pasto.")
+                OutlinedButton(
+                    onClick = { cercando = true },
+                    modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)
+                ) {
+                    Icon(painterResource(R.drawable.ic_aggiungi), contentDescription = null)
+                    Spacer(Modifier.width(8.dp))
+                    Text("Aggiungi alimento")
+                }
                 Spacer(Modifier.height(12.dp))
-                Button(onClick = { onConferma(emptyList()) }) { Text("Torna indietro") }
+
+                if (presenti().isEmpty()) {
+                    Text("Hai tolto tutti gli alimenti di questo pasto.")
+                } else {
+                    Riquadro {
+                        Column(
+                            modifier = Modifier.padding(16.dp),
+                            verticalArrangement = Arrangement.spacedBy(12.dp)
+                        ) {
+                            Column {
+                                Text("Totale del pasto", style = MaterialTheme.typography.titleMedium)
+                                TestoSecondario("Stima indicativa")
+                            }
+                            ValoriAffiancati(
+                                "Proteine" to totale(1, "g") { it.proteine },
+                                "Carboidrati" to totale(1, "g") { it.carboidrati },
+                                "Grassi" to totale(1, "g") { it.grassi }
+                            )
+                            ValoriAffiancati(
+                                "Fibre" to totale(1, "g") { it.fibre },
+                                "Zuccheri" to totale(1, "g") { it.zuccheri },
+                                "Sodio" to totale(0, "mg") { it.sodio_mg }
+                            )
+                            if (mancanoValori()) {
+                                TestoSecondario(
+                                    "Ad alcuni alimenti manca qualche valore, quindi i totali " +
+                                            "possono essere incompleti. " + NOTA_ND
+                                )
+                            }
+                        }
+                    }
+                    Spacer(Modifier.height(12.dp))
+                    AvvisoMedico()
+                }
+            }
+        }
+
+        // sempre visibile: le calorie del pasto e il pulsante per salvare
+        BarraInBasso {
+            if (presenti().isEmpty()) {
+                PulsantePrincipale("Torna indietro", onClick = { onConferma(emptyList()) })
             } else {
-                Text(
-                    "Totale del pasto (stima indicativa)",
-                    style = MaterialTheme.typography.titleMedium,
-                    fontWeight = FontWeight.Bold
-                )
-                Text("Calorie: ${totale(0, "kcal") { it.kcal }}")
-                Text("Proteine: ${totale(1, "g") { it.proteine }}")
-                Text("Carboidrati: ${totale(1, "g") { it.carboidrati }}")
-                Text("Grassi: ${totale(1, "g") { it.grassi }}")
-                Text("Fibre: ${totale(1, "g") { it.fibre }}")
-                Text("Zuccheri: ${totale(1, "g") { it.zuccheri }}")
-                Text("Sodio: ${totale(0, "mg") { it.sodio_mg }}")
-                if (mancanoValori()) {
-                    Spacer(Modifier.height(4.dp))
+                Row(verticalAlignment = Alignment.CenterVertically) {
                     Text(
-                        "Ad alcuni alimenti manca qualche valore, quindi i totali " +
-                                "possono essere incompleti. " + NOTA_ND,
-                        style = MaterialTheme.typography.bodySmall
+                        "Calorie del pasto",
+                        style = MaterialTheme.typography.bodyLarge,
+                        modifier = Modifier.weight(1f)
+                    )
+                    Text(
+                        totale(0, "kcal") { it.kcal },
+                        style = MaterialTheme.typography.titleLarge
                     )
                 }
-
                 messaggioErrore?.let {
-                    Spacer(Modifier.height(8.dp))
                     Text(it, color = MaterialTheme.colorScheme.error)
                 }
-
-                Spacer(Modifier.height(16.dp))
-                AvvisoMedico()
-                Spacer(Modifier.height(12.dp))
-                Button(onClick = {
+                Spacer(Modifier.height(8.dp))
+                PulsantePrincipale("Salva nel diario", onClick = {
                     if (presenti().any { !pesoValido(it) }) {
                         messaggioErrore = "Controlla i pesi: devono essere tra 1 e 5000 grammi."
                     } else {
                         messaggioErrore = null
                         onConferma(creaVoci())
                     }
-                }) { Text("Conferma") }
+                })
             }
         }
+    }
+}
+
+// Un alimento riconosciuto: nome, peso, valori e voci della banca dati tra cui scegliere
+@Composable
+private fun RiquadroAlimento(
+    voce: Voce,
+    scelta: Int,
+    onScelta: (Int) -> Unit,
+    testoGrammi: String,
+    onGrammi: (String) -> Unit,
+    pesoValido: Boolean,
+    fattore: Double,
+    onRimuovi: () -> Unit,
+    modifier: Modifier = Modifier
+) {
+    // la voce principale e fino a 2 alternative
+    val opzioni = listOf(voce.alimento) + voce.alternative
+    val valori = opzioni[scelta].per_100g
+
+    Riquadro(modifier = modifier) {
+        Column(modifier = Modifier.padding(start = 16.dp, top = 8.dp, end = 8.dp, bottom = 16.dp)) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Column(modifier = Modifier.weight(1f)) {
+                    Text(voce.nome, style = MaterialTheme.typography.titleMedium)
+                    voce.confidenza?.let {
+                        TestoSecondario("Sicurezza dell'AI: ${(it * 100).toInt()}%")
+                    }
+                }
+                IconButton(onClick = onRimuovi) {
+                    Icon(
+                        painterResource(R.drawable.ic_cestino),
+                        contentDescription = "Togli ${voce.nome}",
+                        tint = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                }
+            }
+
+            Column(
+                modifier = Modifier.padding(end = 8.dp),
+                verticalArrangement = Arrangement.spacedBy(12.dp)
+            ) {
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    OutlinedTextField(
+                        value = testoGrammi,
+                        onValueChange = onGrammi,
+                        label = { Text("Peso") },
+                        suffix = { Text("g") },
+                        keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
+                        singleLine = true,
+                        isError = !pesoValido,
+                        modifier = Modifier.width(136.dp)
+                    )
+                    Text(
+                        testoValore(valori.kcal, fattore, 0, "kcal"),
+                        style = MaterialTheme.typography.titleLarge,
+                        textAlign = TextAlign.End,
+                        modifier = Modifier.weight(1f)
+                    )
+                }
+                if (!pesoValido) {
+                    Text(
+                        "Inserisci un peso tra 1 e 5000 g",
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.error
+                    )
+                }
+                ValoriAffiancati(
+                    "Proteine" to testoValore(valori.proteine, fattore, 1, "g"),
+                    "Carboidrati" to testoValore(valori.carboidrati, fattore, 1, "g"),
+                    "Grassi" to testoValore(valori.grassi, fattore, 1, "g")
+                )
+
+                if (opzioni.size == 1) {
+                    TestoSecondario("Valori di: ${opzioni[0].nome}")
+                } else {
+                    Column {
+                        Text(
+                            "Quale gli somiglia di più?",
+                            style = MaterialTheme.typography.labelLarge
+                        )
+                        Spacer(Modifier.height(4.dp))
+                        opzioni.forEachIndexed { j, opzione ->
+                            RigaScelta(opzione.nome, scelto = scelta == j) { onScelta(j) }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+// Una voce da scegliere: quella scelta ha lo sfondo colorato
+@Composable
+private fun RigaScelta(testo: String, scelto: Boolean, onClick: () -> Unit) {
+    val sfondo = if (scelto) MaterialTheme.colorScheme.primary.copy(alpha = 0.14f) else Color.Transparent
+    Row(
+        verticalAlignment = Alignment.CenterVertically,
+        modifier = Modifier
+            .fillMaxWidth()
+            .heightIn(min = 48.dp)
+            .clip(MaterialTheme.shapes.small)
+            .background(sfondo)
+            .selectable(selected = scelto, role = Role.RadioButton, onClick = onClick)
+            .padding(horizontal = 8.dp, vertical = 4.dp)
+    ) {
+        RadioButton(selected = scelto, onClick = null)
+        Spacer(Modifier.width(10.dp))
+        Text(testo, style = MaterialTheme.typography.bodyMedium)
     }
 }

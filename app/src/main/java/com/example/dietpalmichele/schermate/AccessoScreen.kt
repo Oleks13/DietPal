@@ -1,16 +1,24 @@
 
 package com.example.dietpalmichele.schermate
 
+import androidx.compose.foundation.Image
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.requiredSize
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.systemBarsPadding
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
-import androidx.compose.material3.Button
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
@@ -23,9 +31,13 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.unit.dp
+import com.example.dietpalmichele.R
+import com.example.dietpalmichele.ui.theme.IndacoChiaro
 import com.google.firebase.FirebaseNetworkException
 import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.auth.FirebaseAuthInvalidCredentialsException
@@ -77,23 +89,42 @@ fun AccessoScreen(
         modifier = modifier
             .fillMaxSize()
             .systemBarsPadding()
+            .imePadding()
+            .verticalScroll(rememberScrollState())
             .padding(24.dp),
         verticalArrangement = Arrangement.Center,
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
+        // il disegno dell'icona dell'app, sul suo indaco
+        Box(
+            modifier = Modifier
+                .size(96.dp)
+                .clip(RoundedCornerShape(28.dp))
+                .background(IndacoChiaro),
+            contentAlignment = Alignment.Center
+        ) {
+            Image(
+                painterResource(R.drawable.ic_launcher_foreground),
+                contentDescription = null,
+                modifier = Modifier.requiredSize(144.dp)
+            )
+        }
+        Spacer(Modifier.height(16.dp))
         Text("DietPal", style = MaterialTheme.typography.headlineLarge)
-        Spacer(Modifier.height(8.dp))
+        Spacer(Modifier.height(4.dp))
         Text(
             if (inRegistrazione) "Crea il tuo account" else "Accedi al tuo account",
-            style = MaterialTheme.typography.titleMedium
+            style = MaterialTheme.typography.bodyLarge,
+            color = MaterialTheme.colorScheme.onSurfaceVariant
         )
-        Spacer(Modifier.height(24.dp))
+        Spacer(Modifier.height(32.dp))
 
         OutlinedTextField(
             value = email,
             onValueChange = { email = it },
             label = { Text("Email") },
             singleLine = true,
+            shape = MaterialTheme.shapes.medium,
             keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Email),
             modifier = Modifier.fillMaxWidth()
         )
@@ -103,6 +134,7 @@ fun AccessoScreen(
             onValueChange = { password = it },
             label = { Text("Password") },
             singleLine = true,
+            shape = MaterialTheme.shapes.medium,
             visualTransformation = PasswordVisualTransformation(),
             keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password),
             modifier = Modifier.fillMaxWidth()
@@ -113,14 +145,16 @@ fun AccessoScreen(
             Text(it, color = MaterialTheme.colorScheme.error)
         }
 
-        Spacer(Modifier.height(20.dp))
+        Spacer(Modifier.height(24.dp))
         if (inCaricamento) {
             CircularProgressIndicator()
         } else {
-            Button(onClick = { invia() }, modifier = Modifier.fillMaxWidth()) {
-                Text(if (inRegistrazione) "Registrati" else "Accedi")
-            }
+            PulsantePrincipale(
+                if (inRegistrazione) "Registrati" else "Accedi",
+                onClick = { invia() }
+            )
         }
+        Spacer(Modifier.height(8.dp))
 
         TextButton(
             onClick = {

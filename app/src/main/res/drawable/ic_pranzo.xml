@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Pranzo: forchetta e coltello -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <path
+        android:strokeColor="#FF000000"
+        android:strokeWidth="1.8"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M5,3.5 V7.5 A3,3 0 0,0 11,7.5 V3.5 M8,3.5 V20.5 M18,20.5 V3.5 C15.5,5 14.5,8 14.5,13 H18" />
+</vector>

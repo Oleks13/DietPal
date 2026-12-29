@@ -50,7 +50,7 @@ fun diarioPerChat(voci: List<VoceDiario>): List<PastoChat> =
                 tipo = if (cenaDopoMezzanotte(chiave.second, ora)) "cena (dopo mezzanotte)" else chiave.second,
                 voci = gruppo.map {
                     VoceChat(
-                        nome = it.nome,
+                        nome = it.nome.take(120),   // il server rifiuta i nomi più lunghi
                         grammi = uno(it.grammi),
                         kcal = uno(it.kcal),
                         proteine = uno(it.proteine),

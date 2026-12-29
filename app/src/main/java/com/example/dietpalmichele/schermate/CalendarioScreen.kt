@@ -6,16 +6,15 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.remember
@@ -25,8 +24,10 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import com.example.dietpalmichele.R
 import com.example.dietpalmichele.dati.DietPalDatabase
 import com.kizitonwose.calendar.compose.HorizontalCalendar
 import com.kizitonwose.calendar.compose.rememberCalendarState
@@ -71,48 +72,71 @@ fun CalendarioScreen(
         modifier = modifier
             .fillMaxSize()
             .verticalScroll(rememberScrollState())
-            .padding(16.dp)
+            .padding(16.dp),
+        verticalArrangement = Arrangement.spacedBy(12.dp)
     ) {
-        // Riga in alto: freccia, mese e anno, freccia
-        Row(
-            modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.SpaceBetween,
-            verticalAlignment = Alignment.CenterVertically
-        ) {
-            TextButton(
-                onClick = { scope.launch { stato.animateScrollToMonth(meseVisibile.minusMonths(1)) } },
-                enabled = meseVisibile > primoMese
-            ) {
-                Text("‹", style = MaterialTheme.typography.headlineMedium)
-            }
-            Text("$nomeMese ${meseVisibile.year}", style = MaterialTheme.typography.titleLarge)
-            TextButton(
-                onClick = { scope.launch { stato.animateScrollToMonth(meseVisibile.plusMonths(1)) } },
-                enabled = meseVisibile < meseCorrente
-            ) {
-                Text("›", style = MaterialTheme.typography.headlineMedium)
+        Intestazione("Calendario")
+
+        Riquadro {
+            Column(modifier = Modifier.padding(8.dp)) {
+                // Riga in alto: freccia, mese e anno, freccia
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    IconButton(
+                        onClick = { scope.launch { stato.animateScrollToMonth(meseVisibile.minusMonths(1)) } },
+                        enabled = meseVisibile > primoMese
+                    ) {
+                        Icon(painterResource(R.drawable.ic_precedente), contentDescription = "Mese precedente")
+                    }
+                    Text(
+                        "$nomeMese ${meseVisibile.year}",
+                        style = MaterialTheme.typography.titleMedium,
+                        textAlign = TextAlign.Center,
+                        modifier = Modifier.weight(1f)
+                    )
+                    IconButton(
+                        onClick = { scope.launch { stato.animateScrollToMonth(meseVisibile.plusMonths(1)) } },
+                        enabled = meseVisibile < meseCorrente
+                    ) {
+                        Icon(painterResource(R.drawable.ic_successivo), contentDescription = "Mese successivo")
+                    }
+                }
+
+                // Nomi dei giorni della settimana
+                Row(modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp)) {
+                    listOf("Lun", "Mar", "Mer", "Gio", "Ven", "Sab", "Dom").forEach { nome ->
+                        Text(
+                            nome,
+                            style = MaterialTheme.typography.labelMedium,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            textAlign = TextAlign.Center,
+                            modifier = Modifier.weight(1f)
+                        )
+                    }
+                }
+
+                // La griglia del mese
+                HorizontalCalendar(
+                    state = stato,
+                    dayContent = { giorno ->
+                        val haPasti = giorno.date.toString() in giorniConPasti.value
+                        CasellaGiorno(giorno, oggi, haPasti, onGiorno)
+                    }
+                )
+                TestoSecondario(
+                    "I giorni colorati hanno pasti registrati. Tocca un giorno per aprirlo.",
+                    modifier = Modifier.padding(8.dp)
+                )
             }
         }
-        Spacer(Modifier.height(8.dp))
 
-        // Nomi dei giorni della settimana
-        Row(modifier = Modifier.fillMaxWidth()) {
-            listOf("Lun", "Mar", "Mer", "Gio", "Ven", "Sab", "Dom").forEach { nome ->
-                Text(nome, modifier = Modifier.weight(1f), textAlign = TextAlign.Center)
+        Riquadro {
+            Column(modifier = Modifier.padding(16.dp)) {
+                GraficoCalorie(dao, meseVisibile)
             }
         }
-
-        // La griglia del mese
-        HorizontalCalendar(
-            state = stato,
-            dayContent = { giorno ->
-                val haPasti = giorno.date.toString() in giorniConPasti.value
-                CasellaGiorno(giorno, oggi, haPasti, onGiorno)
-            }
-        )
-
-        Spacer(Modifier.height(16.dp))
-        GraficoCalorie(dao, meseVisibile)
     }
 }
 
@@ -128,7 +152,7 @@ private fun CasellaGiorno(
     val sfondo = when {
         !delMese -> Color.Transparent
         eOggi -> MaterialTheme.colorScheme.primary
-        haPasti -> MaterialTheme.colorScheme.secondaryContainer
+        haPasti -> MaterialTheme.colorScheme.primary.copy(alpha = 0.2f)
         else -> Color.Transparent
     }
     Box(

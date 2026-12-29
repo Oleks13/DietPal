@@ -71,16 +71,19 @@ fun GraficoCalorie(dao: DiarioDao, meseVisibile: YearMonth) {
     // la media conta solo i giorni in cui hai registrato qualcosa
     val registrati = valori.filter { it > 0 }
 
+    if (registrati.isEmpty()) {
+        Text("Calorie", style = MaterialTheme.typography.titleMedium)
+        TestoSecondario("Nessun pasto registrato in questo periodo")
+    } else {
+        NumeroGrande(intero(registrati.average()), "kcal al giorno in media")
+        TestoSecondario("Contano solo i giorni in cui hai registrato qualcosa")
+    }
     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
         FilterChip(selected = !mensile, onClick = { mensile = false }, label = { Text("Settimana") })
         FilterChip(selected = mensile, onClick = { mensile = true }, label = { Text("Mese") })
     }
-    Text(
-        if (registrati.isEmpty()) "Nessun pasto registrato in questo periodo"
-        else "Media: ${"%.0f".format(registrati.average())} kcal nei giorni registrati"
-    )
-    Text(
-        if (obiettivo != null) "Obiettivo (linea tratteggiata): ${"%.0f".format(obiettivo)} kcal"
+    TestoSecondario(
+        if (obiettivo != null) "Linea tratteggiata: il tuo obiettivo, ${intero(obiettivo)} kcal"
         else "Imposta il profilo per vedere l'obiettivo"
     )
     Spacer(Modifier.height(8.dp))

@@ -1,57 +1,95 @@
 package com.example.dietpalmichele.ui.theme
 
-import android.app.Activity
-import android.os.Build
 import androidx.compose.foundation.isSystemInDarkTheme
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Shapes
 import androidx.compose.material3.darkColorScheme
-import androidx.compose.material3.dynamicDarkColorScheme
-import androidx.compose.material3.dynamicLightColorScheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.unit.dp
 
-private val DarkColorScheme = darkColorScheme(
-    primary = Purple80,
-    secondary = PurpleGrey80,
-    tertiary = Pink80
-)
-
-private val LightColorScheme = lightColorScheme(
-    primary = Purple40,
-    secondary = PurpleGrey40,
-    tertiary = Pink40
-
-    /* Other default colors to override
-    background = Color(0xFFFFFBFE),
-    surface = Color(0xFFFFFBFE),
+private val ColoriChiari = lightColorScheme(
+    primary = IndacoChiaro,
     onPrimary = Color.White,
+    primaryContainer = IndacoSfondoChiaro,
+    onPrimaryContainer = IndacoTestoChiaro,
+    secondary = LavandaChiaro,
     onSecondary = Color.White,
+    secondaryContainer = LavandaSfondoChiaro,
+    onSecondaryContainer = LavandaTestoChiaro,
+    // il verde delle barre
+    tertiary = VerdeChiaro,
     onTertiary = Color.White,
-    onBackground = Color(0xFF1C1B1F),
-    onSurface = Color(0xFF1C1B1F),
-    */
+    tertiaryContainer = VerdeSfondoChiaro,
+    onTertiaryContainer = VerdeTestoChiaro,
+    // sfondi e testi
+    background = Color(0xFFFBFAFF),
+    onBackground = Color(0xFF1B1B21),
+    surface = Color(0xFFFBFAFF),
+    onSurface = Color(0xFF1B1B21),
+    surfaceVariant = Color(0xFFE5E1EC),
+    onSurfaceVariant = Color(0xFF47464F),
+    surfaceTint = IndacoChiaro,
+    outline = Color(0xFF787680),
+    outlineVariant = Color(0xFFC9C5D0),
+    // riquadri, dal più chiaro al più scuro
+    surfaceContainerLowest = Color.White,
+    surfaceContainerLow = Color(0xFFF5F3FB),
+    surfaceContainer = Color(0xFFF0EEF7),
+    surfaceContainerHigh = Color(0xFFEAE8F2),
+    surfaceContainerHighest = Color(0xFFE5E2EC)
 )
 
+private val ColoriScuri = darkColorScheme(
+    primary = IndacoScuro,
+    onPrimary = IndacoTestoScuro,
+    primaryContainer = IndacoSfondoScuro,
+    onPrimaryContainer = IndacoSfondoChiaro,
+    secondary = LavandaScuro,
+    onSecondary = LavandaTestoScuro,
+    secondaryContainer = LavandaSfondoScuro,
+    onSecondaryContainer = LavandaSfondoChiaro,
+    // il verde delle barre
+    tertiary = VerdeScuro,
+    onTertiary = VerdeTestoScuro,
+    tertiaryContainer = VerdeSfondoScuro,
+    onTertiaryContainer = VerdeSfondoChiaro,
+    // sfondi e testi
+    background = Color(0xFF131318),
+    onBackground = Color(0xFFE5E1E9),
+    surface = Color(0xFF131318),
+    onSurface = Color(0xFFE5E1E9),
+    surfaceVariant = Color(0xFF47464F),
+    onSurfaceVariant = Color(0xFFC9C5D0),
+    surfaceTint = IndacoScuro,
+    outline = Color(0xFF928F9A),
+    outlineVariant = Color(0xFF47464F),
+    // riquadri, dal più scuro al più chiaro
+    surfaceContainerLowest = Color(0xFF0E0E13),
+    surfaceContainerLow = Color(0xFF1B1B21),
+    surfaceContainer = Color(0xFF1F1F25),
+    surfaceContainerHigh = Color(0xFF2A292F),
+    surfaceContainerHighest = Color(0xFF35343A)
+)
+
+// Angoli arrotondati: "medium" è quello dei riquadri (Card)
+private val Forme = Shapes(
+    small = RoundedCornerShape(10.dp),
+    medium = RoundedCornerShape(16.dp),
+    large = RoundedCornerShape(20.dp)
+)
+
+// Usa sempre i colori di DietPal, uguali su tutti i telefoni (non quelli dello sfondo)
 @Composable
 fun DietPalMicheleTheme(
     darkTheme: Boolean = isSystemInDarkTheme(),
-    // Dynamic color is available on Android 12+
-    dynamicColor: Boolean = true,
     content: @Composable () -> Unit
 ) {
-    val colorScheme = when {
-        dynamicColor && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S -> {
-            val context = LocalContext.current
-            if (darkTheme) dynamicDarkColorScheme(context) else dynamicLightColorScheme(context)
-        }
-
-        darkTheme -> DarkColorScheme
-        else -> LightColorScheme
-    }
-
     MaterialTheme(
-        colorScheme = colorScheme,
+        colorScheme = if (darkTheme) ColoriScuri else ColoriChiari,
+        shapes = Forme,
         typography = Typography,
         content = content
     )

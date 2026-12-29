@@ -4,6 +4,7 @@ import android.content.Context
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
@@ -19,6 +20,8 @@ import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Button
 import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.FilledIconButton
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Surface
@@ -32,7 +35,9 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.dp
+import com.example.dietpalmichele.R
 import com.example.dietpalmichele.dati.AperturaChatRichiesta
 import com.example.dietpalmichele.dati.EsitoApertura
 import com.example.dietpalmichele.dati.EventoChat
@@ -173,42 +178,30 @@ fun AiChatScreen(stato: StatoChat, modifier: Modifier = Modifier) {
         if (stato.messaggi.isNotEmpty()) lista.scrollToItem(stato.messaggi.lastIndex)
     }
 
+    fun inviaDomanda() {
+        stato.invia(testo)
+        testo = ""
+    }
+
     Column(modifier = modifier.fillMaxSize().imePadding()) {
-        Text(
+        Intestazione(
             "AI Chat",
-            style = MaterialTheme.typography.headlineSmall,
             modifier = Modifier.padding(start = 16.dp, top = 16.dp, end = 16.dp, bottom = 8.dp)
         )
 
         LazyColumn(
             state = lista,
-            modifier = Modifier.weight(1f).fillMaxWidth().padding(horizontal = 12.dp),
-            verticalArrangement = Arrangement.spacedBy(8.dp)
+            modifier = Modifier.weight(1f).fillMaxWidth(),
+            contentPadding = PaddingValues(horizontal = 16.dp, vertical = 8.dp),
+            verticalArrangement = Arrangement.spacedBy(10.dp)
         ) {
-            items(stato.messaggi) { messaggio ->
-                Box(
-                    modifier = Modifier.fillMaxWidth(),
-                    contentAlignment = if (messaggio.daUtente) Alignment.CenterEnd else Alignment.CenterStart
-                ) {
-                    Surface(
-                        color = if (messaggio.daUtente) MaterialTheme.colorScheme.primaryContainer
-                        else MaterialTheme.colorScheme.surfaceVariant,
-                        shape = RoundedCornerShape(12.dp),
-                        modifier = Modifier.widthIn(max = 300.dp)
-                    ) {
-                        Text(
-                            text = if (messaggio.testo.isEmpty()) "…" else messaggio.testo,
-                            modifier = Modifier.padding(horizontal = 12.dp, vertical = 8.dp)
-                        )
-                    }
-                }
-            }
+            items(stato.messaggi) { messaggio -> Fumetto(messaggio) }
             if (stato.inApertura) {
                 item {
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         CircularProgressIndicator(modifier = Modifier.size(20.dp), strokeWidth = 2.dp)
-                        Spacer(Modifier.size(8.dp))
-                        Text("Sto leggendo il tuo diario… può volerci qualche secondo")
+                        Spacer(Modifier.size(12.dp))
+                        TestoSecondario("Sto leggendo il tuo diario… può volerci qualche secondo")
                     }
                 }
             }
@@ -225,31 +218,59 @@ fun AiChatScreen(stato: StatoChat, modifier: Modifier = Modifier) {
             }
         }
 
-        AvvisoMedico(modifier = Modifier.padding(horizontal = 12.dp, vertical = 8.dp))
+        AvvisoMedico(modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp))
 
         Row(
-            modifier = Modifier.fillMaxWidth().padding(start = 12.dp, end = 12.dp, bottom = 8.dp),
+            modifier = Modifier.fillMaxWidth().padding(start = 16.dp, end = 16.dp, bottom = 12.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
             OutlinedTextField(
                 value = testo,
                 onValueChange = { testo = it },
-                placeholder = { Text("Chiedi qualcosa sulla tua alimentazione") },
+                placeholder = { Text("Scrivi una domanda") },
                 maxLines = 3,
                 enabled = stato.idChat != null && !stato.inRisposta,
+                shape = RoundedCornerShape(28.dp),
                 modifier = Modifier.weight(1f)
             )
             Spacer(Modifier.size(8.dp))
-            Button(
-                onClick = {
-                    stato.invia(testo)
-                    testo = ""
-                },
-                enabled = stato.idChat != null && !stato.inRisposta && testo.isNotBlank()
+            FilledIconButton(
+                onClick = { inviaDomanda() },
+                enabled = stato.idChat != null && !stato.inRisposta && testo.isNotBlank(),
+                modifier = Modifier.size(52.dp)
             ) {
-                Text("Invia")
+                Icon(painterResource(R.drawable.ic_invia), contentDescription = "Invia")
             }
         }
     }
 }
 
+// Un messaggio: quelli dell'utente a destra in indaco, le risposte a sinistra
+@Composable
+private fun Fumetto(messaggio: MessaggioChat) {
+    Box(
+        modifier = Modifier.fillMaxWidth(),
+        contentAlignment = if (messaggio.daUtente) Alignment.CenterEnd else Alignment.CenterStart
+    ) {
+        Surface(
+            color = if (messaggio.daUtente) MaterialTheme.colorScheme.primary
+            else MaterialTheme.colorScheme.surfaceContainer,
+            contentColor = if (messaggio.daUtente) MaterialTheme.colorScheme.onPrimary
+            else MaterialTheme.colorScheme.onSurface,
+            // l'angolo meno arrotondato indica chi parla
+            shape = RoundedCornerShape(
+                topStart = 18.dp,
+                topEnd = 18.dp,
+                bottomEnd = if (messaggio.daUtente) 4.dp else 18.dp,
+                bottomStart = if (messaggio.daUtente) 18.dp else 4.dp
+            ),
+            modifier = Modifier.widthIn(max = 310.dp)
+        ) {
+            Text(
+                text = if (messaggio.testo.isEmpty()) "…" else messaggio.testo,
+                style = MaterialTheme.typography.bodyLarge,
+                modifier = Modifier.padding(horizontal = 14.dp, vertical = 10.dp)
+            )
+        }
+    }
+}

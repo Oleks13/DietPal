@@ -4,33 +4,39 @@ import android.content.Context
 import android.net.Uri
 import android.os.Bundle
 import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.annotation.DrawableRes
 import androidx.activity.result.PickVisualMediaRequest
 import androidx.activity.result.contract.ActivityResultContracts
 import java.io.File
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
+import androidx.compose.animation.Crossfade
+import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.consumeWindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Add
-import androidx.compose.material.icons.filled.DateRange
-import androidx.compose.material.icons.filled.Face
-import androidx.compose.material.icons.filled.Home
-import androidx.compose.material.icons.filled.Person
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
+import androidx.compose.material3.Card
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.NavigationBar
 import androidx.compose.material3.NavigationBarItem
+import androidx.compose.material3.NavigationBarItemDefaults
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
@@ -41,8 +47,9 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.example.dietpalmichele.dati.DietPalDatabase
 import com.example.dietpalmichele.dati.EsitoAnalisi
@@ -67,15 +74,18 @@ import kotlinx.coroutines.withContext
 import androidx.compose.runtime.DisposableEffect
 import com.example.dietpalmichele.schermate.StatoChat
 import androidx.compose.runtime.LaunchedEffect
-data class Sezione(val titolo: String, val icona: ImageVector)
+data class Sezione(val titolo: String, @DrawableRes val icona: Int)
 
 val sezioni = listOf(
-    Sezione("Diario", Icons.Filled.Home),
-    Sezione("Scanner", Icons.Filled.Add),
-    Sezione("AI Chat", Icons.Filled.Face),
-    Sezione("Calendario", Icons.Filled.DateRange),
-    Sezione("Profilo", Icons.Filled.Person)
+    Sezione("Diario", R.drawable.ic_diario),
+    Sezione("Scanner", R.drawable.ic_fotocamera),
+    Sezione("AI Chat", R.drawable.ic_chat),
+    Sezione("Calendario", R.drawable.ic_calendario),
+    Sezione("Profilo", R.drawable.ic_profilo)
 )
+
+// L'ordine delle sezioni nel menu, da sinistra a destra: lo Scanner (1) sta al centro
+val ordineMenu = listOf(0, 3, 1, 2, 4)
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -86,10 +96,16 @@ class MainActivity : ComponentActivity() {
                 var utenteEntrato by remember {
                     mutableStateOf(FirebaseAuth.getInstance().currentUser != null)
                 }
-                if (utenteEntrato) {
-                    DietPalApp(onEsci = { utenteEntrato = false })
-                } else {
-                    AccessoScreen(onAccessoRiuscito = { utenteEntrato = true })
+                // lo sfondo dell'app: serve anche alla schermata di accesso, chiara o scura
+                Surface(
+                    modifier = Modifier.fillMaxSize(),
+                    color = MaterialTheme.colorScheme.background
+                ) {
+                    if (utenteEntrato) {
+                        DietPalApp(onEsci = { utenteEntrato = false })
+                    } else {
+                        AccessoScreen(onAccessoRiuscito = { utenteEntrato = true })
+                    }
                 }
             }
         }
@@ -104,6 +120,8 @@ fun DietPalApp(onEsci: () -> Unit) {
     var erroreServer by remember { mutableStateOf<String?>(null) }
     var pastoRicerca by remember { mutableStateOf<String?>(null) }
     var giornoAperto by remember { mutableStateOf<String?>(null) }
+    // la sezione del menu verso cui si vuole uscire dal risultato di una foto
+    var uscitaVerso by remember { mutableStateOf<Int?>(null) }
     var meseCalendario by remember { mutableStateOf(java.time.YearMonth.now()) }
 
     val context = LocalContext.current
@@ -116,9 +134,14 @@ fun DietPalApp(onEsci: () -> Unit) {
 
     // manda una foto al server (vale per la fotocamera e per la galleria)
     fun analizza(file: File) {
+        // una foto alla volta: se ne sto già analizzando una, scarto la nuova
+        if (inAttesa) {
+            file.delete()
+            return
+        }
+        inAttesa = true
+        erroreServer = null
         scope.launch {
-            inAttesa = true
-            erroreServer = null
             val jpeg = withContext(Dispatchers.IO) { preparaFotoPerServer(file) }
             if (jpeg == null) {
                 erroreServer = "Non riesco a leggere la foto: riprova."
@@ -161,27 +184,77 @@ fun DietPalApp(onEsci: () -> Unit) {
         }
     }
 
+    // apre una sezione del menu e chiude quello che era aperto sopra
+    fun vaiA(indice: Int) {
+        selezionata = indice
+        risultato = null
+        pastoRicerca = null   // chiude anche la ricerca, se era aperta
+        giornoAperto = null
+    }
+
+    // prima di perdere il risultato di una foto chiede conferma
+    val destinazione = uscitaVerso
+    if (destinazione != null) {
+        AlertDialog(
+            onDismissRequest = { uscitaVerso = null },
+            title = { Text("Uscire senza salvare?") },
+            text = { Text("Il risultato di questa foto andrà perso.") },
+            confirmButton = {
+                TextButton(onClick = {
+                    uscitaVerso = null
+                    vaiA(destinazione)
+                }) { Text("Esci") }
+            },
+            dismissButton = {
+                TextButton(onClick = { uscitaVerso = null }) { Text("Resta") }
+            }
+        )
+    }
+
     Scaffold(
         modifier = Modifier.fillMaxSize(),
         bottomBar = {
             NavigationBar {
-                sezioni.forEachIndexed { indice, sezione ->
+                ordineMenu.forEach { indice ->
+                    val sezione = sezioni[indice]
+                    val eScanner = indice == 1
                     NavigationBarItem(
                         selected = selezionata == indice,
                         onClick = {
-                            selezionata = indice
-                            risultato = null
-                            pastoRicerca = null   // chiude anche la ricerca, se era aperta
-                            giornoAperto = null
+                            if (risultato != null) uscitaVerso = indice else vaiA(indice)
                         },
-                        icon = { Icon(sezione.icona, contentDescription = sezione.titolo) },
-                        label = { Text(sezione.titolo) }
+                        icon = {
+                            if (eScanner) {
+                                // lo Scanner è l'azione principale: un cerchio pieno, sempre in evidenza
+                                Box(
+                                    modifier = Modifier
+                                        .size(40.dp)
+                                        .background(MaterialTheme.colorScheme.primary, CircleShape),
+                                    contentAlignment = Alignment.Center
+                                ) {
+                                    Icon(
+                                        painterResource(sezione.icona),
+                                        contentDescription = null,
+                                        tint = MaterialTheme.colorScheme.onPrimary
+                                    )
+                                }
+                            } else {
+                                Icon(painterResource(sezione.icona), contentDescription = null)
+                            }
+                        },
+                        label = { Text(sezione.titolo, maxLines = 1) },
+                        colors = if (eScanner) {
+                            NavigationBarItemDefaults.colors(indicatorColor = Color.Transparent)
+                        } else {
+                            NavigationBarItemDefaults.colors()
+                        }
                     )
                 }
             }
         }
     ) { innerPadding ->
-        val modifier = Modifier.padding(innerPadding)
+        // consumeWindowInsets: quando si apre la tastiera lo spazio del menu non si conta due volte
+        val modifier = Modifier.padding(innerPadding).consumeWindowInsets(innerPadding)
         val risultatoCorrente = risultato
 
         val pastoCorrente = pastoRicerca
@@ -197,11 +270,8 @@ fun DietPalApp(onEsci: () -> Unit) {
             RisultatoScreen(
                 risultato = risultatoCorrente,
                 modifier = modifier,
-                // il tasto "indietro" riporta allo Scanner
-                onIndietro = {
-                    risultato = null
-                    selezionata = 1
-                },
+                // il tasto "indietro" riporta allo Scanner, dopo la conferma
+                onIndietro = { uscitaVerso = 1 },
                 onConferma = { voci ->
                     scope.launch { database.diarioDao().inserisci(voci) }
                     if (voci.any { cenaDopoMezzanotte(it.tipoPasto, it.ora) }) avvisaCenaDiIeri(context)
@@ -210,52 +280,34 @@ fun DietPalApp(onEsci: () -> Unit) {
                 }
             )
         } else {
-            when (selezionata) {
-                0 -> DiarioScreen(modifier, onAggiungi = { pastoRicerca = it })
-                1 -> Box(modifier = modifier) {
-                    ScannerScreen(
-                        modifier = Modifier.fillMaxSize(),
-                        onFotoScattata = { file -> analizza(file) }
-                    )
-                    Button(
-                        onClick = {
-                            galleria.launch(
-                                PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)
-                            )
-                        },
-                        modifier = Modifier.align(Alignment.TopCenter).padding(16.dp)
-                    ) {
-                        Text("Scegli dalla galleria")
-                    }
-                    if (inAttesa || erroreServer != null) {
-                        Box(
-                            modifier = Modifier
-                                .fillMaxSize()
-                                .background(Color.Black.copy(alpha = 0.6f))
-                                .clickable(enabled = true, onClick = {}),
-                            contentAlignment = Alignment.Center
-                        ) {
-                            Column(
-                                modifier = Modifier.padding(24.dp),
-                                horizontalAlignment = Alignment.CenterHorizontally
-                            ) {
-                                if (inAttesa) {
-                                    CircularProgressIndicator()
-                                    Spacer(Modifier.height(12.dp))
-                                    Text("Analizzo il piatto... può volerci qualche secondo", color = Color.White)
-                                } else {
-                                    Text(erroreServer ?: "", color = Color.White)
-                                    Spacer(Modifier.height(12.dp))
-                                    Button(onClick = { erroreServer = null }) { Text("OK") }
-                                }
+            // le schermate si danno il cambio con una breve dissolvenza
+            Crossfade(
+                targetState = Schermata(selezionata, giornoAperto),
+                animationSpec = tween(durationMillis = 200),
+                label = "schermate"
+            ) { (sezione, giorno) ->
+                when (sezione) {
+                    0 -> DiarioScreen(modifier, onAggiungi = { pastoRicerca = it })
+                    1 -> Box(modifier = modifier) {
+                        ScannerScreen(
+                            modifier = Modifier.fillMaxSize(),
+                            onFotoScattata = { file -> analizza(file) },
+                            onGalleria = {
+                                galleria.launch(
+                                    PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)
+                                )
                             }
+                        )
+                        if (inAttesa || erroreServer != null) {
+                            AvvisoAnalisi(
+                                inAttesa = inAttesa,
+                                errore = erroreServer ?: "",
+                                onChiudi = { erroreServer = null }
+                            )
                         }
                     }
-                }
-                2 -> AiChatScreen(statoChat, modifier)
-                3 -> {
-                    val giorno = giornoAperto
-                    if (giorno == null) {
+                    2 -> AiChatScreen(statoChat, modifier)
+                    3 -> if (giorno == null) {
                         CalendarioScreen(
                             modifier = modifier,
                             meseIniziale = meseCalendario,
@@ -272,11 +324,49 @@ fun DietPalApp(onEsci: () -> Unit) {
                             onIndietro = { giornoAperto = null }
                         )
                     }
+                    else -> {
+                        // la chat si riaprirà con i dati nuovi del profilo
+                        LaunchedEffect(Unit) { statoChat.chiudi() }
+                        ProfiloScreen(modifier, onEsci)
+                    }
                 }
-                else -> {
-                    // la chat si riaprirà con i dati nuovi del profilo
-                    LaunchedEffect(Unit) { statoChat.chiudi() }
-                    ProfiloScreen(modifier, onEsci)
+            }
+        }
+    }
+}
+
+// Quale schermata mostrare: la sezione del menu e, nel Calendario, il giorno aperto
+private data class Schermata(val sezione: Int, val giorno: String?)
+
+// Il riquadro sopra lo Scanner mentre si analizza la foto, o se qualcosa è andato storto
+@Composable
+private fun AvvisoAnalisi(inAttesa: Boolean, errore: String, onChiudi: () -> Unit) {
+    Box(
+        modifier = Modifier
+            .fillMaxSize()
+            .background(Color.Black.copy(alpha = 0.6f))
+            .clickable(enabled = true, onClick = {}),
+        contentAlignment = Alignment.Center
+    ) {
+        Card(modifier = Modifier.padding(32.dp)) {
+            Column(
+                modifier = Modifier.padding(24.dp),
+                horizontalAlignment = Alignment.CenterHorizontally
+            ) {
+                if (inAttesa) {
+                    CircularProgressIndicator()
+                    Spacer(Modifier.height(16.dp))
+                    Text("Analizzo il piatto…", style = MaterialTheme.typography.titleMedium)
+                    Spacer(Modifier.height(4.dp))
+                    Text("Può volerci qualche secondo", style = MaterialTheme.typography.bodyMedium)
+                } else {
+                    Text(
+                        errore,
+                        style = MaterialTheme.typography.bodyLarge,
+                        textAlign = TextAlign.Center
+                    )
+                    Spacer(Modifier.height(16.dp))
+                    Button(onClick = onChiudi) { Text("OK") }
                 }
             }
         }
