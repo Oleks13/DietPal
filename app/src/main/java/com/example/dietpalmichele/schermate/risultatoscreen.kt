@@ -1,10 +1,7 @@
 package com.example.dietpalmichele.schermate
 
+import androidx.activity.compose.BackHandler
 import com.example.dietpalmichele.dati.VoceDiario
-import java.text.SimpleDateFormat
-import java.util.Calendar
-import java.util.Date
-import java.util.Locale
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -16,6 +13,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.MaterialTheme
@@ -39,18 +37,24 @@ import com.example.dietpalmichele.dati.RisultatoRiconoscimento
 import com.example.dietpalmichele.dati.Valori
 import com.example.dietpalmichele.dati.Voce
 import com.example.dietpalmichele.dati.VoceBancaDati
+import com.example.dietpalmichele.dati.giornoDelPasto
+import com.example.dietpalmichele.dati.oraAdesso
+import com.example.dietpalmichele.dati.pastoDelleOre
 
 // valore della porzione = valore per 100 g x grammi / 100 (null conta come 0)
 private fun porzione(valore: Double?, fattore: Double): Double = (valore ?: 0.0) * fattore
 
-private fun intero(x: Double): String = "%.0f".format(x)
+// il valore della porzione da mostrare: "n.d." se la fonte non lo riporta (null)
+internal fun testoValore(valore: Double?, fattore: Double, decimali: Int, unita: String): String =
+    if (valore == null) "n.d." else "%.${decimali}f $unita".format(valore * fattore)
 
-private fun uno(x: Double): String = "%.1f".format(x)
+internal const val NOTA_ND = "n.d. = valore non disponibile. Nel diario viene contato come 0."
 
 @Composable
 fun RisultatoScreen(
     risultato: RisultatoRiconoscimento,
     modifier: Modifier = Modifier,
+    onIndietro: () -> Unit = {},
     onConferma: (List<VoceDiario>) -> Unit = {}
 ) {
     // gli alimenti del pasto: quelli riconosciuti dall'AI più quelli aggiunti a mano
@@ -75,6 +79,8 @@ fun RisultatoScreen(
 
     // true mentre è aperta la ricerca per aggiungere un alimento
     var cercando by remember(risultato) { mutableStateOf(false) }
+    // true mentre chiediamo se uscire senza salvare
+    var chiediUscita by remember(risultato) { mutableStateOf(false) }
     // ricorda a che punto della pagina eravamo
     val scorrimento = rememberScrollState()
 
@@ -114,22 +120,26 @@ fun RisultatoScreen(
         return opzioni[scelte[i]].per_100g
     }
 
-    fun totale(estrai: (Valori) -> Double?): Double =
-        presenti().sumOf { i ->
-            porzione(estrai(valoriScelti(i)), grammiDi(i) / 100.0)
-        }
+    // il totale del pasto da mostrare: se a qualche alimento manca il valore, lo diciamo
+    fun totale(decimali: Int, unita: String, estrai: (Valori) -> Double?): String {
+        val noti = presenti().filter { estrai(valoriScelti(it)) != null }
+        if (noti.isEmpty()) return "n.d."
+        val somma = noti.sumOf { i -> porzione(estrai(valoriScelti(i)), grammiDi(i) / 100.0) }
+        val nota = if (noti.size < presenti().size) " (incompleto)" else ""
+        return testoValore(somma, 1.0, decimali, unita) + nota
+    }
+
+    // true se ad almeno un alimento del pasto manca uno dei 7 valori
+    fun mancanoValori(): Boolean = presenti().any { i ->
+        val v = valoriScelti(i)
+        listOf(v.kcal, v.proteine, v.carboidrati, v.grassi, v.fibre, v.zuccheri, v.sodio_mg)
+            .any { it == null }
+    }
 
     fun creaVoci(): List<VoceDiario> {
-        val adesso = Date()
-        val data = SimpleDateFormat("yyyy-MM-dd", Locale.US).format(adesso)
-        val ora = SimpleDateFormat("HH:mm", Locale.US).format(adesso)
-        val oraDelGiorno = Calendar.getInstance().get(Calendar.HOUR_OF_DAY)
-        val tipo = when {
-            oraDelGiorno < 11 -> "colazione"
-            oraDelGiorno < 16 -> "pranzo"
-            oraDelGiorno < 18 -> "spuntino"
-            else -> "cena"
-        }
+        val ora = oraAdesso()
+        val tipo = pastoDelleOre(ora.take(2).toInt())
+        val data = giornoDelPasto(tipo, ora)
         return presenti().map { i ->
             val voce = alimenti[i]
             val scelta = (listOf(voce.alimento) + voce.alternative)[scelte[i]]
@@ -162,6 +172,25 @@ fun RisultatoScreen(
             onScelto = { scelta, grammi -> aggiungi(scelta, grammi) }
         )
         return
+    }
+
+    // il tasto "indietro" del telefono: prima di perdere l'analisi chiede conferma
+    BackHandler { chiediUscita = true }
+    if (chiediUscita) {
+        AlertDialog(
+            onDismissRequest = { chiediUscita = false },
+            title = { Text("Uscire senza salvare?") },
+            text = { Text("Il risultato di questa foto andrà perso.") },
+            confirmButton = {
+                TextButton(onClick = {
+                    chiediUscita = false
+                    onIndietro()
+                }) { Text("Esci") }
+            },
+            dismissButton = {
+                TextButton(onClick = { chiediUscita = false }) { Text("Resta") }
+            }
+        )
     }
 
     Column(
@@ -247,10 +276,10 @@ fun RisultatoScreen(
                             )
                             Spacer(Modifier.height(8.dp))
                             Text(
-                                "${intero(porzione(valori.kcal, fattore))} kcal | " +
-                                        "P ${uno(porzione(valori.proteine, fattore))} g | " +
-                                        "C ${uno(porzione(valori.carboidrati, fattore))} g | " +
-                                        "G ${uno(porzione(valori.grassi, fattore))} g"
+                                "${testoValore(valori.kcal, fattore, 0, "kcal")} | " +
+                                        "P ${testoValore(valori.proteine, fattore, 1, "g")} | " +
+                                        "C ${testoValore(valori.carboidrati, fattore, 1, "g")} | " +
+                                        "G ${testoValore(valori.grassi, fattore, 1, "g")}"
                             )
                         }
                     }
@@ -275,13 +304,21 @@ fun RisultatoScreen(
                     style = MaterialTheme.typography.titleMedium,
                     fontWeight = FontWeight.Bold
                 )
-                Text("Calorie: ${intero(totale { it.kcal })} kcal")
-                Text("Proteine: ${uno(totale { it.proteine })} g")
-                Text("Carboidrati: ${uno(totale { it.carboidrati })} g")
-                Text("Grassi: ${uno(totale { it.grassi })} g")
-                Text("Fibre: ${uno(totale { it.fibre })} g")
-                Text("Zuccheri: ${uno(totale { it.zuccheri })} g")
-                Text("Sodio: ${intero(totale { it.sodio_mg })} mg")
+                Text("Calorie: ${totale(0, "kcal") { it.kcal }}")
+                Text("Proteine: ${totale(1, "g") { it.proteine }}")
+                Text("Carboidrati: ${totale(1, "g") { it.carboidrati }}")
+                Text("Grassi: ${totale(1, "g") { it.grassi }}")
+                Text("Fibre: ${totale(1, "g") { it.fibre }}")
+                Text("Zuccheri: ${totale(1, "g") { it.zuccheri }}")
+                Text("Sodio: ${totale(0, "mg") { it.sodio_mg }}")
+                if (mancanoValori()) {
+                    Spacer(Modifier.height(4.dp))
+                    Text(
+                        "Ad alcuni alimenti manca qualche valore, quindi i totali " +
+                                "possono essere incompleti. " + NOTA_ND,
+                        style = MaterialTheme.typography.bodySmall
+                    )
+                }
 
                 messaggioErrore?.let {
                     Spacer(Modifier.height(8.dp))

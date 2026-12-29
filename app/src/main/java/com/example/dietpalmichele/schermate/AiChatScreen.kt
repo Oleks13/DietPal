@@ -36,6 +36,8 @@ import androidx.compose.ui.unit.dp
 import com.example.dietpalmichele.dati.AperturaChatRichiesta
 import com.example.dietpalmichele.dati.EsitoApertura
 import com.example.dietpalmichele.dati.EventoChat
+import com.example.dietpalmichele.dati.PastoChat
+import com.example.dietpalmichele.dati.ProfiloChat
 import com.example.dietpalmichele.dati.Server
 import com.example.dietpalmichele.dati.caricaDatiChat
 import kotlinx.coroutines.CoroutineScope
@@ -59,10 +61,26 @@ class StatoChat(
     var errore by mutableStateOf<String?>(null)
         private set
 
-    // Apre la chat se non è già aperta (il saluto parte solo la prima volta)
+    // profilo e diario mandati all'apertura: servono per capire se nel frattempo sono cambiati
+    private var datiInviati: Pair<ProfiloChat?, List<PastoChat>>? = null
+
+    // Apre la chat se non è già aperta (il saluto parte solo la prima volta).
+    // Se è già aperta ma il diario è cambiato, la riapre con i dati nuovi.
     fun avvia() {
-        if (idChat != null || inApertura) return
-        apri(saluto = messaggi.isEmpty())
+        if (inApertura) return
+        if (idChat == null) {
+            apri(saluto = messaggi.isEmpty())
+            return
+        }
+        if (inRisposta) return
+        scope.launch {
+            val attuali = caricaDatiChat(context)
+            // ricontrollo: mentre leggevo il diario la chat può essere cambiata
+            if (attuali != datiInviati && idChat != null && !inApertura && !inRisposta) {
+                chiudi()
+                apri(saluto = false)
+            }
+        }
     }
 
     fun invia(testo: String) {
@@ -82,10 +100,12 @@ class StatoChat(
         errore = null
         scope.launch {
             try {
-                val (profilo, diario) = caricaDatiChat(context)
+                val dati = caricaDatiChat(context)
+                val (profilo, diario) = dati
                 when (val esito = Server.apriChat(AperturaChatRichiesta(profilo, diario, saluto))) {
                     is EsitoApertura.Ok -> {
                         idChat = esito.idChat
+                        datiInviati = dati
                         esito.messaggioIniziale?.let {
                             messaggi.add(MessaggioChat(daUtente = false, testo = it))
                         }
@@ -145,7 +165,8 @@ fun AiChatScreen(stato: StatoChat, modifier: Modifier = Modifier) {
     var testo by remember { mutableStateOf("") }
     val lista = rememberLazyListState()
 
-    LaunchedEffect(Unit) { stato.avvia() }
+    // all'ingresso e alla fine di ogni risposta controlla che la chat abbia i dati aggiornati
+    LaunchedEffect(stato.inRisposta) { stato.avvia() }
 
     // scorre in fondo a ogni nuovo messaggio o pezzo di risposta
     LaunchedEffect(stato.messaggi.size, stato.messaggi.lastOrNull()?.testo?.length) {

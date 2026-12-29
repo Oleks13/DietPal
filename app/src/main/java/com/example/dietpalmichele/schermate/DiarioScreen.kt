@@ -97,6 +97,7 @@ fun DiarioScreen(
                         Spacer(Modifier.height(12.dp))
                         Text(
                             "Il diario resta salvato sul tuo telefono. Per riconoscere un piatto " +
+                                    "inviamo la foto al nostro server, e quando cerchi un alimento " +
                                     "inviamo le parole che scrivi. Se usi la chat inviamo anche il " +
                                     "diario degli ultimi 7 giorni, il tuo obiettivo, i valori " +
                                     "giornalieri indicativi e, se le hai scritte, allergie, " +

@@ -48,6 +48,8 @@ import com.example.dietpalmichele.dati.DietPalDatabase
 import com.example.dietpalmichele.dati.EsitoAnalisi
 import com.example.dietpalmichele.dati.RisultatoRiconoscimento
 import com.example.dietpalmichele.dati.Server
+import com.example.dietpalmichele.dati.avvisaCenaDiIeri
+import com.example.dietpalmichele.dati.cenaDopoMezzanotte
 import com.example.dietpalmichele.dati.preparaFotoPerServer
 import com.example.dietpalmichele.schermate.AccessoScreen
 import com.example.dietpalmichele.schermate.AiChatScreen
@@ -169,6 +171,7 @@ fun DietPalApp(onEsci: () -> Unit) {
                         onClick = {
                             selezionata = indice
                             risultato = null
+                            pastoRicerca = null   // chiude anche la ricerca, se era aperta
                             giornoAperto = null
                         },
                         icon = { Icon(sezione.icona, contentDescription = sezione.titolo) },
@@ -194,8 +197,14 @@ fun DietPalApp(onEsci: () -> Unit) {
             RisultatoScreen(
                 risultato = risultatoCorrente,
                 modifier = modifier,
+                // il tasto "indietro" riporta allo Scanner
+                onIndietro = {
+                    risultato = null
+                    selezionata = 1
+                },
                 onConferma = { voci ->
                     scope.launch { database.diarioDao().inserisci(voci) }
+                    if (voci.any { cenaDopoMezzanotte(it.tipoPasto, it.ora) }) avvisaCenaDiIeri(context)
                     risultato = null
                     selezionata = 0
                 }

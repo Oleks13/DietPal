@@ -35,14 +35,19 @@ fun profiloPerChat(p: ProfiloUtente): ProfiloChat {
     )
 }
 
-// Raggruppa le voci per giorno e tipo di pasto, come si aspetta il server
+// Raggruppa le voci per giorno e tipo di pasto, come si aspetta il server.
+// Gli spuntini in ore diverse (es. alle 10 e alle 17) restano separati, ognuno con il suo orario.
 fun diarioPerChat(voci: List<VoceDiario>): List<PastoChat> =
-    voci.groupBy { it.data to it.tipoPasto }
+    voci.groupBy { Triple(it.data, it.tipoPasto, if (it.tipoPasto == "spuntino") it.ora.take(2) else "") }
         .map { (chiave, gruppo) ->
+            // l'orario del pasto è il primo; le ore dopo mezzanotte vengono dopo le 23
+            val ora = gruppo.map { it.ora }
+                .minBy { if (cenaDopoMezzanotte(chiave.second, it)) "24$it" else it }
             PastoChat(
                 data = chiave.first,
-                ora = gruppo.first().ora,
-                tipo = chiave.second,
+                ora = ora,
+                // lo scrivo nel tipo, altrimenti sembrerebbe un pasto fatto prima della colazione
+                tipo = if (cenaDopoMezzanotte(chiave.second, ora)) "cena (dopo mezzanotte)" else chiave.second,
                 voci = gruppo.map {
                     VoceChat(
                         nome = it.nome,

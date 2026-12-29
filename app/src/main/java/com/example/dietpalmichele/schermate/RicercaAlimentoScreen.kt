@@ -1,5 +1,6 @@
 package com.example.dietpalmichele.schermate
 
+import android.app.TimePickerDialog
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Column
@@ -14,6 +15,7 @@ import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -34,10 +36,15 @@ import com.example.dietpalmichele.dati.EsitoRicerca
 import com.example.dietpalmichele.dati.Server
 import com.example.dietpalmichele.dati.VoceBancaDati
 import com.example.dietpalmichele.dati.VoceDiario
+import com.example.dietpalmichele.dati.avvisaCenaDiIeri
+import com.example.dietpalmichele.dati.giornoDelPasto
+import com.example.dietpalmichele.dati.oraAdesso
+import com.example.dietpalmichele.dati.orarioPredefinito
+import com.example.dietpalmichele.dati.pastoDelleOre
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
-import java.text.SimpleDateFormat
-import java.util.Date
+import java.time.LocalDate
+import java.time.LocalTime
 import java.util.Locale
 
 @Composable
@@ -61,6 +68,14 @@ fun RicercaAlimentoScreen(
     var scelto by remember { mutableStateOf<VoceBancaDati?>(null) }
     var grammiTesto by remember { mutableStateOf("100") }
     var erroreGrammi by remember { mutableStateOf<String?>(null) }
+
+    // Chiedo l'orario solo se adesso non è l'ora di quel pasto, o se il giorno è un altro
+    val chiediOrario = remember(scelto) {
+        val giornoGiusto = giorno == LocalDate.now().toString() ||
+                giorno == giornoDelPasto(tipoPasto, oraAdesso())
+        onScelto == null && (!giornoGiusto || pastoDelleOre(LocalTime.now().hour) != tipoPasto)
+    }
+    var orario by remember(scelto) { mutableStateOf(orarioPredefinito(tipoPasto)) }
 
     // Il tasto "indietro" del telefono: dal dettaglio torna alla lista, dalla lista esce
     BackHandler {
@@ -141,7 +156,10 @@ fun RicercaAlimentoScreen(
                         ) {
                             Column(modifier = Modifier.padding(12.dp)) {
                                 Text(opzione.nome, fontWeight = FontWeight.Bold)
-                                Text("${"%.0f".format(opzione.per_100g.kcal ?: 0.0)} kcal ogni 100 g")
+                                Text(
+                                    if (opzione.per_100g.kcal == null) "Calorie non disponibili"
+                                    else "${testoValore(opzione.per_100g.kcal, 1.0, 0, "kcal")} ogni 100 g"
+                                )
                             }
                         }
                     }
@@ -168,13 +186,32 @@ fun RicercaAlimentoScreen(
                 singleLine = true
             )
             erroreGrammi?.let { Text(it, color = MaterialTheme.colorScheme.error) }
+            if (chiediOrario) {
+                Spacer(Modifier.height(8.dp))
+                Text("A che ora l'hai mangiato?")
+                OutlinedButton(onClick = {
+                    // apre l'orologio di Android, in formato 24 ore
+                    TimePickerDialog(
+                        context,
+                        { _, ore, minuti -> orario = "%02d:%02d".format(Locale.US, ore, minuti) },
+                        orario.take(2).toInt(),
+                        orario.takeLast(2).toInt(),
+                        true
+                    ).show()
+                }) {
+                    Text("$orario (tocca per cambiare)")
+                }
+            }
             Spacer(Modifier.height(8.dp))
             Text(
-                "${"%.0f".format((v.kcal ?: 0.0) * f)} kcal | " +
-                        "P ${"%.1f".format((v.proteine ?: 0.0) * f)} g | " +
-                        "C ${"%.1f".format((v.carboidrati ?: 0.0) * f)} g | " +
-                        "G ${"%.1f".format((v.grassi ?: 0.0) * f)} g"
+                "${testoValore(v.kcal, f, 0, "kcal")} | " +
+                        "P ${testoValore(v.proteine, f, 1, "g")} | " +
+                        "C ${testoValore(v.carboidrati, f, 1, "g")} | " +
+                        "G ${testoValore(v.grassi, f, 1, "g")}"
             )
+            if (listOf(v.kcal, v.proteine, v.carboidrati, v.grassi).any { it == null }) {
+                Text(NOTA_ND, style = MaterialTheme.typography.bodySmall)
+            }
             Spacer(Modifier.height(16.dp))
             AvvisoMedico()
             Spacer(Modifier.height(12.dp))
@@ -184,10 +221,13 @@ fun RicercaAlimentoScreen(
                 } else if (onScelto != null) {
                     onScelto(voce, g)
                 } else {
-                    val adesso = Date()
+                    val ora = if (chiediOrario) orario else oraAdesso()
+                    // dal diario di oggi, la cena dopo mezzanotte va nel giorno prima
+                    val data = if (giorno == LocalDate.now().toString()) giornoDelPasto(tipoPasto, ora)
+                    else giorno
                     val nuova = VoceDiario(
-                        data = giorno,
-                        ora = SimpleDateFormat("HH:mm", Locale.US).format(adesso),
+                        data = data,
+                        ora = ora,
                         tipoPasto = tipoPasto,
                         nome = voce.nome,
                         grammi = g,
@@ -203,6 +243,7 @@ fun RicercaAlimentoScreen(
                     )
                     scope.launch {
                         dao.inserisci(listOf(nuova))
+                        if (data != giorno) avvisaCenaDiIeri(context)
                         onSalvato()
                     }
                 }
