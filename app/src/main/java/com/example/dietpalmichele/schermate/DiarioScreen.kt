@@ -122,7 +122,7 @@ fun DiarioScreen(
             val resto = fabbisogno - assunte
             Text(
                 if (resto > 0) {
-                    (if (eOggi) "Restano circa " else "Mancavano circa ") +
+                    (if (eOggi) "Restano " else "Mancavano ") +
                             "${"%.0f".format(resto)} kcal"
                 } else {
                     "Fabbisogno giornaliero raggiunto"
