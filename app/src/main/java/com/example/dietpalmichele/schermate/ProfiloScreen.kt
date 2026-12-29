@@ -1,9 +1,3 @@
-/*
-   COSA FA QUESTO FILE
-   Disegna il Profilo: i dati dell'utente, l'obiettivo, le allergie, i promemoria e l'uscita.
-   I calcoli delle calorie NON sono qui: sono in dati/Profilo.kt.
-   Le parole di Kotlin sono spiegate all'inizio di MainActivity.kt.
-*/
 package com.example.dietpalmichele.schermate
 
 import android.Manifest
@@ -64,11 +58,9 @@ import com.example.dietpalmichele.dati.promemoriaAttivi
 import com.example.dietpalmichele.dati.salvaProfilo
 import com.google.firebase.auth.FirebaseAuth
 
-// Una risposta possibile: il valore salvato, il nome breve che si vede e la spiegazione
+// Una risposta possibile: il valore salvato, il nome breve e la spiegazione
 private data class Opzione(val valore: String, val nome: String, val spiegazione: String = "")
 
-// Le risposte tra cui scegliere. I nomi e le spiegazioni si possono cambiare; la prima
-// parola (es. "sedentaria") no, perché la usano i calcoli e i profili già salvati.
 private val opzioniSesso = listOf(
     Opzione("M", "Maschio"),
     Opzione("F", "Femmina")
@@ -91,15 +83,13 @@ private val opzioniObiettivo = listOf(
 private fun testoNumero(valore: Double): String =
     (Math.round(valore * 100) / 100.0).toString().removeSuffix(".0").replace('.', ',')
 
+// La schermata del profilo
 @Composable
 fun ProfiloScreen(modifier: Modifier = Modifier, onEsci: () -> Unit = {}) {
     val context = LocalContext.current
     val tastiera = LocalFocusManager.current
-    // il profilo già salvato; null se non è mai stato compilato
     val salvato = remember { leggiProfilo(context) }
 
-    // quello che è scritto nei campi. Si parte dal profilo salvato; se manca,
-    // da un campo vuoto o da una scelta già pronta
     var eta by remember { mutableStateOf(salvato?.eta?.toString() ?: "") }
     var sesso by remember { mutableStateOf(salvato?.sesso ?: "M") }
     var peso by remember { mutableStateOf(salvato?.let { testoNumero(it.pesoKg) } ?: "") }
@@ -113,13 +103,11 @@ fun ProfiloScreen(modifier: Modifier = Modifier, onEsci: () -> Unit = {}) {
         mutableStateOf(salvato?.let { fabbisognoGiornaliero(it) })
     }
 
-    // confronto quello che c'è scritto ora con l'ultimo salvataggio:
-    // il pulsante "Salva" compare solo se c'è qualcosa da salvare
+    // servono per mostrare "Salva" solo se c'è qualcosa da salvare
     val attuali = listOf(eta, sesso, peso, altezza, attivita, obiettivo, allergie, preferenze)
     var salvati by remember { mutableStateOf(if (salvato == null) null else attuali) }
 
-    // Controlla i dati e, se vanno bene, li salva.
-    // toIntOrNull trasforma il testo in numero, oppure in null se non è un numero.
+    // Controlla i dati e salva il profilo
     fun salva() {
         val e = eta.trim().toIntOrNull()
         val p = peso.trim().replace(',', '.').toDoubleOrNull()
@@ -154,7 +142,7 @@ fun ProfiloScreen(modifier: Modifier = Modifier, onEsci: () -> Unit = {}) {
         ) {
             Intestazione("Profilo")
 
-            // il risultato sta in alto, perché è il motivo per cui si compila il profilo
+            // le calorie consigliate
             Riquadro {
                 Column(modifier = Modifier.padding(16.dp)) {
                     val kcal = fabbisogno
@@ -208,7 +196,7 @@ fun ProfiloScreen(modifier: Modifier = Modifier, onEsci: () -> Unit = {}) {
                 TestoSecondario("Separa le voci con una virgola. Servono per i consigli della chat.")
             }
 
-            // da qui in giù non serve "Salva": le scelte valgono subito
+            // da qui in giù le scelte valgono subito, senza "Salva"
             Text(
                 "Impostazioni",
                 style = MaterialTheme.typography.titleLarge,
@@ -239,7 +227,6 @@ fun ProfiloScreen(modifier: Modifier = Modifier, onEsci: () -> Unit = {}) {
             }
         }
 
-        // la barra "Salva" compare solo se è cambiato qualcosa
         AnimatedVisibility(visible = attuali != salvati) {
             BarraInBasso {
                 errore?.let {
@@ -267,7 +254,7 @@ private fun RiquadroConTitolo(titolo: String, contenuto: @Composable ColumnScope
     }
 }
 
-// Un campo stretto per un numero, con il nome sopra
+// Un campo per un numero, con il nome sopra
 @Composable
 private fun CampoNumero(
     nome: String,
@@ -294,7 +281,7 @@ private fun CampoNumero(
     }
 }
 
-// Poche risposte affiancate: se ne sceglie una, e sotto compare la sua spiegazione
+// Più risposte affiancate: se ne sceglie una
 @Composable
 private fun Scelta(opzioni: List<Opzione>, selezionato: String, onScelta: (String) -> Unit) {
     Row(
@@ -343,13 +330,11 @@ private fun Scelta(opzioni: List<Opzione>, selezionato: String, onScelta: (Strin
     }
 }
 
-// L'interruttore dei promemoria. Gli orari veri sono in dati/Promemoria.kt:
-// se si cambiano lì, va corretta anche la frase qui sotto.
+// L'interruttore per accendere e spegnere i promemoria
 @Composable
 private fun InterruttorePromemoria() {
     val context = LocalContext.current
     var attivi by remember { mutableStateOf(promemoriaAttivi(context)) }
-    // true se l'utente non ha dato il permesso per le notifiche
     var negato by remember { mutableStateOf(false) }
 
     fun accendi() {
@@ -376,8 +361,6 @@ private fun InterruttorePromemoria() {
         Switch(
             checked = attivi,
             onCheckedChange = { acceso ->
-                // Tre casi: 1) si spegne, 2) si accende ma manca il permesso (richiesto da Android 13,
-                // numero interno 33), 3) si accende e basta
                 if (!acceso) {
                     disattivaPromemoria(context)
                     attivi = false

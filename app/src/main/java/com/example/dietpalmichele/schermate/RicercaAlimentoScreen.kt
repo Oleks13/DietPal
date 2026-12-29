@@ -1,13 +1,3 @@
-/*
-   COSA FA QUESTO FILE
-   Permette di aggiungere un alimento a mano. Ha due viste:
-      1. la ricerca: si scrive il nome e compaiono fino a 10 risultati
-      2. il dettaglio: si scelgono i grammi e, se serve, l'orario
-
-   Si apre da due punti: dal "+" del Diario (salva subito nel diario) e dal
-   risultato di una foto (aggiunge l'alimento a quel pasto).
-   Le parole di Kotlin sono spiegate all'inizio di MainActivity.kt.
-*/
 package com.example.dietpalmichele.schermate
 
 import androidx.activity.compose.BackHandler
@@ -73,7 +63,7 @@ import kotlinx.coroutines.launch
 import java.time.LocalDate
 import java.time.LocalTime
 
-// La schermata. "tipoPasto" e "giorno" dicono dove salvare l'alimento.
+// La schermata per cercare un alimento e aggiungerlo a mano
 @Composable
 fun RicercaAlimentoScreen(
     onIndietro: () -> Unit,
@@ -81,15 +71,13 @@ fun RicercaAlimentoScreen(
     tipoPasto: String = "",
     giorno: String = "",
     onSalvato: () -> Unit = {},
-    // c'è solo quando si arriva dal risultato di una foto:
-    // in quel caso l'alimento viene restituito e non salvato
+    // se c'è, l'alimento viene restituito al risultato della foto invece di essere salvato
     onScelto: ((VoceBancaDati, Double) -> Unit)? = null
 ) {
     val context = LocalContext.current
     val dao = remember { DietPalDatabase.ottieni(context).diarioDao() }
     val scope = rememberCoroutineScope()
 
-    // il testo cercato, i risultati trovati e l'alimento scelto (null = nessuno)
     var testo by remember { mutableStateOf("") }
     var inCaricamento by remember { mutableStateOf(false) }
     var errore by remember { mutableStateOf<String?>(null) }
@@ -97,28 +85,26 @@ fun RicercaAlimentoScreen(
     var scelto by remember { mutableStateOf<VoceBancaDati?>(null) }
     var grammiTesto by remember { mutableStateOf("100") }
     var erroreGrammi by remember { mutableStateOf<String?>(null) }
-    // true dopo il tocco su "Aggiungi": evita di salvare due volte lo stesso alimento
+    // evita di salvare due volte lo stesso alimento
     var inSalvataggio by remember { mutableStateOf(false) }
 
-    // true se bisogna chiedere l'orario: succede quando adesso non è l'ora di quel pasto,
-    // oppure quando si aggiunge a un altro giorno
+    // chiedo l'orario solo fuori dall'ora di quel pasto, o per un altro giorno
     val chiediOrario = remember(scelto) {
         val giornoGiusto = giorno == LocalDate.now().toString() ||
                 giorno == giornoDelPasto(tipoPasto, oraAdesso())
         onScelto == null && (!giornoGiusto || pastoDelleOre(LocalTime.now().hour) != tipoPasto)
     }
     var orario by remember(scelto) { mutableStateOf(orarioPredefinito(tipoPasto)) }
-    // le cifre scritte nel campo, senza i due punti: "13:15" qui è "1315"
+    // le cifre scritte nel campo, senza i due punti
     var cifreOrario by remember(scelto) { mutableStateOf(orarioPredefinito(tipoPasto).replace(":", "")) }
     var erroreOrario by remember(scelto) { mutableStateOf<String?>(null) }
 
-    // Il tasto "indietro" del telefono: dal dettaglio torna alla ricerca, dalla ricerca esce
+    // il tasto "indietro" del telefono
     BackHandler {
         if (scelto != null) scelto = null else onIndietro()
     }
 
-    // Cerca da solo mentre si scrive. A ogni lettera ricomincia da capo e aspetta
-    // mezzo secondo (delay 500): così fa una ricerca sola, quando si smette di scrivere
+    // cerca mezzo secondo dopo che l'utente smette di scrivere
     LaunchedEffect(testo) {
         val pulito = testo.trim()
         if (pulito.length < 2) {
@@ -142,16 +128,14 @@ fun RicercaAlimentoScreen(
 
     val voce = scelto
 
-    // Il tocco sul pulsante in basso: controlla peso e orario, poi salva l'alimento
-    // oppure lo restituisce al risultato della foto
+    // Controlla peso e orario, poi salva l'alimento o lo restituisce
     fun conferma(voce: VoceBancaDati, g: Double) {
         if (inSalvataggio) return
         if (g <= 0.0 || g > 5000.0) {
             erroreGrammi = "Inserisci un peso tra 1 e 5000 grammi."
             return
         }
-        // da una a tre cifre vuol dire che l'orario è scritto a metà.
-        // Se il campo è vuoto va bene: resta l'orario mostrato
+        // orario scritto a metà
         if (chiediOrario && cifreOrario.length in 1..3) {
             erroreOrario = "Completa l'orario, per esempio 13:15."
             return
@@ -161,12 +145,10 @@ fun RicercaAlimentoScreen(
             return
         }
         inSalvataggio = true
-        // i valori sono riferiti a 100 g: li moltiplico per grammi / 100.
-        // "?: 0.0" vuol dire che un valore mancante viene salvato come 0
         val v = voce.per_100g
         val f = g / 100.0
         val ora = if (chiediOrario) orario else oraAdesso()
-        // se sto usando il diario di oggi, la cena dopo mezzanotte va nel giorno prima
+        // la cena dopo mezzanotte va nel giorno prima
         val data = if (giorno == LocalDate.now().toString()) giornoDelPasto(tipoPasto, ora)
         else giorno
         val nuova = VoceDiario(
@@ -192,7 +174,6 @@ fun RicercaAlimentoScreen(
         }
     }
 
-    // il peso scritto, trasformato in numero (0 se non è un numero)
     val g = grammiTesto.replace(',', '.').toDoubleOrNull() ?: 0.0
 
     Column(modifier = modifier.fillMaxSize().imePadding()) {
@@ -211,7 +192,7 @@ fun RicercaAlimentoScreen(
             )
 
             if (voce == null) {
-                // ----- Vista 1: la ricerca -----
+                // ----- Vista 1: ricerca -----
                 OutlinedTextField(
                     value = testo,
                     onValueChange = { testo = it },
@@ -244,7 +225,7 @@ fun RicercaAlimentoScreen(
                     TestoSecondario("Scrivi almeno 2 lettere per cercare.")
                 }
             } else {
-                // ----- Vista 2: il dettaglio, con grammi e orario -----
+                // ----- Vista 2: scelta dei grammi -----
                 val f = g / 100.0
                 val v = voce.per_100g
 
@@ -286,7 +267,6 @@ fun RicercaAlimentoScreen(
                     }
                 }
 
-                // il riquadro dell'orario compare solo quando serve
                 if (chiediOrario) {
                     Riquadro {
                         Row(
@@ -312,7 +292,6 @@ fun RicercaAlimentoScreen(
                                 onCifre = {
                                     cifreOrario = it
                                     erroreOrario = null
-                                    // con quattro cifre l'orario è completo: "1315" diventa "13:15"
                                     if (it.length == 4) orario = it.take(2) + ":" + it.drop(2)
                                 }
                             )
@@ -323,7 +302,6 @@ fun RicercaAlimentoScreen(
             }
         }
 
-        // il pulsante resta sempre visibile in basso
         if (voce != null) {
             BarraInBasso {
                 (erroreGrammi ?: erroreOrario)?.let {
@@ -340,7 +318,7 @@ fun RicercaAlimentoScreen(
     }
 }
 
-// Un risultato della ricerca: si tocca per sceglierlo
+// Un risultato della ricerca
 @Composable
 private fun RiquadroTrovato(opzione: VoceBancaDati, onClick: () -> Unit) {
     Riquadro(modifier = Modifier.clip(MaterialTheme.shapes.medium).clickable(onClick = onClick)) {
@@ -354,9 +332,7 @@ private fun RiquadroTrovato(opzione: VoceBancaDati, onClick: () -> Unit) {
     }
 }
 
-// Controlla ogni cifra scritta e accetta solo orari possibili:
-// ore fino a 23 e minuti fino a 59. Se la cifra non va bene, restano quelle di prima.
-// Se la prima cifra è da 3 a 9 aggiunge lo zero davanti: "815" diventa 08:15
+// Accetta solo cifre che formano un orario possibile ("815" diventa 08:15)
 private fun cifreValide(nuove: String, vecchie: String): String {
     var cifre = nuove.filter { it in '0'..'9' }
     if (cifre.length == 1 && cifre[0] > '2') cifre = "0$cifre"
@@ -366,9 +342,7 @@ private fun cifreValide(nuove: String, vecchie: String): String {
     return if (possibile) cifre else vecchie
 }
 
-// Mostra i due punti tra ore e minuti, senza doverli scrivere.
-// Le due funzioni all'interno servono a tenere il cursore al posto giusto,
-// perché sullo schermo c'è un carattere in più rispetto alle cifre scritte
+// Mostra i due punti tra ore e minuti
 private object DuePunti : VisualTransformation {
     override fun filter(text: AnnotatedString): TransformedText {
         if (text.length < 2) return TransformedText(text, OffsetMapping.Identity)
@@ -380,8 +354,8 @@ private object DuePunti : VisualTransformation {
     }
 }
 
-// Il campo dell'orario, con il tastierino numerico. Al tocco si svuota, così si scrive subito;
-// se non si scrive niente resta l'orario di prima. Alla quarta cifra la tastiera si chiude
+// Il campo per scrivere l'orario: al tocco si svuota,
+// e se non si scrive niente resta l'orario di prima
 @Composable
 private fun CampoOrario(
     cifre: String,
@@ -418,8 +392,6 @@ private fun CampoOrario(
         modifier = Modifier
             .width(116.dp)
             .semantics { contentDescription = "Orario" }
-            // "isFocused" è true mentre si sta scrivendo nel campo:
-            // all'inizio lo svuoto, alla fine rimetto l'orario se non è stato scritto niente
             .onFocusChanged {
                 if (it.isFocused && !attivo) onCifre("")
                 if (!it.isFocused && attivo && cifre.isEmpty()) onCifre(orario.replace(":", ""))

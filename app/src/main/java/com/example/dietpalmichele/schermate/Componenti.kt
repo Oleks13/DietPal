@@ -1,11 +1,3 @@
-/*
-   COSA FA QUESTO FILE
-   Contiene i "mattoncini" usati da più schermate: titolo, riquadro, pulsante...
-   Cambiandone uno qui, cambia in tutta l'app.
-
-   "internal" vuol dire che si possono usare in tutta l'app.
-   Le altre parole di Kotlin sono spiegate all'inizio di MainActivity.kt.
-*/
 package com.example.dietpalmichele.schermate
 
 import androidx.compose.foundation.layout.Arrangement
@@ -34,12 +26,12 @@ import androidx.compose.ui.unit.dp
 import com.example.dietpalmichele.R
 import java.util.Locale
 
+// I pezzi usati da più schermate: cambiandoli qui cambiano in tutta l'app
 
-// Scrive un numero senza decimali e con il punto delle migliaia: 1250.4 diventa "1.250"
+// Un numero senza decimali e con il punto delle migliaia, es. "1.250"
 internal fun intero(valore: Double): String = "%,.0f".format(Locale.ITALIAN, valore)
 
-// Il titolo in cima alla schermata, con la freccia "indietro" quando serve.
-// "azione" è lo spazio a destra del titolo
+// Il titolo in cima alla schermata, con la freccia "indietro" quando serve
 @Composable
 internal fun Intestazione(
     titolo: String,
@@ -52,7 +44,7 @@ internal fun Intestazione(
         verticalAlignment = Alignment.CenterVertically
     ) {
         if (onIndietro != null) {
-            // spostata un po' a sinistra, così la freccia è allineata ai riquadri
+            // un po' più a sinistra, così la freccia è allineata ai riquadri
             IconButton(onClick = onIndietro, modifier = Modifier.offset(x = (-12).dp)) {
                 Icon(painterResource(R.drawable.ic_indietro), contentDescription = "Indietro")
             }
@@ -66,8 +58,7 @@ internal fun Intestazione(
     }
 }
 
-// Il riquadro arrotondato che contiene le informazioni.
-// "contenuto" è quello che ogni schermata ci mette dentro
+// Il riquadro arrotondato che contiene le informazioni
 @Composable
 internal fun Riquadro(
     modifier: Modifier = Modifier,
@@ -82,7 +73,7 @@ internal fun Riquadro(
     )
 }
 
-// Il pulsante più importante della schermata: largo e facile da toccare
+// Il pulsante principale della schermata
 @Composable
 internal fun PulsantePrincipale(
     testo: String,
@@ -99,7 +90,7 @@ internal fun PulsantePrincipale(
     }
 }
 
-// La zona fissa in fondo alla schermata, sempre visibile mentre il resto scorre
+// La zona fissa in fondo alla schermata
 @Composable
 internal fun BarraInBasso(contenuto: @Composable ColumnScope.() -> Unit) {
     Column(modifier = Modifier.fillMaxWidth()) {
@@ -130,7 +121,7 @@ internal fun NumeroGrande(numero: String, descrizione: String) {
     }
 }
 
-// Un testo piccolo e grigio, per i dettagli
+// Un testo piccolo, per i dettagli
 @Composable
 internal fun TestoSecondario(testo: String, modifier: Modifier = Modifier) {
     Text(
@@ -141,8 +132,7 @@ internal fun TestoSecondario(testo: String, modifier: Modifier = Modifier) {
     )
 }
 
-// Più valori affiancati, ognuno con il suo nome sopra (es. Proteine, Carboidrati, Grassi).
-// weight(1f) divide lo spazio in parti uguali
+// Più valori affiancati, ognuno con il suo nome sopra
 @Composable
 internal fun ValoriAffiancati(vararg valori: Pair<String, String>, modifier: Modifier = Modifier) {
     Row(

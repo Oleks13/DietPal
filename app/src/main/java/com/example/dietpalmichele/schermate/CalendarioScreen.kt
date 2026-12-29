@@ -1,10 +1,3 @@
-/*
-   COSA FA QUESTO FILE
-   Disegna il Calendario del mese e, sotto, il grafico delle calorie.
-   La griglia dei giorni la disegna una libreria già pronta (HorizontalCalendar):
-   noi decidiamo solo l'aspetto di ogni giorno.
-   Le parole di Kotlin sono spiegate all'inizio di MainActivity.kt.
-*/
 package com.example.dietpalmichele.schermate
 
 import androidx.compose.foundation.background
@@ -48,7 +41,7 @@ import java.time.format.TextStyle
 import java.util.Locale
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-// La schermata. "onGiorno" è l'azione da fare quando si tocca un giorno.
+// La schermata del calendario, con il grafico delle calorie
 @Composable
 fun CalendarioScreen(
     modifier: Modifier = Modifier,
@@ -58,12 +51,10 @@ fun CalendarioScreen(
     val context = LocalContext.current
     val dao = remember { DietPalDatabase.ottieni(context).diarioDao() }
     val flusso = remember { dao.giorniConVoci() }
-    // i giorni che hanno almeno un pasto registrato
     val giorniConPasti = flusso.collectAsState(initial = emptyList())
 
     val oggi = remember { LocalDate.now() }
     val meseCorrente = remember { YearMonth.now() }
-    // si può tornare indietro fino a 24 mesi fa
     val primoMese = remember { meseCorrente.minusMonths(24) }
     val stato = rememberCalendarState(
         startMonth = primoMese,
@@ -74,7 +65,6 @@ fun CalendarioScreen(
     val scope = rememberCoroutineScope()
 
     val meseVisibile = stato.firstVisibleMonth.yearMonth
-    // il nome del mese in italiano, con la prima lettera maiuscola
     val nomeMese = meseVisibile.month
         .getDisplayName(TextStyle.FULL, Locale.ITALIAN)
         .replaceFirstChar { it.uppercase() }
@@ -90,7 +80,7 @@ fun CalendarioScreen(
 
         Riquadro {
             Column(modifier = Modifier.padding(8.dp)) {
-                // la riga in alto: freccia, mese e anno, freccia
+                // Riga in alto: freccia, mese e anno, freccia
                 Row(
                     modifier = Modifier.fillMaxWidth(),
                     verticalAlignment = Alignment.CenterVertically
@@ -115,7 +105,7 @@ fun CalendarioScreen(
                     }
                 }
 
-                // i nomi dei giorni della settimana
+                // Nomi dei giorni della settimana
                 Row(modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp)) {
                     listOf("Lun", "Mar", "Mer", "Gio", "Ven", "Sab", "Dom").forEach { nome ->
                         Text(
@@ -128,7 +118,7 @@ fun CalendarioScreen(
                     }
                 }
 
-                // la griglia del mese: disegna una CasellaGiorno per ogni giorno
+                // La griglia del mese
                 HorizontalCalendar(
                     state = stato,
                     dayContent = { giorno ->
@@ -151,8 +141,7 @@ fun CalendarioScreen(
     }
 }
 
-// Un giorno del calendario. Oggi ha il cerchio pieno, i giorni con pasti
-// un cerchio chiaro. I giorni futuri non si possono toccare.
+// Un giorno del calendario, colorato se è oggi o se ha pasti registrati
 @Composable
 private fun CasellaGiorno(
     giorno: CalendarDay,
@@ -177,7 +166,7 @@ private fun CasellaGiorno(
             .clickable(enabled = delMese && !giorno.date.isAfter(oggi)) { onGiorno(giorno.date) },
         contentAlignment = Alignment.Center
     ) {
-        // le caselle dei mesi vicini restano vuote
+        // i giorni del mese prima e dopo restano vuoti
         if (delMese) {
             Text(
                 giorno.date.dayOfMonth.toString(),

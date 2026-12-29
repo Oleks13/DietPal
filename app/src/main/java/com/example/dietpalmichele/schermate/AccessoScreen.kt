@@ -1,12 +1,3 @@
-/*
-   COSA FA QUESTO FILE
-   Disegna la schermata di accesso: email, password e il pulsante per entrare.
-   La stessa schermata serve anche per registrarsi.
-
-   Il controllo di email e password lo fa Firebase, un servizio di Google:
-   l'app non salva la password.
-   Le parole di Kotlin sono spiegate all'inizio di MainActivity.kt.
-*/
 
 package com.example.dietpalmichele.schermate
 
@@ -54,26 +45,21 @@ import com.google.firebase.auth.FirebaseAuthInvalidUserException
 import com.google.firebase.auth.FirebaseAuthUserCollisionException
 import com.google.firebase.auth.FirebaseAuthWeakPasswordException
 
-// La schermata. "onAccessoRiuscito" è l'azione da fare quando l'utente è entrato.
+// La schermata per entrare o registrarsi
 @Composable
 fun AccessoScreen(
     onAccessoRiuscito: () -> Unit,
     modifier: Modifier = Modifier
 ) {
-    // quello che l'utente sta scrivendo
     var email by remember { mutableStateOf("") }
     var password by remember { mutableStateOf("") }
-    // false = sta entrando, true = sta creando un account nuovo
     var inRegistrazione by remember { mutableStateOf(false) }
-    // true mentre aspettiamo la risposta di Firebase
     var inCaricamento by remember { mutableStateOf(false) }
     var errore by remember { mutableStateOf<String?>(null) }
 
-    // il collegamento a Firebase
     val auth = remember { FirebaseAuth.getInstance() }
 
-    // Controlla i campi e chiede a Firebase di entrare o di creare l'account.
-    // "return" ferma la funzione: se manca qualcosa non si va avanti.
+    // Controlla i campi, poi entra o crea l'account
     fun invia() {
         val emailPulita = email.trim()
         if (emailPulita.isEmpty() || password.isEmpty()) {
@@ -91,7 +77,6 @@ fun AccessoScreen(
         } else {
             auth.signInWithEmailAndPassword(emailPulita, password)
         }
-        // quando Firebase risponde: entro nell'app oppure mostro l'errore
         operazione.addOnCompleteListener { esito ->
             inCaricamento = false
             if (esito.isSuccessful) {
@@ -112,7 +97,7 @@ fun AccessoScreen(
         verticalArrangement = Arrangement.Center,
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
-        // il disegno dell'icona dell'app, sul suo colore indaco
+        // l'icona dell'app
         Box(
             modifier = Modifier
                 .size(96.dp)
@@ -157,14 +142,12 @@ fun AccessoScreen(
             modifier = Modifier.fillMaxWidth()
         )
 
-        // la frase di errore compare solo se c'è un errore
         errore?.let {
             Spacer(Modifier.height(12.dp))
             Text(it, color = MaterialTheme.colorScheme.error)
         }
 
         Spacer(Modifier.height(24.dp))
-        // durante l'attesa una rotellina prende il posto del pulsante
         if (inCaricamento) {
             CircularProgressIndicator()
         } else {
@@ -175,7 +158,6 @@ fun AccessoScreen(
         }
         Spacer(Modifier.height(8.dp))
 
-        // il testo in basso passa da "Accedi" a "Registrati" e viceversa
         TextButton(
             onClick = {
                 inRegistrazione = !inRegistrazione
@@ -191,7 +173,7 @@ fun AccessoScreen(
     }
 }
 
-// Trasforma l'errore tecnico di Firebase in una frase semplice
+// Trasforma l'errore di Firebase in una frase semplice
 private fun messaggioErrore(e: Exception?): String = when (e) {
     is FirebaseAuthWeakPasswordException -> "La password è troppo debole."
     is FirebaseAuthUserCollisionException -> "Esiste già un account con questa email."

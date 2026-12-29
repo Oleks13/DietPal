@@ -1,15 +1,3 @@
-/*
-   COSA FA QUESTO FILE
-   Sceglie il carattere dei testi (Manrope) e quanto sono spessi.
-   Il file del carattere è res/font/manrope.ttf, la sua licenza è in assets/licenze.
-
-   I NOMI DEI TESTI, dal più grande al più piccolo
-      display    i numeri molto grandi (es. le calorie rimaste)
-      headline   i titoli delle schermate
-      title      i titoli dei riquadri
-      body       i testi normali
-      label      i testi di pulsanti ed etichette
-*/
 package com.example.dietpalmichele.ui.theme
 
 import android.os.Build
@@ -22,7 +10,7 @@ import androidx.compose.ui.text.font.FontVariation
 import androidx.compose.ui.text.font.FontWeight
 import com.example.dietpalmichele.R
 
-// Il file contiene tutti gli spessori, dal sottile al molto marcato: qui si sceglie quale usare
+// Il font Manrope con lo spessore scelto
 @OptIn(ExperimentalTextApi::class)
 private fun manrope(peso: FontWeight) = Font(
     resId = R.font.manrope,
@@ -30,8 +18,7 @@ private fun manrope(peso: FontWeight) = Font(
     variationSettings = FontVariation.Settings(FontVariation.weight(peso.weight))
 )
 
-// Android 7 non sa scegliere lo spessore e mostrerebbe lettere sottilissime:
-// su quei telefoni resta il carattere del telefono
+// su Android 7 lo spessore non funziona: resta il font del telefono
 private val Manrope: FontFamily = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
     FontFamily(
         manrope(FontWeight.Normal),
@@ -43,14 +30,14 @@ private val Manrope: FontFamily = if (Build.VERSION.SDK_INT >= Build.VERSION_COD
     FontFamily.Default
 }
 
-// Le misure già pronte di Material 3, lo stile grafico di Google
+// Le misure di partenza dei testi
 private val Base = Typography()
 
-// Prende un testo già pronto e gli mette il carattere Manrope
+// Applica il font Manrope a un testo
 private fun TextStyle.conManrope(peso: FontWeight? = fontWeight): TextStyle =
     copy(fontFamily = Manrope, fontWeight = peso)
 
-// Le misure restano quelle di partenza: cambiano il carattere e lo spessore dei titoli
+// Gli stili dei testi usati nell'app
 val Typography = Typography(
     displayLarge = Base.displayLarge.conManrope(),
     displayMedium = Base.displayMedium.conManrope(),
