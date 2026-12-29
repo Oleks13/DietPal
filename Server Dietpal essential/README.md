@@ -12,4 +12,4 @@ Il file `.env` contiene solo valori di esempio.
 Fonti dei dati: USDA FoodData Central (pubblico dominio); CREA Centro di ricerca Alimenti e Nutrizione,
 Tabelle di composizione degli alimenti.
 
-Le librerie stanno scritte in 'api/requirements.txt', all'avvio di avvia.bat verrà scaricato il modello 'multilingual-e5-small' per la ricerca vettoriale in base al significato nel database, inoltre il modello AI non è specificato in .venv quindi è da mettere manualmente insieme all'API e l'inidirizzo di ngrok.
+Le librerie stanno scritte in 'api/requirements.txt', all'avvio di avvia.bat verrà scaricato il modello 'multilingual-e5-small' per la ricerca vettoriale in base al significato nel database, inoltre il modello AI non è specificato in .env quindi è da mettere manualmente insieme all'API e l'inidirizzo di ngrok.

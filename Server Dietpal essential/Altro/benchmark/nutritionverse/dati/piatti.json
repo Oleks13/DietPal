@@ -1,0 +1,6719 @@
+[
+ {
+  "id": "nv_238",
+  "kcal": 109.2,
+  "grammi": 35.0,
+  "grassi": 5.2,
+  "carboidrati": 14.5,
+  "proteine": 1.2,
+  "ingredienti": [
+   {
+    "id": "french-fry",
+    "nome": "french fries",
+    "parole": "fries|french fr|patat|potato",
+    "grammi": 35.0,
+    "kcal": 109.2,
+    "grassi": 5.18,
+    "carboidrati": 14.49,
+    "proteine": 1.19
+   }
+  ],
+  "foto": "inclinata",
+  "file_originale": "nutritionverse-manual/nutritionverse-manual/images/dish_238_IMG_3374_jpeg.rf.087351d43aa073b4f5a21c583927bb4b.jpg",
+  "gruppo": "taratura"
+ },
+ {
+  "id": "nv_040",
+  "kcal": 133.3,
+  "grammi": 43.0,
+  "grassi": 8.6,
+  "carboidrati": 4.8,
+  "proteine": 9.1,
+  "ingredienti": [
+   {
+    "id": "chicken-wing",
+    "nome": "chicken wings",
+    "parole": "chicken|poll|wing|alett",
+    "grammi": 43.0,
+    "kcal": 133.3,
+    "grassi": 8.64,
+    "carboidrati": 4.81,
+    "proteine": 9.09
+   }
+  ],
+  "foto": "inclinata",
+  "file_originale": "nutritionverse-manual/nutritionverse-manual/images/dish_40_IMG_6562_jpeg.rf.e4f4c226b6e71da033bf59e8b82c3889.jpg",
+  "gruppo": "verifica"
+ },
+ {
+  "id": "nv_242",
+  "kcal": 146.7,
+  "grammi": 53.0,
+  "grassi": 7.0,
+  "carboidrati": 12.4,
+  "proteine": 8.0,
+  "ingredienti": [
+   {
+    "id": "french-fry",
+    "nome": "french fries",
+    "parole": "fries|french fr|patat|potato",
+    "grammi": 30.0,
+    "kcal": 93.6,
+    "grassi": 4.44,
+    "carboidrati": 12.42,
+    "proteine": 1.02
+   },
+   {
+    "id": "veal-kebab-piece",
+    "nome": "veal kebab",
+    "parole": "kebab|veal|vitell|beef|manz|carne|meat|spiedin|skewer",
+    "grammi": 23.0,
+    "kcal": 53.13,
+    "grassi": 2.62,
+    "carboidrati": 0.0,
+    "proteine": 6.92
+   }
+  ],
+  "foto": "inclinata",
+  "file_originale": "nutritionverse-manual/nutritionverse-manual/images/dish_242_IMG_3517_jpeg.rf.47c6c2496aa34f875abb8edaf249d217.jpg",
+  "gruppo": "taratura"
+ },
+ {
+  "id": "nv_102",
+  "kcal": 100.0,
+  "grammi": 70.0,
+  "grassi": 0.3,
+  "carboidrati": 21.2,
+  "proteine": 2.6,
+  "ingredienti": [
+   {
+    "id": "costco-cucumber-sushi-roll-1",
+    "nome": "cucumber sushi roll",
+    "parole": "sushi|maki|roll",
+    "grammi": 28.0,
+    "kcal": 32.76,
+    "grassi": 0.06,
+    "carboidrati": 7.2,
+    "proteine": 0.62
+   },
+   {
+    "id": "costco-tuna-rice-ball",
+    "nome": "tuna rice ball",
+    "parole": "onigiri|rice|\\briso\\b|tuna|tonn|sushi",
+    "grammi": 42.0,
+    "kcal": 67.2,
+    "grassi": 0.2,
+    "carboidrati": 14.02,
+    "proteine": 1.99
+   }
+  ],
+  "foto": "inclinata",
+  "file_originale": "nutritionverse-manual/nutritionverse-manual/images/dish_102_IMG_8562_jpeg.rf.5900f846f866393bc82ad1896876a493.jpg",
+  "gruppo": "verifica"
+ },
+ {
+  "id": "nv_245",
+  "kcal": 226.9,
+  "grammi": 73.0,
+  "grassi": 13.1,
+  "carboidrati": 17.2,
+  "proteine": 10.1,
+  "ingredienti": [
+   {
+    "id": "french-fry",
+    "nome": "french fries",
+    "parole": "fries|french fr|patat|potato",
+    "grammi": 30.0,
+    "kcal": 93.6,
+    "grassi": 4.44,
+    "carboidrati": 12.42,
+    "proteine": 1.02
+   },
+   {
+    "id": "chicken-wing",
+    "nome": "chicken wings",
+    "parole": "chicken|poll|wing|alett",
+    "grammi": 43.0,
+    "kcal": 133.3,
+    "grassi": 8.64,
+    "carboidrati": 4.81,
+    "proteine": 9.09
+   }
+  ],
+  "foto": "inclinata",
+  "file_originale": "nutritionverse-manual/nutritionverse-manual/images/dish_245_IMG_3628_jpeg.rf.68ae47ddacf0d2b6e7d9f2e53fe3ca3f.jpg",
+  "gruppo": "taratura"
+ },
+ {
+  "id": "nv_131",
+  "kcal": 338.9,
+  "grammi": 77.0,
+  "grassi": 13.6,
+  "carboidrati": 52.5,
+  "proteine": 5.6,
+  "ingredienti": [
+   {
+    "id": "nature-valley-granola-bar",
+    "nome": "granola bar",
+    "parole": "granola|barrett|cereal|muesli|\\bbar\\b",
+    "grammi": 40.0,
+    "kcal": 192.0,
+    "grassi": 8.6,
+    "carboidrati": 25.76,
+    "proteine": 3.6
+   },
+   {
+    "id": "chocolate-granola-bar",
+    "nome": "chocolate granola bar",
+    "parole": "granola|barrett|cereal|muesli|\\bbar\\b",
+    "grammi": 37.0,
+    "kcal": 146.89,
+    "grassi": 4.96,
+    "carboidrati": 26.7,
+    "proteine": 1.96
+   }
+  ],
+  "foto": "inclinata",
+  "file_originale": "nutritionverse-manual/nutritionverse-manual/images/dish_131_IMG_9559_jpeg.rf.da3172ad43fd387089ac6205c4d17e73.jpg",
+  "gruppo": "verifica"
+ },
+ {
+  "id": "nv_128",
+  "kcal": 203.3,
+  "grammi": 84.0,
+  "grassi": 10.3,
+  "carboidrati": 9.6,
+  "proteine": 18.0,
+  "ingredienti": [
+   {
+    "id": "half-minced-shrimp",
+    "nome": "minced shrimp",
+    "parole": "shrimp|prawn|gamber",
+    "grammi": 84.0,
+    "kcal": 203.28,
+    "grassi": 10.32,
+    "carboidrati": 9.64,
+    "proteine": 17.96
+   }
+  ],
+  "foto": "inclinata",
+  "file_originale": "nutritionverse-manual/nutritionverse-manual/images/dish_128_IMG_9420_jpeg.rf.823a8277b5316fb4cac2f5253d1c3201.jpg",
+  "gruppo": "taratura"
+ },
+ {
+  "id": "nv_122",
+  "kcal": 176.6,
+  "grammi": 96.0,
+  "grassi": 8.6,
+  "carboidrati": 0.0,
+  "proteine": 23.1,
+  "ingredienti": [
+   {
+    "id": "chicken-breast",
+    "nome": "chicken breast",
+    "parole": "chicken|poll",
+    "grammi": 96.0,
+    "kcal": 176.64,
+    "grassi": 8.64,
+    "carboidrati": 0.0,
+    "proteine": 23.06
+   }
+  ],
+  "foto": "inclinata",
+  "file_originale": "nutritionverse-manual/nutritionverse-manual/images/dish_122_IMG_9210_jpeg.rf.677cf2718cc9b3b6e5613ed2a9d53926.jpg",
+  "gruppo": "verifica"
+ },
+ {
+  "id": "nv_116",
+  "kcal": 235.2,
+  "grammi": 96.0,
+  "grassi": 9.8,
+  "carboidrati": 0.0,
+  "proteine": 33.6,
+  "ingredienti": [
+   {
+    "id": "steak-piece",
+    "nome": "steak piece",
+    "parole": "steak|bistecc|beef|manz|tagliat",
+    "grammi": 96.0,
+    "kcal": 235.2,
+    "grassi": 9.76,
+    "carboidrati": 0.0,
+    "proteine": 33.56
+   }
+  ],
+  "foto": "inclinata",
+  "file_originale": "nutritionverse-manual/nutritionverse-manual/images/dish_116_IMG_9048_jpeg.rf.da27c8dc7f2df450a7b8aeb86b3f545b.jpg",
+  "gruppo": "taratura"
+ },
+ {
+  "id": "nv_110",
+  "kcal": 177.6,
+  "grammi": 111.0,
+  "grassi": 9.8,
+  "carboidrati": 12.1,
+  "proteine": 9.7,
+  "ingredienti": [
+   {
+    "id": "meatball",
+    "nome": "meatballs",
+    "parole": "meatball|polpett",
+    "grammi": 111.0,
+    "kcal": 177.6,
+    "grassi": 9.78,
+    "carboidrati": 12.06,
+    "proteine": 9.66
+   }
+  ],
+  "foto": "inclinata",
+  "file_originale": "nutritionverse-manual/nutritionverse-manual/images/dish_110_IMG_8838_jpeg.rf.f72c4dbc388e9772fb7e73bc4b777545.jpg",
+  "gruppo": "verifica"
+ },
+ {
+  "id": "nv_081",
+  "kcal": 99.1,
+  "grammi": 113.0,
+  "grassi": 0.4,
+  "carboidrati": 21.1,
+  "proteine": 2.9,
+  "ingredienti": [
+   {
+    "id": "costco-california-sushi-roll-1",
+    "nome": "california sushi roll",
+    "parole": "sushi|maki|roll",
+    "grammi": 50.0,
+    "kcal": 80.0,
+    "grassi": 0.24,
+    "carboidrati": 16.7,
+    "proteine": 2.38
+   },
+   {
+    "id": "carrot",
+    "nome": "carrot",
+    "parole": "carrot|carot",
+    "grammi": 36.0,
+    "kcal": 14.76,
+    "grassi": 0.08,
+    "carboidrati": 3.44,
+    "proteine": 0.32
+   },
+   {
+    "id": "cucumber-piece",
+    "nome": "cucumber",
+    "parole": "cucumber|cetriol",
+    "grammi": 27.0,
+    "kcal": 4.32,
+    "grassi": 0.03,
+    "carboidrati": 0.98,
+    "proteine": 0.18
+   }
+  ],
+  "foto": "inclinata",
+  "file_originale": "nutritionverse-manual/nutritionverse-manual/images/dish_81_IMG_7793_jpeg.rf.f4c6b0d417c0fe232a9c7c85a95e413b.jpg",
+  "gruppo": "taratura"
+ },
+ {
+  "id": "nv_039",
+  "kcal": 219.0,
+  "grammi": 119.0,
+  "grassi": 10.7,
+  "carboidrati": 0.0,
+  "proteine": 28.6,
+  "ingredienti": [
+   {
+    "id": "chicken-leg",
+    "nome": "chicken leg",
+    "parole": "chicken|poll|drumstick",
+    "grammi": 119.0,
+    "kcal": 218.96,
+    "grassi": 10.7,
+    "carboidrati": 0.0,
+    "proteine": 28.6
+   }
+  ],
+  "foto": "inclinata",
+  "file_originale": "nutritionverse-manual/nutritionverse-manual/images/dish_39_IMG_6208_jpeg.rf.4be73431f0d19044aab5da106593b0fc.jpg",
+  "gruppo": "verifica"
+ },
+ {
+  "id": "nv_130",
+  "kcal": 226.7,
+  "grammi": 136.0,
+  "grassi": 10.9,
+  "carboidrati": 11.1,
+  "proteine": 21.2,
+  "ingredienti": [
+   {
+    "id": "half-shrimp-salad-roll",
+    "nome": "shrimp salad roll",
+    "parole": "roll|involtin|rotol",
+    "grammi": 52.0,
+    "kcal": 23.4,
+    "grassi": 0.55,
+    "carboidrati": 1.46,
+    "proteine": 3.2
+   },
+   {
+    "id": "half-minced-shrimp",
+    "nome": "minced shrimp",
+    "parole": "shrimp|prawn|gamber",
+    "grammi": 84.0,
+    "kcal": 203.28,
+    "grassi": 10.32,
+    "carboidrati": 9.64,
+    "proteine": 17.96
+   }
+  ],
+  "foto": "inclinata",
+  "file_originale": "nutritionverse-manual/nutritionverse-manual/images/dish_130_IMG_9506_jpeg.rf.997ca0315d551bccd39f526dda622aed.jpg",
+  "gruppo": "verifica"
+ },
+ {
+  "id": "nv_121",
+  "kcal": 288.9,
+  "grammi": 139.0,
+  "grassi": 9.8,
+  "carboidrati": 21.2,
+  "proteine": 27.0,
+  "ingredienti": [
+   {
+    "id": "chicken-breast",
+    "nome": "chicken breast",
+    "parole": "chicken|poll",
+    "grammi": 96.0,
+    "kcal": 176.64,
+    "grassi": 8.64,
+    "carboidrati": 0.0,
+    "proteine": 23.06
+   },
+   {
+    "id": "half-bread-loaf",
+    "nome": "bread loaf",
+    "parole": "bread|\\bpan[ei]\\b|panin|loaf|baguett|toast",
+    "grammi": 43.0,
+    "kcal": 112.23,
+    "grassi": 1.14,
+    "carboidrati": 21.16,
+    "proteine": 3.93
+   }
+  ],
+  "foto": "inclinata",
+  "file_originale": "nutritionverse-manual/nutritionverse-manual/images/dish_121_IMG_9166_jpeg.rf.5640076672882b43e64ff709f652fb4d.jpg",
+  "gruppo": "taratura"
+ },
+ {
+  "id": "nv_244",
+  "kcal": 147.1,
+  "grammi": 149.0,
+  "grassi": 5.7,
+  "carboidrati": 15.8,
+  "proteine": 8.3,
+  "ingredienti": [
+   {
+    "id": "french-fry",
+    "nome": "french fries",
+    "parole": "fries|french fr|patat|potato",
+    "grammi": 30.0,
+    "kcal": 93.6,
+    "grassi": 4.44,
+    "carboidrati": 12.42,
+    "proteine": 1.02
+   },
+   {
+    "id": "shrimp-salad-roll",
+    "nome": "shrimp salad roll",
+    "parole": "roll|involtin|rotol",
+    "grammi": 119.0,
+    "kcal": 53.55,
+    "grassi": 1.25,
+    "carboidrati": 3.33,
+    "proteine": 7.32
+   }
+  ],
+  "foto": "inclinata",
+  "file_originale": "nutritionverse-manual/nutritionverse-manual/images/dish_244_IMG_3594_jpeg.rf.efe3d3578efbaad4ab5cd27c1ce34f58.jpg",
+  "gruppo": "verifica"
+ },
+ {
+  "id": "nv_083",
+  "kcal": 92.0,
+  "grammi": 156.0,
+  "grassi": 0.3,
+  "carboidrati": 21.9,
+  "proteine": 0.4,
+  "ingredienti": [
+   {
+    "id": "red-apple",
+    "nome": "red apple",
+    "parole": "apple|\\bmel[ae]\\b",
+    "grammi": 156.0,
+    "kcal": 92.04,
+    "grassi": 0.31,
+    "carboidrati": 21.93,
+    "proteine": 0.42
+   }
+  ],
+  "foto": "inclinata",
+  "file_originale": "nutritionverse-manual/nutritionverse-manual/images/dish_83_IMG_7861_jpeg.rf.d52459c09e3e30e5aca6931150f8a4de.jpg",
+  "gruppo": "taratura"
+ },
+ {
+  "id": "nv_104",
+  "kcal": 266.4,
+  "grammi": 174.0,
+  "grassi": 0.8,
+  "carboidrati": 56.0,
+  "proteine": 7.5,
+  "ingredienti": [
+   {
+    "id": "costco-cucumber-sushi-roll-1",
+    "nome": "cucumber sushi roll",
+    "parole": "sushi|maki|roll",
+    "grammi": 28.0,
+    "kcal": 32.76,
+    "grassi": 0.06,
+    "carboidrati": 7.2,
+    "proteine": 0.62
+   },
+   {
+    "id": "costco-california-sushi-roll-1",
+    "nome": "california sushi roll",
+    "parole": "sushi|maki|roll",
+    "grammi": 75.0,
+    "kcal": 120.0,
+    "grassi": 0.36,
+    "carboidrati": 25.05,
+    "proteine": 3.57
+   },
+   {
+    "id": "costco-shrimp-sushi-roll-1",
+    "nome": "shrimp sushi roll",
+    "parole": "sushi|maki|roll",
+    "grammi": 29.0,
+    "kcal": 46.4,
+    "grassi": 0.14,
+    "carboidrati": 9.68,
+    "proteine": 1.38
+   },
+   {
+    "id": "costco-tuna-rice-ball",
+    "nome": "tuna rice ball",
+    "parole": "onigiri|rice|\\briso\\b|tuna|tonn|sushi",
+    "grammi": 42.0,
+    "kcal": 67.2,
+    "grassi": 0.2,
+    "carboidrati": 14.02,
+    "proteine": 1.99
+   }
+  ],
+  "foto": "inclinata",
+  "file_originale": "nutritionverse-manual/nutritionverse-manual/images/dish_104_IMG_8641_jpeg.rf.8a80c5114b59ac4e7b1709c46ce85415.jpg",
+  "gruppo": "verifica"
+ },
+ {
+  "id": "nv_155",
+  "kcal": 418.9,
+  "grammi": 176.0,
+  "grassi": 28.2,
+  "carboidrati": 0.0,
+  "proteine": 38.6,
+  "ingredienti": [
+   {
+    "id": "pork-feet",
+    "nome": "pork feet",
+    "parole": "pork|maial|piedin|zampon|trotter|hock|stinc",
+    "grammi": 176.0,
+    "kcal": 418.88,
+    "grassi": 28.24,
+    "carboidrati": 0.0,
+    "proteine": 38.6
+   }
+  ],
+  "foto": "inclinata",
+  "file_originale": "nutritionverse-manual/nutritionverse-manual/images/dish_155_IMG_0399_jpeg.rf.063b21a575fe362d8618bcbc7900d11a.jpg",
+  "gruppo": "taratura"
+ },
+ {
+  "id": "nv_071",
+  "kcal": 442.1,
+  "grammi": 176.0,
+  "grassi": 19.2,
+  "carboidrati": 21.2,
+  "proteine": 43.3,
+  "ingredienti": [
+   {
+    "id": "rib",
+    "nome": "ribs",
+    "parole": "\\bribs?\\b|costin|costol|puntin",
+    "grammi": 133.0,
+    "kcal": 329.84,
+    "grassi": 18.1,
+    "carboidrati": 0.0,
+    "proteine": 39.41
+   },
+   {
+    "id": "half-bread-loaf",
+    "nome": "bread loaf",
+    "parole": "bread|\\bpan[ei]\\b|panin|loaf|baguett|toast",
+    "grammi": 43.0,
+    "kcal": 112.23,
+    "grassi": 1.14,
+    "carboidrati": 21.16,
+    "proteine": 3.93
+   }
+  ],
+  "foto": "inclinata",
+  "file_originale": "nutritionverse-manual/nutritionverse-manual/images/dish_71_IMG_7363_jpeg.rf.f9502a458ffd16177922e24c54643cf9.jpg",
+  "gruppo": "verifica"
+ },
+ {
+  "id": "nv_134",
+  "kcal": 477.2,
+  "grammi": 178.0,
+  "grassi": 13.8,
+  "carboidrati": 61.1,
+  "proteine": 30.2,
+  "ingredienti": [
+   {
+    "id": "nature-valley-granola-bar",
+    "nome": "granola bar",
+    "parole": "granola|barrett|cereal|muesli|\\bbar\\b",
+    "grammi": 20.0,
+    "kcal": 96.0,
+    "grassi": 4.3,
+    "carboidrati": 12.88,
+    "proteine": 1.8
+   },
+   {
+    "id": "chocolate-granola-bar",
+    "nome": "chocolate granola bar",
+    "parole": "granola|barrett|cereal|muesli|\\bbar\\b",
+    "grammi": 37.0,
+    "kcal": 146.89,
+    "grassi": 4.96,
+    "carboidrati": 26.7,
+    "proteine": 1.96
+   },
+   {
+    "id": "half-bread-loaf",
+    "nome": "bread loaf",
+    "parole": "bread|\\bpan[ei]\\b|panin|loaf|baguett|toast",
+    "grammi": 43.0,
+    "kcal": 112.23,
+    "grassi": 1.14,
+    "carboidrati": 21.16,
+    "proteine": 3.93
+   },
+   {
+    "id": "salad-chicken-strip",
+    "nome": "chicken strips",
+    "parole": "chicken|poll",
+    "grammi": 58.0,
+    "kcal": 87.58,
+    "grassi": 1.84,
+    "carboidrati": 0.0,
+    "proteine": 17.72
+   },
+   {
+    "id": "salad-beef-strip",
+    "nome": "beef strips",
+    "parole": "beef|manz|carne|meat",
+    "grammi": 20.0,
+    "kcal": 34.48,
+    "grassi": 1.56,
+    "carboidrati": 0.34,
+    "proteine": 4.82
+   }
+  ],
+  "foto": "inclinata",
+  "file_originale": "nutritionverse-manual/nutritionverse-manual/images/dish_134_IMG_9644_jpeg.rf.92155b5a8ecda5ac74a4ffc00e1f7120.jpg",
+  "gruppo": "taratura"
+ },
+ {
+  "id": "nv_133",
+  "kcal": 538.7,
+  "grammi": 178.0,
+  "grassi": 16.5,
+  "carboidrati": 73.6,
+  "proteine": 27.2,
+  "ingredienti": [
+   {
+    "id": "nature-valley-granola-bar",
+    "nome": "granola bar",
+    "parole": "granola|barrett|cereal|muesli|\\bbar\\b",
+    "grammi": 40.0,
+    "kcal": 192.0,
+    "grassi": 8.6,
+    "carboidrati": 25.76,
+    "proteine": 3.6
+   },
+   {
+    "id": "chocolate-granola-bar",
+    "nome": "chocolate granola bar",
+    "parole": "granola|barrett|cereal|muesli|\\bbar\\b",
+    "grammi": 37.0,
+    "kcal": 146.89,
+    "grassi": 4.96,
+    "carboidrati": 26.7,
+    "proteine": 1.96
+   },
+   {
+    "id": "half-bread-loaf",
+    "nome": "bread loaf",
+    "parole": "bread|\\bpan[ei]\\b|panin|loaf|baguett|toast",
+    "grammi": 43.0,
+    "kcal": 112.23,
+    "grassi": 1.14,
+    "carboidrati": 21.16,
+    "proteine": 3.93
+   },
+   {
+    "id": "salad-chicken-strip",
+    "nome": "chicken strips",
+    "parole": "chicken|poll",
+    "grammi": 58.0,
+    "kcal": 87.58,
+    "grassi": 1.84,
+    "carboidrati": 0.0,
+    "proteine": 17.72
+   }
+  ],
+  "foto": "inclinata",
+  "file_originale": "nutritionverse-manual/nutritionverse-manual/images/dish_133_IMG_9622_jpeg.rf.161ca21b7c0e478acd3d89f1d6d7eca3.jpg",
+  "gruppo": "verifica"
+ },
+ {
+  "id": "nv_025",
+  "kcal": 75.7,
+  "grammi": 181.0,
+  "grassi": 0.1,
+  "carboidrati": 5.8,
+  "proteine": 12.3,
+  "ingredienti": [
+   {
+    "id": "carrot",
+    "nome": "carrot",
+    "parole": "carrot|carot",
+    "grammi": 36.0,
+    "kcal": 14.76,
+    "grassi": 0.08,
+    "carboidrati": 3.44,
+    "proteine": 0.32
+   },
+   {
+    "id": "costco-egg",
+    "nome": "egg",
+    "parole": "\\begg|\\buov",
+    "grammi": 118.0,
+    "kcal": 56.64,
+    "grassi": 0.0,
+    "carboidrati": 1.4,
+    "proteine": 11.78
+   },
+   {
+    "id": "cucumber-piece",
+    "nome": "cucumber",
+    "parole": "cucumber|cetriol",
+    "grammi": 27.0,
+    "kcal": 4.32,
+    "grassi": 0.03,
+    "carboidrati": 0.98,
+    "proteine": 0.18
+   }
+  ],
+  "foto": "inclinata",
+  "file_originale": "nutritionverse-manual/nutritionverse-manual/images/dish_25_IMG_5820_jpeg.rf.25f22a564c1a6b88d41e67e21af38d23.jpg",
+  "gruppo": "taratura"
+ },
+ {
+  "id": "nv_077",
+  "kcal": 409.8,
+  "grammi": 183.0,
+  "grassi": 18.3,
+  "carboidrati": 16.7,
+  "proteine": 41.8,
+  "ingredienti": [
+   {
+    "id": "rib",
+    "nome": "ribs",
+    "parole": "\\bribs?\\b|costin|costol|puntin",
+    "grammi": 133.0,
+    "kcal": 329.84,
+    "grassi": 18.1,
+    "carboidrati": 0.0,
+    "proteine": 39.41
+   },
+   {
+    "id": "costco-california-sushi-roll-1",
+    "nome": "california sushi roll",
+    "parole": "sushi|maki|roll",
+    "grammi": 50.0,
+    "kcal": 80.0,
+    "grassi": 0.24,
+    "carboidrati": 16.7,
+    "proteine": 2.38
+   }
+  ],
+  "foto": "inclinata",
+  "file_originale": "nutritionverse-manual/nutritionverse-manual/images/dish_77_IMG_7607_jpeg.rf.f1feacee65b9646de8adfafbcd7d1dc4.jpg",
+  "gruppo": "verifica"
+ },
+ {
+  "id": "nv_211",
+  "kcal": 477.9,
+  "grammi": 185.0,
+  "grassi": 26.1,
+  "carboidrati": 31.1,
+  "proteine": 29.2,
+  "ingredienti": [
+   {
+    "id": "chicken-wing",
+    "nome": "chicken wings",
+    "parole": "chicken|poll|wing|alett",
+    "grammi": 129.0,
+    "kcal": 399.9,
+    "grassi": 25.92,
+    "carboidrati": 14.43,
+    "proteine": 27.27
+   },
+   {
+    "id": "costco-shrimp-sushi-roll-1",
+    "nome": "shrimp sushi roll",
+    "parole": "sushi|maki|roll",
+    "grammi": 29.0,
+    "kcal": 46.4,
+    "grassi": 0.14,
+    "carboidrati": 9.68,
+    "proteine": 1.38
+   },
+   {
+    "id": "costco-salad-sushi-roll-1",
+    "nome": "salad sushi roll",
+    "parole": "sushi|maki|roll",
+    "grammi": 27.0,
+    "kcal": 31.59,
+    "grassi": 0.06,
+    "carboidrati": 6.95,
+    "proteine": 0.59
+   }
+  ],
+  "foto": "inclinata",
+  "file_originale": "nutritionverse-manual/nutritionverse-manual/images/dish_211_IMG_2378_jpeg.rf.b267e8f586535bb0ebb2d05873b1cf43.jpg",
+  "gruppo": "taratura"
+ },
+ {
+  "id": "nv_215",
+  "kcal": 550.0,
+  "grammi": 191.0,
+  "grassi": 33.3,
+  "carboidrati": 23.6,
+  "proteine": 39.0,
+  "ingredienti": [
+   {
+    "id": "chicken-wing",
+    "nome": "chicken wings",
+    "parole": "chicken|poll|wing|alett",
+    "grammi": 129.0,
+    "kcal": 399.9,
+    "grassi": 25.92,
+    "carboidrati": 14.43,
+    "proteine": 27.27
+   },
+   {
+    "id": "french-fry",
+    "nome": "french fries",
+    "parole": "fries|french fr|patat|potato",
+    "grammi": 10.0,
+    "kcal": 31.2,
+    "grassi": 1.48,
+    "carboidrati": 4.14,
+    "proteine": 0.34
+   },
+   {
+    "id": "half-minced-shrimp",
+    "nome": "minced shrimp",
+    "parole": "shrimp|prawn|gamber",
+    "grammi": 42.0,
+    "kcal": 101.64,
+    "grassi": 5.16,
+    "carboidrati": 4.82,
+    "proteine": 8.98
+   },
+   {
+    "id": "salad-beef-strip",
+    "nome": "beef strips",
+    "parole": "beef|manz|carne|meat",
+    "grammi": 10.0,
+    "kcal": 17.24,
+    "grassi": 0.78,
+    "carboidrati": 0.17,
+    "proteine": 2.41
+   }
+  ],
+  "foto": "inclinata",
+  "file_originale": "nutritionverse-manual/nutritionverse-manual/images/dish_215_IMG_2535_jpeg.rf.e403ec76063d46312f2cb933f5e5110f.jpg",
+  "gruppo": "verifica"
+ },
+ {
+  "id": "nv_212",
+  "kcal": 509.1,
+  "grammi": 195.0,
+  "grassi": 27.6,
+  "carboidrati": 35.2,
+  "proteine": 29.6,
+  "ingredienti": [
+   {
+    "id": "chicken-wing",
+    "nome": "chicken wings",
+    "parole": "chicken|poll|wing|alett",
+    "grammi": 129.0,
+    "kcal": 399.9,
+    "grassi": 25.92,
+    "carboidrati": 14.43,
+    "proteine": 27.27
+   },
+   {
+    "id": "costco-shrimp-sushi-roll-1",
+    "nome": "shrimp sushi roll",
+    "parole": "sushi|maki|roll",
+    "grammi": 29.0,
+    "kcal": 46.4,
+    "grassi": 0.14,
+    "carboidrati": 9.68,
+    "proteine": 1.38
+   },
+   {
+    "id": "costco-salad-sushi-roll-1",
+    "nome": "salad sushi roll",
+    "parole": "sushi|maki|roll",
+    "grammi": 27.0,
+    "kcal": 31.59,
+    "grassi": 0.06,
+    "carboidrati": 6.95,
+    "proteine": 0.59
+   },
+   {
+    "id": "french-fry",
+    "nome": "french fries",
+    "parole": "fries|french fr|patat|potato",
+    "grammi": 10.0,
+    "kcal": 31.2,
+    "grassi": 1.48,
+    "carboidrati": 4.14,
+    "proteine": 0.34
+   }
+  ],
+  "foto": "inclinata",
+  "file_originale": "nutritionverse-manual/nutritionverse-manual/images/dish_212_IMG_2424_jpeg.rf.9c9ea910c4b8bec9314f857be370b61d.jpg",
+  "gruppo": "taratura"
+ },
+ {
+  "id": "nv_084",
+  "kcal": 204.3,
+  "grammi": 199.0,
+  "grassi": 1.5,
+  "carboidrati": 43.1,
+  "proteine": 4.4,
+  "ingredienti": [
+   {
+    "id": "red-apple",
+    "nome": "red apple",
+    "parole": "apple|\\bmel[ae]\\b",
+    "grammi": 156.0,
+    "kcal": 92.04,
+    "grassi": 0.31,
+    "carboidrati": 21.93,
+    "proteine": 0.42
+   },
+   {
+    "id": "half-bread-loaf",
+    "nome": "bread loaf",
+    "parole": "bread|\\bpan[ei]\\b|panin|loaf|baguett|toast",
+    "grammi": 43.0,
+    "kcal": 112.23,
+    "grassi": 1.14,
+    "carboidrati": 21.16,
+    "proteine": 3.93
+   }
+  ],
+  "foto": "inclinata",
+  "file_originale": "nutritionverse-manual/nutritionverse-manual/images/dish_84_IMG_7903_jpeg.rf.c83ec2546286956797d213aec05a842d.jpg",
+  "gruppo": "verifica"
+ },
+ {
+  "id": "nv_186",
+  "kcal": 481.1,
+  "grammi": 199.0,
+  "grassi": 20.8,
+  "carboidrati": 0.0,
+  "proteine": 67.3,
+  "ingredienti": [
+   {
+    "id": "steak",
+    "nome": "steak",
+    "parole": "steak|bistecc|beef|manz|tagliat",
+    "grammi": 153.0,
+    "kcal": 374.85,
+    "grassi": 15.54,
+    "carboidrati": 0.0,
+    "proteine": 53.47
+   },
+   {
+    "id": "veal-kebab-piece",
+    "nome": "veal kebab",
+    "parole": "kebab|veal|vitell|beef|manz|carne|meat|spiedin|skewer",
+    "grammi": 46.0,
+    "kcal": 106.26,
+    "grassi": 5.24,
+    "carboidrati": 0.0,
+    "proteine": 13.84
+   }
+  ],
+  "foto": "inclinata",
+  "file_originale": "nutritionverse-manual/nutritionverse-manual/images/dish_186_IMG_1480_jpeg.rf.8e46cf5126cd4db6963807f995d8cef1.jpg",
+  "gruppo": "taratura"
+ },
+ {
+  "id": "nv_193",
+  "kcal": 481.1,
+  "grammi": 199.0,
+  "grassi": 20.8,
+  "carboidrati": 0.0,
+  "proteine": 67.3,
+  "ingredienti": [
+   {
+    "id": "steak",
+    "nome": "steak",
+    "parole": "steak|bistecc|beef|manz|tagliat",
+    "grammi": 153.0,
+    "kcal": 374.85,
+    "grassi": 15.54,
+    "carboidrati": 0.0,
+    "proteine": 53.47
+   },
+   {
+    "id": "veal-kebab-piece",
+    "nome": "veal kebab",
+    "parole": "kebab|veal|vitell|beef|manz|carne|meat|spiedin|skewer",
+    "grammi": 46.0,
+    "kcal": 106.26,
+    "grassi": 5.24,
+    "carboidrati": 0.0,
+    "proteine": 13.84
+   }
+  ],
+  "foto": "inclinata",
+  "file_originale": "nutritionverse-manual/nutritionverse-manual/images/dish_193_IMG_1738_jpeg.rf.c2d42779faaec6091b4daa602d6a3eef.jpg",
+  "gruppo": "verifica"
+ },
+ {
+  "id": "nv_097",
+  "kcal": 296.8,
+  "grammi": 200.0,
+  "grassi": 0.8,
+  "carboidrati": 62.6,
+  "proteine": 8.1,
+  "ingredienti": [
+   {
+    "id": "costco-salad-sushi-roll-1",
+    "nome": "salad sushi roll",
+    "parole": "sushi|maki|roll",
+    "grammi": 54.0,
+    "kcal": 63.18,
+    "grassi": 0.12,
+    "carboidrati": 13.9,
+    "proteine": 1.18
+   },
+   {
+    "id": "costco-california-sushi-roll-1",
+    "nome": "california sushi roll",
+    "parole": "sushi|maki|roll",
+    "grammi": 75.0,
+    "kcal": 120.0,
+    "grassi": 0.36,
+    "carboidrati": 25.05,
+    "proteine": 3.57
+   },
+   {
+    "id": "costco-shrimp-sushi-roll-1",
+    "nome": "shrimp sushi roll",
+    "parole": "sushi|maki|roll",
+    "grammi": 29.0,
+    "kcal": 46.4,
+    "grassi": 0.14,
+    "carboidrati": 9.68,
+    "proteine": 1.38
+   },
+   {
+    "id": "costco-tuna-rice-ball",
+    "nome": "tuna rice ball",
+    "parole": "onigiri|rice|\\briso\\b|tuna|tonn|sushi",
+    "grammi": 42.0,
+    "kcal": 67.2,
+    "grassi": 0.2,
+    "carboidrati": 14.02,
+    "proteine": 1.99
+   }
+  ],
+  "foto": "inclinata",
+  "file_originale": "nutritionverse-manual/nutritionverse-manual/images/dish_97_IMG_8359_jpeg.rf.7e3d1ed9b1332e88771f311c51940638.jpg",
+  "gruppo": "taratura"
+ },
+ {
+  "id": "nv_156",
+  "kcal": 538.9,
+  "grammi": 201.0,
+  "grassi": 33.6,
+  "carboidrati": 16.1,
+  "proteine": 40.9,
+  "ingredienti": [
+   {
+    "id": "pork-feet",
+    "nome": "pork feet",
+    "parole": "pork|maial|piedin|zampon|trotter|hock|stinc",
+    "grammi": 176.0,
+    "kcal": 418.88,
+    "grassi": 28.24,
+    "carboidrati": 0.0,
+    "proteine": 38.6
+   },
+   {
+    "id": "captain-crunch-granola-bar",
+    "nome": "cereal bar",
+    "parole": "granola|barrett|cereal|muesli|\\bbar\\b",
+    "grammi": 25.0,
+    "kcal": 120.0,
+    "grassi": 5.38,
+    "carboidrati": 16.1,
+    "proteine": 2.25
+   }
+  ],
+  "foto": "inclinata",
+  "file_originale": "nutritionverse-manual/nutritionverse-manual/images/dish_156_IMG_0426_jpeg.rf.080eab7069bbabd40ce3ffc344234fc6.jpg",
+  "gruppo": "verifica"
+ },
+ {
+  "id": "nv_117",
+  "kcal": 264.7,
+  "grammi": 202.0,
+  "grassi": 10.5,
+  "carboidrati": 18.3,
+  "proteine": 25.7,
+  "ingredienti": [
+   {
+    "id": "chicken-breast",
+    "nome": "chicken breast",
+    "parole": "chicken|poll",
+    "grammi": 96.0,
+    "kcal": 176.64,
+    "grassi": 8.64,
+    "carboidrati": 0.0,
+    "proteine": 23.06
+   },
+   {
+    "id": "cucumber-piece",
+    "nome": "cucumber",
+    "parole": "cucumber|cetriol",
+    "grammi": 27.0,
+    "kcal": 4.32,
+    "grassi": 0.03,
+    "carboidrati": 0.98,
+    "proteine": 0.18
+   },
+   {
+    "id": "corn",
+    "nome": "corn",
+    "parole": "\\bcorn|\\bmais\\b|pannocch",
+    "grammi": 79.0,
+    "kcal": 83.74,
+    "grassi": 1.86,
+    "carboidrati": 17.29,
+    "proteine": 2.42
+   }
+  ],
+  "foto": "inclinata",
+  "file_originale": "nutritionverse-manual/nutritionverse-manual/images/dish_117_IMG_6653_jpeg.rf.d4fc759ae12157bc06246b92fe089946.jpg",
+  "gruppo": "taratura"
+ },
+ {
+  "id": "nv_210",
+  "kcal": 533.9,
+  "grammi": 210.0,
+  "grassi": 29.1,
+  "carboidrati": 31.1,
+  "proteine": 36.2,
+  "ingredienti": [
+   {
+    "id": "chicken-wing",
+    "nome": "chicken wings",
+    "parole": "chicken|poll|wing|alett",
+    "grammi": 129.0,
+    "kcal": 399.9,
+    "grassi": 25.92,
+    "carboidrati": 14.43,
+    "proteine": 27.27
+   },
+   {
+    "id": "crispy-pork-rib",
+    "nome": "crispy pork ribs",
+    "parole": "\\bribs?\\b|costin|costol|puntin|pork|maial",
+    "grammi": 25.0,
+    "kcal": 56.0,
+    "grassi": 2.95,
+    "carboidrati": 0.0,
+    "proteine": 6.92
+   },
+   {
+    "id": "costco-shrimp-sushi-roll-1",
+    "nome": "shrimp sushi roll",
+    "parole": "sushi|maki|roll",
+    "grammi": 29.0,
+    "kcal": 46.4,
+    "grassi": 0.14,
+    "carboidrati": 9.68,
+    "proteine": 1.38
+   },
+   {
+    "id": "costco-salad-sushi-roll-1",
+    "nome": "salad sushi roll",
+    "parole": "sushi|maki|roll",
+    "grammi": 27.0,
+    "kcal": 31.59,
+    "grassi": 0.06,
+    "carboidrati": 6.95,
+    "proteine": 0.59
+   }
+  ],
+  "foto": "inclinata",
+  "file_originale": "nutritionverse-manual/nutritionverse-manual/images/dish_210_IMG_2348_jpeg.rf.a9c4fef67ad77d469173e9f9141447e3.jpg",
+  "gruppo": "verifica"
+ },
+ {
+  "id": "nv_062",
+  "kcal": 275.0,
+  "grammi": 213.0,
+  "grassi": 2.2,
+  "carboidrati": 42.6,
+  "proteine": 19.4,
+  "ingredienti": [
+   {
+    "id": "plain-toast",
+    "nome": "toast",
+    "parole": "toast|bread|\\bpan[ei]\\b|fett. di pan",
+    "grammi": 40.0,
+    "kcal": 115.2,
+    "grassi": 1.17,
+    "carboidrati": 21.71,
+    "proteine": 4.03
+   },
+   {
+    "id": "toast-with-strawberry-jam",
+    "nome": "toast with strawberry jam",
+    "parole": "toast|bread|\\bpan[ei]\\b|jam|marmell|confettur",
+    "grammi": 55.0,
+    "kcal": 103.2,
+    "grassi": 1.05,
+    "carboidrati": 19.45,
+    "proteine": 3.61
+   },
+   {
+    "id": "costco-egg",
+    "nome": "egg",
+    "parole": "\\begg|\\buov",
+    "grammi": 118.0,
+    "kcal": 56.64,
+    "grassi": 0.0,
+    "carboidrati": 1.4,
+    "proteine": 11.78
+   }
+  ],
+  "foto": "inclinata",
+  "file_originale": "nutritionverse-manual/nutritionverse-manual/images/dish_62_IMG_7096_jpeg.rf.93343a2c1f20b6d43bb6e3cadc1ad315.jpg",
+  "gruppo": "taratura"
+ },
+ {
+  "id": "nv_148",
+  "kcal": 344.0,
+  "grammi": 213.0,
+  "grassi": 16.4,
+  "carboidrati": 6.3,
+  "proteine": 40.8,
+  "ingredienti": [
+   {
+    "id": "half-shrimp-salad-roll",
+    "nome": "shrimp salad roll",
+    "parole": "roll|involtin|rotol",
+    "grammi": 52.0,
+    "kcal": 23.4,
+    "grassi": 0.55,
+    "carboidrati": 1.46,
+    "proteine": 3.2
+   },
+   {
+    "id": "half-minced-shrimp",
+    "nome": "minced shrimp",
+    "parole": "shrimp|prawn|gamber",
+    "grammi": 42.0,
+    "kcal": 101.64,
+    "grassi": 5.16,
+    "carboidrati": 4.82,
+    "proteine": 8.98
+   },
+   {
+    "id": "chicken-leg",
+    "nome": "chicken leg",
+    "parole": "chicken|poll|drumstick",
+    "grammi": 119.0,
+    "kcal": 218.96,
+    "grassi": 10.7,
+    "carboidrati": 0.0,
+    "proteine": 28.6
+   }
+  ],
+  "foto": "inclinata",
+  "file_originale": "nutritionverse-manual/nutritionverse-manual/images/dish_148_IMG_0178_jpeg.rf.3d07fa3eae08400ff13becb551ddf077.jpg",
+  "gruppo": "verifica"
+ },
+ {
+  "id": "nv_184",
+  "kcal": 498.7,
+  "grammi": 217.0,
+  "grassi": 23.5,
+  "carboidrati": 18.8,
+  "proteine": 50.4,
+  "ingredienti": [
+   {
+    "id": "costco-tuna-rice-ball",
+    "nome": "tuna rice ball",
+    "parole": "onigiri|rice|\\briso\\b|tuna|tonn|sushi",
+    "grammi": 42.0,
+    "kcal": 67.2,
+    "grassi": 0.2,
+    "carboidrati": 14.02,
+    "proteine": 1.99
+   },
+   {
+    "id": "rib",
+    "nome": "ribs",
+    "parole": "\\bribs?\\b|costin|costol|puntin",
+    "grammi": 133.0,
+    "kcal": 329.84,
+    "grassi": 18.1,
+    "carboidrati": 0.0,
+    "proteine": 39.41
+   },
+   {
+    "id": "half-minced-shrimp",
+    "nome": "minced shrimp",
+    "parole": "shrimp|prawn|gamber",
+    "grammi": 42.0,
+    "kcal": 101.64,
+    "grassi": 5.16,
+    "carboidrati": 4.82,
+    "proteine": 8.98
+   }
+  ],
+  "foto": "inclinata",
+  "file_originale": "nutritionverse-manual/nutritionverse-manual/images/dish_184_IMG_1383_jpeg.rf.04428797f62f4e58d0f5ef03cca5dc34.jpg",
+  "gruppo": "taratura"
+ },
+ {
+  "id": "nv_045",
+  "kcal": 356.1,
+  "grammi": 223.0,
+  "grassi": 14.4,
+  "carboidrati": 8.3,
+  "proteine": 45.2,
+  "ingredienti": [
+   {
+    "id": "chicken-leg",
+    "nome": "chicken leg",
+    "parole": "chicken|poll|drumstick",
+    "grammi": 119.0,
+    "kcal": 218.96,
+    "grassi": 10.7,
+    "carboidrati": 0.0,
+    "proteine": 28.6
+   },
+   {
+    "id": "lobster",
+    "nome": "lobster",
+    "parole": "lobster|aragost|astic",
+    "grammi": 84.0,
+    "kcal": 74.76,
+    "grassi": 0.72,
+    "carboidrati": 0.0,
+    "proteine": 15.96
+   },
+   {
+    "id": "french-fry",
+    "nome": "french fries",
+    "parole": "fries|french fr|patat|potato",
+    "grammi": 20.0,
+    "kcal": 62.4,
+    "grassi": 2.96,
+    "carboidrati": 8.28,
+    "proteine": 0.68
+   }
+  ],
+  "foto": "inclinata",
+  "file_originale": "nutritionverse-manual/nutritionverse-manual/images/dish_45_IMG_6310_jpeg.rf.25b8165d25a47f40f8029d5f773f9f90.jpg",
+  "gruppo": "verifica"
+ },
+ {
+  "id": "nv_240",
+  "kcal": 204.2,
+  "grammi": 224.0,
+  "grassi": 4.7,
+  "carboidrati": 38.8,
+  "proteine": 1.6,
+  "ingredienti": [
+   {
+    "id": "french-fry",
+    "nome": "french fries",
+    "parole": "fries|french fr|patat|potato",
+    "grammi": 30.0,
+    "kcal": 93.6,
+    "grassi": 4.44,
+    "carboidrati": 12.42,
+    "proteine": 1.02
+   },
+   {
+    "id": "red-yellow-apple",
+    "nome": "red and yellow apple",
+    "parole": "apple|\\bmel[ae]\\b",
+    "grammi": 194.0,
+    "kcal": 110.58,
+    "grassi": 0.29,
+    "carboidrati": 26.38,
+    "proteine": 0.54
+   }
+  ],
+  "foto": "inclinata",
+  "file_originale": "nutritionverse-manual/nutritionverse-manual/images/dish_240_IMG_3469_jpeg.rf.b0fb29a4713acb96eadfb0a56b1ba128.jpg",
+  "gruppo": "taratura"
+ },
+ {
+  "id": "nv_085",
+  "kcal": 324.3,
+  "grammi": 224.0,
+  "grassi": 6.8,
+  "carboidrati": 59.2,
+  "proteine": 6.6,
+  "ingredienti": [
+   {
+    "id": "red-apple",
+    "nome": "red apple",
+    "parole": "apple|\\bmel[ae]\\b",
+    "grammi": 156.0,
+    "kcal": 92.04,
+    "grassi": 0.31,
+    "carboidrati": 21.93,
+    "proteine": 0.42
+   },
+   {
+    "id": "half-bread-loaf",
+    "nome": "bread loaf",
+    "parole": "bread|\\bpan[ei]\\b|panin|loaf|baguett|toast",
+    "grammi": 43.0,
+    "kcal": 112.23,
+    "grassi": 1.14,
+    "carboidrati": 21.16,
+    "proteine": 3.93
+   },
+   {
+    "id": "captain-crunch-granola-bar",
+    "nome": "cereal bar",
+    "parole": "granola|barrett|cereal|muesli|\\bbar\\b",
+    "grammi": 25.0,
+    "kcal": 120.0,
+    "grassi": 5.38,
+    "carboidrati": 16.1,
+    "proteine": 2.25
+   }
+  ],
+  "foto": "inclinata",
+  "file_originale": "nutritionverse-manual/nutritionverse-manual/images/dish_85_IMG_7947_jpeg.rf.9d239b89eeb7c80e144061cb382c5dab.jpg",
+  "gruppo": "verifica"
+ },
+ {
+  "id": "nv_241",
+  "kcal": 485.5,
+  "grammi": 231.0,
+  "grassi": 20.3,
+  "carboidrati": 12.4,
+  "proteine": 63.2,
+  "ingredienti": [
+   {
+    "id": "french-fry",
+    "nome": "french fries",
+    "parole": "fries|french fr|patat|potato",
+    "grammi": 30.0,
+    "kcal": 93.6,
+    "grassi": 4.44,
+    "carboidrati": 12.42,
+    "proteine": 1.02
+   },
+   {
+    "id": "lamb-shank",
+    "nome": "lamb shank",
+    "parole": "lamb|agnell|shank|stinc",
+    "grammi": 201.0,
+    "kcal": 391.95,
+    "grassi": 15.92,
+    "carboidrati": 0.0,
+    "proteine": 62.13
+   }
+  ],
+  "foto": "inclinata",
+  "file_originale": "nutritionverse-manual/nutritionverse-manual/images/dish_241_IMG_3499_jpeg.rf.770caa73070da7d48ba240079c678902.jpg",
+  "gruppo": "taratura"
+ },
+ {
+  "id": "nv_107",
+  "kcal": 254.5,
+  "grammi": 231.0,
+  "grassi": 9.4,
+  "carboidrati": 43.6,
+  "proteine": 20.0,
+  "ingredienti": [
+   {
+    "id": "costco-cucumber-sushi-roll-1",
+    "nome": "cucumber sushi roll",
+    "parole": "sushi|maki|roll",
+    "grammi": 28.0,
+    "kcal": 32.76,
+    "grassi": 0.06,
+    "carboidrati": 7.2,
+    "proteine": 0.62
+   },
+   {
+    "id": "costco-salad-sushi-roll-1",
+    "nome": "salad sushi roll",
+    "parole": "sushi|maki|roll",
+    "grammi": 54.0,
+    "kcal": 63.18,
+    "grassi": 0.12,
+    "carboidrati": 13.9,
+    "proteine": 1.18
+   },
+   {
+    "id": "costco-shrimp-sushi-roll-1",
+    "nome": "shrimp sushi roll",
+    "parole": "sushi|maki|roll",
+    "grammi": 29.0,
+    "kcal": 46.4,
+    "grassi": 0.14,
+    "carboidrati": 9.68,
+    "proteine": 1.38
+   },
+   {
+    "id": "costco-california-sushi-roll-1",
+    "nome": "california sushi roll",
+    "parole": "sushi|maki|roll",
+    "grammi": 25.0,
+    "kcal": 40.0,
+    "grassi": 0.12,
+    "carboidrati": 8.35,
+    "proteine": 1.19
+   },
+   {
+    "id": "stack-of-tofu-4pc",
+    "nome": "tofu",
+    "parole": "tofu",
+    "grammi": 95.0,
+    "kcal": 72.2,
+    "grassi": 8.94,
+    "carboidrati": 4.47,
+    "proteine": 15.65
+   }
+  ],
+  "foto": "inclinata",
+  "file_originale": "nutritionverse-manual/nutritionverse-manual/images/dish_107_IMG_8740_jpeg.rf.a6374540216a85ed4e40f09eed06affc.jpg",
+  "gruppo": "verifica"
+ },
+ {
+  "id": "nv_149",
+  "kcal": 378.5,
+  "grammi": 233.0,
+  "grassi": 18.0,
+  "carboidrati": 6.6,
+  "proteine": 45.6,
+  "ingredienti": [
+   {
+    "id": "half-shrimp-salad-roll",
+    "nome": "shrimp salad roll",
+    "parole": "roll|involtin|rotol",
+    "grammi": 52.0,
+    "kcal": 23.4,
+    "grassi": 0.55,
+    "carboidrati": 1.46,
+    "proteine": 3.2
+   },
+   {
+    "id": "half-minced-shrimp",
+    "nome": "minced shrimp",
+    "parole": "shrimp|prawn|gamber",
+    "grammi": 42.0,
+    "kcal": 101.64,
+    "grassi": 5.16,
+    "carboidrati": 4.82,
+    "proteine": 8.98
+   },
+   {
+    "id": "chicken-leg",
+    "nome": "chicken leg",
+    "parole": "chicken|poll|drumstick",
+    "grammi": 119.0,
+    "kcal": 218.96,
+    "grassi": 10.7,
+    "carboidrati": 0.0,
+    "proteine": 28.6
+   },
+   {
+    "id": "salad-beef-strip",
+    "nome": "beef strips",
+    "parole": "beef|manz|carne|meat",
+    "grammi": 20.0,
+    "kcal": 34.48,
+    "grassi": 1.56,
+    "carboidrati": 0.34,
+    "proteine": 4.82
+   }
+  ],
+  "foto": "inclinata",
+  "file_originale": "nutritionverse-manual/nutritionverse-manual/images/dish_149_IMG_0216_jpeg.rf.643620eeb238548847d926daa6f76f01.jpg",
+  "gruppo": "taratura"
+ },
+ {
+  "id": "nv_214",
+  "kcal": 635.9,
+  "grammi": 236.0,
+  "grassi": 33.6,
+  "carboidrati": 42.8,
+  "proteine": 40.2,
+  "ingredienti": [
+   {
+    "id": "chicken-wing",
+    "nome": "chicken wings",
+    "parole": "chicken|poll|wing|alett",
+    "grammi": 129.0,
+    "kcal": 399.9,
+    "grassi": 25.92,
+    "carboidrati": 14.43,
+    "proteine": 27.27
+   },
+   {
+    "id": "french-fry",
+    "nome": "french fries",
+    "parole": "fries|french fr|patat|potato",
+    "grammi": 10.0,
+    "kcal": 31.2,
+    "grassi": 1.48,
+    "carboidrati": 4.14,
+    "proteine": 0.34
+   },
+   {
+    "id": "half-minced-shrimp",
+    "nome": "minced shrimp",
+    "parole": "shrimp|prawn|gamber",
+    "grammi": 42.0,
+    "kcal": 101.64,
+    "grassi": 5.16,
+    "carboidrati": 4.82,
+    "proteine": 8.98
+   },
+   {
+    "id": "toast-with-strawberry-jam",
+    "nome": "toast with strawberry jam",
+    "parole": "toast|bread|\\bpan[ei]\\b|jam|marmell|confettur",
+    "grammi": 55.0,
+    "kcal": 103.2,
+    "grassi": 1.05,
+    "carboidrati": 19.45,
+    "proteine": 3.61
+   }
+  ],
+  "foto": "inclinata",
+  "file_originale": "nutritionverse-manual/nutritionverse-manual/images/dish_214_IMG_2489_jpeg.rf.2a6031566a70aaac2eb48a8fad941f22.jpg",
+  "gruppo": "verifica"
+ },
+ {
+  "id": "nv_185",
+  "kcal": 533.2,
+  "grammi": 237.0,
+  "grassi": 25.0,
+  "carboidrati": 19.2,
+  "proteine": 55.2,
+  "ingredienti": [
+   {
+    "id": "costco-tuna-rice-ball",
+    "nome": "tuna rice ball",
+    "parole": "onigiri|rice|\\briso\\b|tuna|tonn|sushi",
+    "grammi": 42.0,
+    "kcal": 67.2,
+    "grassi": 0.2,
+    "carboidrati": 14.02,
+    "proteine": 1.99
+   },
+   {
+    "id": "rib",
+    "nome": "ribs",
+    "parole": "\\bribs?\\b|costin|costol|puntin",
+    "grammi": 133.0,
+    "kcal": 329.84,
+    "grassi": 18.1,
+    "carboidrati": 0.0,
+    "proteine": 39.41
+   },
+   {
+    "id": "half-minced-shrimp",
+    "nome": "minced shrimp",
+    "parole": "shrimp|prawn|gamber",
+    "grammi": 42.0,
+    "kcal": 101.64,
+    "grassi": 5.16,
+    "carboidrati": 4.82,
+    "proteine": 8.98
+   },
+   {
+    "id": "salad-beef-strip",
+    "nome": "beef strips",
+    "parole": "beef|manz|carne|meat",
+    "grammi": 20.0,
+    "kcal": 34.48,
+    "grassi": 1.56,
+    "carboidrati": 0.34,
+    "proteine": 4.82
+   }
+  ],
+  "foto": "inclinata",
+  "file_originale": "nutritionverse-manual/nutritionverse-manual/images/dish_185_IMG_1445_jpeg.rf.9a2324d3dd32682c7b5387132c01f278.jpg",
+  "gruppo": "taratura"
+ },
+ {
+  "id": "nv_126",
+  "kcal": 107.1,
+  "grammi": 238.0,
+  "grassi": 2.5,
+  "carboidrati": 6.7,
+  "proteine": 14.6,
+  "ingredienti": [
+   {
+    "id": "shrimp-salad-roll",
+    "nome": "shrimp salad roll",
+    "parole": "roll|involtin|rotol",
+    "grammi": 238.0,
+    "kcal": 107.1,
+    "grassi": 2.5,
+    "carboidrati": 6.66,
+    "proteine": 14.64
+   }
+  ],
+  "foto": "inclinata",
+  "file_originale": "nutritionverse-manual/nutritionverse-manual/images/dish_126_IMG_9366_jpeg.rf.58abd3ebaffaed45b5b4c7fe424fba5a.jpg",
+  "gruppo": "verifica"
+ },
+ {
+  "id": "nv_052",
+  "kcal": 596.2,
+  "grammi": 242.0,
+  "grassi": 20.6,
+  "carboidrati": 30.0,
+  "proteine": 67.0,
+  "ingredienti": [
+   {
+    "id": "salad-chicken-strip",
+    "nome": "chicken strips",
+    "parole": "chicken|poll",
+    "grammi": 29.0,
+    "kcal": 43.79,
+    "grassi": 0.92,
+    "carboidrati": 0.0,
+    "proteine": 8.86
+   },
+   {
+    "id": "steak",
+    "nome": "steak",
+    "parole": "steak|bistecc|beef|manz|tagliat",
+    "grammi": 153.0,
+    "kcal": 374.85,
+    "grassi": 15.54,
+    "carboidrati": 0.0,
+    "proteine": 53.47
+   },
+   {
+    "id": "plain-toast",
+    "nome": "toast",
+    "parole": "toast|bread|\\bpan[ei]\\b|fett. di pan",
+    "grammi": 40.0,
+    "kcal": 115.2,
+    "grassi": 1.17,
+    "carboidrati": 21.71,
+    "proteine": 4.03
+   },
+   {
+    "id": "french-fry",
+    "nome": "french fries",
+    "parole": "fries|french fr|patat|potato",
+    "grammi": 20.0,
+    "kcal": 62.4,
+    "grassi": 2.96,
+    "carboidrati": 8.28,
+    "proteine": 0.68
+   }
+  ],
+  "foto": "inclinata",
+  "file_originale": "nutritionverse-manual/nutritionverse-manual/images/dish_52_IMG_6841_jpeg.rf.deeb34d468366b90892d8d4087fc7cad.jpg",
+  "gruppo": "taratura"
+ },
+ {
+  "id": "nv_089",
+  "kcal": 164.2,
+  "grammi": 251.0,
+  "grassi": 9.3,
+  "carboidrati": 26.4,
+  "proteine": 16.1,
+  "ingredienti": [
+   {
+    "id": "red-apple",
+    "nome": "red apple",
+    "parole": "apple|\\bmel[ae]\\b",
+    "grammi": 156.0,
+    "kcal": 92.04,
+    "grassi": 0.31,
+    "carboidrati": 21.93,
+    "proteine": 0.42
+   },
+   {
+    "id": "stack-of-tofu-4pc",
+    "nome": "tofu",
+    "parole": "tofu",
+    "grammi": 95.0,
+    "kcal": 72.2,
+    "grassi": 8.94,
+    "carboidrati": 4.47,
+    "proteine": 15.65
+   }
+  ],
+  "foto": "inclinata",
+  "file_originale": "nutritionverse-manual/nutritionverse-manual/images/dish_89_IMG_8072_jpeg.rf.932d6ac42ffc91430fb0b3022fa406be.jpg",
+  "gruppo": "verifica"
+ },
+ {
+  "id": "nv_047",
+  "kcal": 521.0,
+  "grammi": 252.0,
+  "grassi": 20.3,
+  "carboidrati": 25.6,
+  "proteine": 56.6,
+  "ingredienti": [
+   {
+    "id": "steak",
+    "nome": "steak",
+    "parole": "steak|bistecc|beef|manz|tagliat",
+    "grammi": 153.0,
+    "kcal": 374.85,
+    "grassi": 15.54,
+    "carboidrati": 0.0,
+    "proteine": 53.47
+   },
+   {
+    "id": "corn",
+    "nome": "corn",
+    "parole": "\\bcorn|\\bmais\\b|pannocch",
+    "grammi": 79.0,
+    "kcal": 83.74,
+    "grassi": 1.86,
+    "carboidrati": 17.29,
+    "proteine": 2.42
+   },
+   {
+    "id": "french-fry",
+    "nome": "french fries",
+    "parole": "fries|french fr|patat|potato",
+    "grammi": 20.0,
+    "kcal": 62.4,
+    "grassi": 2.96,
+    "carboidrati": 8.28,
+    "proteine": 0.68
+   }
+  ],
+  "foto": "inclinata",
+  "file_originale": "nutritionverse-manual/nutritionverse-manual/images/dish_47_IMG_6354_jpeg.rf.05ecd751c143e90cd09cf03e8e0d7f6e.jpg",
+  "gruppo": "taratura"
+ },
+ {
+  "id": "nv_026",
+  "kcal": 695.5,
+  "grammi": 252.0,
+  "grassi": 34.2,
+  "carboidrati": 69.0,
+  "proteine": 27.6,
+  "ingredienti": [
+   {
+    "id": "chicken-sandwich",
+    "nome": "chicken sandwich",
+    "parole": "sandwich|panin|burger",
+    "grammi": 252.0,
+    "kcal": 695.52,
+    "grassi": 34.25,
+    "carboidrati": 69.05,
+    "proteine": 27.57
+   }
+  ],
+  "foto": "inclinata",
+  "file_originale": "nutritionverse-manual/nutritionverse-manual/images/dish_26_IMG_6424_jpeg.rf.df8c3131f84d2accd0be103a92856053.jpg",
+  "gruppo": "verifica"
+ },
+ {
+  "id": "nv_158",
+  "kcal": 562.3,
+  "grammi": 253.0,
+  "grassi": 34.2,
+  "carboidrati": 17.6,
+  "proteine": 44.1,
+  "ingredienti": [
+   {
+    "id": "pork-feet",
+    "nome": "pork feet",
+    "parole": "pork|maial|piedin|zampon|trotter|hock|stinc",
+    "grammi": 176.0,
+    "kcal": 418.88,
+    "grassi": 28.24,
+    "carboidrati": 0.0,
+    "proteine": 38.6
+   },
+   {
+    "id": "half-shrimp-salad-roll",
+    "nome": "shrimp salad roll",
+    "parole": "roll|involtin|rotol",
+    "grammi": 52.0,
+    "kcal": 23.4,
+    "grassi": 0.55,
+    "carboidrati": 1.46,
+    "proteine": 3.2
+   },
+   {
+    "id": "captain-crunch-granola-bar",
+    "nome": "cereal bar",
+    "parole": "granola|barrett|cereal|muesli|\\bbar\\b",
+    "grammi": 25.0,
+    "kcal": 120.0,
+    "grassi": 5.38,
+    "carboidrati": 16.1,
+    "proteine": 2.25
+   }
+  ],
+  "foto": "inclinata",
+  "file_originale": "nutritionverse-manual/nutritionverse-manual/images/dish_158_IMG_0470_jpeg.rf.52f425aa8a2d12142c3a08d6b0c3cb33.jpg",
+  "gruppo": "taratura"
+ },
+ {
+  "id": "nv_044",
+  "kcal": 512.0,
+  "grammi": 257.0,
+  "grassi": 19.2,
+  "carboidrati": 8.3,
+  "proteine": 70.1,
+  "ingredienti": [
+   {
+    "id": "steak",
+    "nome": "steak",
+    "parole": "steak|bistecc|beef|manz|tagliat",
+    "grammi": 153.0,
+    "kcal": 374.85,
+    "grassi": 15.54,
+    "carboidrati": 0.0,
+    "proteine": 53.47
+   },
+   {
+    "id": "lobster",
+    "nome": "lobster",
+    "parole": "lobster|aragost|astic",
+    "grammi": 84.0,
+    "kcal": 74.76,
+    "grassi": 0.72,
+    "carboidrati": 0.0,
+    "proteine": 15.96
+   },
+   {
+    "id": "french-fry",
+    "nome": "french fries",
+    "parole": "fries|french fr|patat|potato",
+    "grammi": 20.0,
+    "kcal": 62.4,
+    "grassi": 2.96,
+    "carboidrati": 8.28,
+    "proteine": 0.68
+   }
+  ],
+  "foto": "inclinata",
+  "file_originale": "nutritionverse-manual/nutritionverse-manual/images/dish_44_IMG_6612_jpeg.rf.ffe67b429a9ff710576b3efdf2a732b0.jpg",
+  "gruppo": "verifica"
+ },
+ {
+  "id": "nv_203",
+  "kcal": 545.7,
+  "grammi": 262.0,
+  "grassi": 23.6,
+  "carboidrati": 23.6,
+  "proteine": 55.8,
+  "ingredienti": [
+   {
+    "id": "costco-salad-sushi-roll-1",
+    "nome": "salad sushi roll",
+    "parole": "sushi|maki|roll",
+    "grammi": 54.0,
+    "kcal": 63.18,
+    "grassi": 0.12,
+    "carboidrati": 13.9,
+    "proteine": 1.18
+   },
+   {
+    "id": "rib",
+    "nome": "ribs",
+    "parole": "\\bribs?\\b|costin|costol|puntin",
+    "grammi": 133.0,
+    "kcal": 329.84,
+    "grassi": 18.1,
+    "carboidrati": 0.0,
+    "proteine": 39.41
+   },
+   {
+    "id": "costco-shrimp-sushi-roll-1",
+    "nome": "shrimp sushi roll",
+    "parole": "sushi|maki|roll",
+    "grammi": 29.0,
+    "kcal": 46.4,
+    "grassi": 0.14,
+    "carboidrati": 9.68,
+    "proteine": 1.38
+   },
+   {
+    "id": "veal-kebab-piece",
+    "nome": "veal kebab",
+    "parole": "kebab|veal|vitell|beef|manz|carne|meat|spiedin|skewer",
+    "grammi": 46.0,
+    "kcal": 106.26,
+    "grassi": 5.24,
+    "carboidrati": 0.0,
+    "proteine": 13.84
+   }
+  ],
+  "foto": "inclinata",
+  "file_originale": "nutritionverse-manual/nutritionverse-manual/images/dish_203_IMG_2105_jpeg.rf.1e7685fa2af807c7415d1c06e9e5383c.jpg",
+  "gruppo": "taratura"
+ },
+ {
+  "id": "nv_055",
+  "kcal": 366.9,
+  "grammi": 263.0,
+  "grassi": 17.9,
+  "carboidrati": 26.2,
+  "proteine": 45.3,
+  "ingredienti": [
+   {
+    "id": "lobster",
+    "nome": "lobster",
+    "parole": "lobster|aragost|astic",
+    "grammi": 84.0,
+    "kcal": 74.76,
+    "grassi": 0.72,
+    "carboidrati": 0.0,
+    "proteine": 15.96
+   },
+   {
+    "id": "plain-toast",
+    "nome": "toast",
+    "parole": "toast|bread|\\bpan[ei]\\b|fett. di pan",
+    "grammi": 40.0,
+    "kcal": 115.2,
+    "grassi": 1.17,
+    "carboidrati": 21.71,
+    "proteine": 4.03
+   },
+   {
+    "id": "stack-of-tofu-4pc",
+    "nome": "tofu",
+    "parole": "tofu",
+    "grammi": 95.0,
+    "kcal": 72.2,
+    "grassi": 8.94,
+    "carboidrati": 4.47,
+    "proteine": 15.65
+   },
+   {
+    "id": "pork-feet",
+    "nome": "pork feet",
+    "parole": "pork|maial|piedin|zampon|trotter|hock|stinc",
+    "grammi": 44.0,
+    "kcal": 104.72,
+    "grassi": 7.06,
+    "carboidrati": 0.0,
+    "proteine": 9.65
+   }
+  ],
+  "foto": "inclinata",
+  "file_originale": "nutritionverse-manual/nutritionverse-manual/images/dish_55_IMG_6906_jpeg.rf.3750c9495516c4716cba11a6b4f4c4e5.jpg",
+  "gruppo": "verifica"
+ },
+ {
+  "id": "nv_111",
+  "kcal": 552.5,
+  "grammi": 264.0,
+  "grassi": 25.3,
+  "carboidrati": 12.1,
+  "proteine": 63.1,
+  "ingredienti": [
+   {
+    "id": "meatball",
+    "nome": "meatballs",
+    "parole": "meatball|polpett",
+    "grammi": 111.0,
+    "kcal": 177.6,
+    "grassi": 9.78,
+    "carboidrati": 12.06,
+    "proteine": 9.66
+   },
+   {
+    "id": "steak",
+    "nome": "steak",
+    "parole": "steak|bistecc|beef|manz|tagliat",
+    "grammi": 153.0,
+    "kcal": 374.85,
+    "grassi": 15.54,
+    "carboidrati": 0.0,
+    "proteine": 53.47
+   }
+  ],
+  "foto": "inclinata",
+  "file_originale": "nutritionverse-manual/nutritionverse-manual/images/dish_111_IMG_8895_jpeg.rf.e44eb6d721aa21e322abff0c6b461f66.jpg",
+  "gruppo": "taratura"
+ },
+ {
+  "id": "nv_147",
+  "kcal": 468.3,
+  "grammi": 265.0,
+  "grassi": 21.8,
+  "carboidrati": 23.4,
+  "proteine": 43.2,
+  "ingredienti": [
+   {
+    "id": "half-shrimp-salad-roll",
+    "nome": "shrimp salad roll",
+    "parole": "roll|involtin|rotol",
+    "grammi": 52.0,
+    "kcal": 23.4,
+    "grassi": 0.55,
+    "carboidrati": 1.46,
+    "proteine": 3.2
+   },
+   {
+    "id": "chicken-leg",
+    "nome": "chicken leg",
+    "parole": "chicken|poll|drumstick",
+    "grammi": 119.0,
+    "kcal": 218.96,
+    "grassi": 10.7,
+    "carboidrati": 0.0,
+    "proteine": 28.6
+   },
+   {
+    "id": "cucumber-piece",
+    "nome": "cucumber",
+    "parole": "cucumber|cetriol",
+    "grammi": 27.0,
+    "kcal": 4.32,
+    "grassi": 0.03,
+    "carboidrati": 0.98,
+    "proteine": 0.18
+   },
+   {
+    "id": "half-minced-shrimp",
+    "nome": "minced shrimp",
+    "parole": "shrimp|prawn|gamber",
+    "grammi": 42.0,
+    "kcal": 101.64,
+    "grassi": 5.16,
+    "carboidrati": 4.82,
+    "proteine": 8.98
+   },
+   {
+    "id": "captain-crunch-granola-bar",
+    "nome": "cereal bar",
+    "parole": "granola|barrett|cereal|muesli|\\bbar\\b",
+    "grammi": 25.0,
+    "kcal": 120.0,
+    "grassi": 5.38,
+    "carboidrati": 16.1,
+    "proteine": 2.25
+   }
+  ],
+  "foto": "inclinata",
+  "file_originale": "nutritionverse-manual/nutritionverse-manual/images/dish_147_IMG_0140_jpeg.rf.854523fbc7f036972fd123f46ceef0a8.jpg",
+  "gruppo": "verifica"
+ },
+ {
+  "id": "nv_023",
+  "kcal": 659.7,
+  "grammi": 266.0,
+  "grassi": 36.2,
+  "carboidrati": 0.0,
+  "proteine": 78.8,
+  "ingredienti": [
+   {
+    "id": "rib",
+    "nome": "ribs",
+    "parole": "\\bribs?\\b|costin|costol|puntin",
+    "grammi": 266.0,
+    "kcal": 659.68,
+    "grassi": 36.2,
+    "carboidrati": 0.0,
+    "proteine": 78.82
+   }
+  ],
+  "foto": "inclinata",
+  "file_originale": "nutritionverse-manual/nutritionverse-manual/images/dish_23_IMG_5731_jpeg.rf.1a805064a0496a7138ca82106fb7c641.jpg",
+  "gruppo": "taratura"
+ },
+ {
+  "id": "nv_090",
+  "kcal": 260.2,
+  "grammi": 271.0,
+  "grassi": 13.6,
+  "carboidrati": 39.3,
+  "proteine": 17.9,
+  "ingredienti": [
+   {
+    "id": "nature-valley-granola-bar",
+    "nome": "granola bar",
+    "parole": "granola|barrett|cereal|muesli|\\bbar\\b",
+    "grammi": 20.0,
+    "kcal": 96.0,
+    "grassi": 4.3,
+    "carboidrati": 12.88,
+    "proteine": 1.8
+   },
+   {
+    "id": "red-apple",
+    "nome": "red apple",
+    "parole": "apple|\\bmel[ae]\\b",
+    "grammi": 156.0,
+    "kcal": 92.04,
+    "grassi": 0.31,
+    "carboidrati": 21.93,
+    "proteine": 0.42
+   },
+   {
+    "id": "stack-of-tofu-4pc",
+    "nome": "tofu",
+    "parole": "tofu",
+    "grammi": 95.0,
+    "kcal": 72.2,
+    "grassi": 8.94,
+    "carboidrati": 4.47,
+    "proteine": 15.65
+   }
+  ],
+  "foto": "inclinata",
+  "file_originale": "nutritionverse-manual/nutritionverse-manual/images/dish_90_IMG_8109_jpeg.rf.82857a276820818541f9650f59c056f2.jpg",
+  "gruppo": "verifica"
+ },
+ {
+  "id": "nv_088",
+  "kcal": 284.2,
+  "grammi": 276.0,
+  "grassi": 14.6,
+  "carboidrati": 42.5,
+  "proteine": 18.3,
+  "ingredienti": [
+   {
+    "id": "captain-crunch-granola-bar",
+    "nome": "cereal bar",
+    "parole": "granola|barrett|cereal|muesli|\\bbar\\b",
+    "grammi": 25.0,
+    "kcal": 120.0,
+    "grassi": 5.38,
+    "carboidrati": 16.1,
+    "proteine": 2.25
+   },
+   {
+    "id": "red-apple",
+    "nome": "red apple",
+    "parole": "apple|\\bmel[ae]\\b",
+    "grammi": 156.0,
+    "kcal": 92.04,
+    "grassi": 0.31,
+    "carboidrati": 21.93,
+    "proteine": 0.42
+   },
+   {
+    "id": "stack-of-tofu-4pc",
+    "nome": "tofu",
+    "parole": "tofu",
+    "grammi": 95.0,
+    "kcal": 72.2,
+    "grassi": 8.94,
+    "carboidrati": 4.47,
+    "proteine": 15.65
+   }
+  ],
+  "foto": "inclinata",
+  "file_originale": "nutritionverse-manual/nutritionverse-manual/images/dish_88_IMG_8030_jpeg.rf.319d6e8124ab77fd7d6d2a96c4b26e30.jpg",
+  "gruppo": "taratura"
+ },
+ {
+  "id": "nv_179",
+  "kcal": 550.6,
+  "grammi": 282.0,
+  "grassi": 26.2,
+  "carboidrati": 57.3,
+  "proteine": 22.2,
+  "ingredienti": [
+   {
+    "id": "red-apple",
+    "nome": "red apple",
+    "parole": "apple|\\bmel[ae]\\b",
+    "grammi": 156.0,
+    "kcal": 92.04,
+    "grassi": 0.31,
+    "carboidrati": 21.93,
+    "proteine": 0.42
+   },
+   {
+    "id": "nature-valley-granola-bar",
+    "nome": "granola bar",
+    "parole": "granola|barrett|cereal|muesli|\\bbar\\b",
+    "grammi": 40.0,
+    "kcal": 192.0,
+    "grassi": 8.6,
+    "carboidrati": 25.76,
+    "proteine": 3.6
+   },
+   {
+    "id": "chicken-wing",
+    "nome": "chicken wings",
+    "parole": "chicken|poll|wing|alett",
+    "grammi": 86.0,
+    "kcal": 266.6,
+    "grassi": 17.28,
+    "carboidrati": 9.62,
+    "proteine": 18.18
+   }
+  ],
+  "foto": "inclinata",
+  "file_originale": "nutritionverse-manual/nutritionverse-manual/images/dish_179_IMG_1227_jpeg.rf.6be3e513b7e4cf55aa0b50294f9b8fb3.jpg",
+  "gruppo": "verifica"
+ },
+ {
+  "id": "nv_187",
+  "kcal": 747.7,
+  "grammi": 285.0,
+  "grassi": 38.1,
+  "carboidrati": 9.6,
+  "proteine": 85.5,
+  "ingredienti": [
+   {
+    "id": "steak",
+    "nome": "steak",
+    "parole": "steak|bistecc|beef|manz|tagliat",
+    "grammi": 153.0,
+    "kcal": 374.85,
+    "grassi": 15.54,
+    "carboidrati": 0.0,
+    "proteine": 53.47
+   },
+   {
+    "id": "veal-kebab-piece",
+    "nome": "veal kebab",
+    "parole": "kebab|veal|vitell|beef|manz|carne|meat|spiedin|skewer",
+    "grammi": 46.0,
+    "kcal": 106.26,
+    "grassi": 5.24,
+    "carboidrati": 0.0,
+    "proteine": 13.84
+   },
+   {
+    "id": "chicken-wing",
+    "nome": "chicken wings",
+    "parole": "chicken|poll|wing|alett",
+    "grammi": 86.0,
+    "kcal": 266.6,
+    "grassi": 17.28,
+    "carboidrati": 9.62,
+    "proteine": 18.18
+   }
+  ],
+  "foto": "inclinata",
+  "file_originale": "nutritionverse-manual/nutritionverse-manual/images/dish_187_IMG_1505_jpeg.rf.ed9f7d4e38be8131c1195950ab8e3056.jpg",
+  "gruppo": "taratura"
+ },
+ {
+  "id": "nv_192",
+  "kcal": 747.7,
+  "grammi": 285.0,
+  "grassi": 38.1,
+  "carboidrati": 9.6,
+  "proteine": 85.5,
+  "ingredienti": [
+   {
+    "id": "steak",
+    "nome": "steak",
+    "parole": "steak|bistecc|beef|manz|tagliat",
+    "grammi": 153.0,
+    "kcal": 374.85,
+    "grassi": 15.54,
+    "carboidrati": 0.0,
+    "proteine": 53.47
+   },
+   {
+    "id": "veal-kebab-piece",
+    "nome": "veal kebab",
+    "parole": "kebab|veal|vitell|beef|manz|carne|meat|spiedin|skewer",
+    "grammi": 46.0,
+    "kcal": 106.26,
+    "grassi": 5.24,
+    "carboidrati": 0.0,
+    "proteine": 13.84
+   },
+   {
+    "id": "chicken-wing",
+    "nome": "chicken wings",
+    "parole": "chicken|poll|wing|alett",
+    "grammi": 86.0,
+    "kcal": 266.6,
+    "grassi": 17.28,
+    "carboidrati": 9.62,
+    "proteine": 18.18
+   }
+  ],
+  "foto": "inclinata",
+  "file_originale": "nutritionverse-manual/nutritionverse-manual/images/dish_192_IMG_1704_jpeg.rf.2bbc872744653cdb71bb36f4f96a7e4d.jpg",
+  "gruppo": "verifica"
+ },
+ {
+  "id": "nv_028",
+  "kcal": 810.7,
+  "grammi": 292.0,
+  "grassi": 35.4,
+  "carboidrati": 90.8,
+  "proteine": 31.6,
+  "ingredienti": [
+   {
+    "id": "chicken-sandwich",
+    "nome": "chicken sandwich",
+    "parole": "sandwich|panin|burger",
+    "grammi": 252.0,
+    "kcal": 695.52,
+    "grassi": 34.25,
+    "carboidrati": 69.05,
+    "proteine": 27.57
+   },
+   {
+    "id": "plain-toast",
+    "nome": "toast",
+    "parole": "toast|bread|\\bpan[ei]\\b|fett. di pan",
+    "grammi": 40.0,
+    "kcal": 115.2,
+    "grassi": 1.17,
+    "carboidrati": 21.71,
+    "proteine": 4.03
+   }
+  ],
+  "foto": "inclinata",
+  "file_originale": "nutritionverse-manual/nutritionverse-manual/images/dish_28_IMG_5911_jpeg.rf.f9fde3195f8ca18f2db04bd63acd8d5d.jpg",
+  "gruppo": "taratura"
+ },
+ {
+  "id": "nv_219",
+  "kcal": 642.3,
+  "grammi": 292.0,
+  "grassi": 28.5,
+  "carboidrati": 4.3,
+  "proteine": 84.8,
+  "ingredienti": [
+   {
+    "id": "salad-beef-strip",
+    "nome": "beef strips",
+    "parole": "beef|manz|carne|meat",
+    "grammi": 10.0,
+    "kcal": 17.24,
+    "grassi": 0.78,
+    "carboidrati": 0.17,
+    "proteine": 2.41
+   },
+   {
+    "id": "steak",
+    "nome": "steak",
+    "parole": "steak|bistecc|beef|manz|tagliat",
+    "grammi": 153.0,
+    "kcal": 374.85,
+    "grassi": 15.54,
+    "carboidrati": 0.0,
+    "proteine": 53.47
+   },
+   {
+    "id": "chicken-leg",
+    "nome": "chicken leg",
+    "parole": "chicken|poll|drumstick",
+    "grammi": 119.0,
+    "kcal": 218.96,
+    "grassi": 10.7,
+    "carboidrati": 0.0,
+    "proteine": 28.6
+   },
+   {
+    "id": "french-fry",
+    "nome": "french fries",
+    "parole": "fries|french fr|patat|potato",
+    "grammi": 10.0,
+    "kcal": 31.2,
+    "grassi": 1.48,
+    "carboidrati": 4.14,
+    "proteine": 0.34
+   }
+  ],
+  "foto": "inclinata",
+  "file_originale": "nutritionverse-manual/nutritionverse-manual/images/dish_219_IMG_2681_jpeg.rf.aa9fe71682a3b0827dfbaa8b84de03f5.jpg",
+  "gruppo": "verifica"
+ },
+ {
+  "id": "nv_027",
+  "kcal": 775.9,
+  "grammi": 295.0,
+  "grassi": 30.0,
+  "carboidrati": 87.2,
+  "proteine": 39.2,
+  "ingredienti": [
+   {
+    "id": "hamburger",
+    "nome": "hamburger",
+    "parole": "burger|panin",
+    "grammi": 295.0,
+    "kcal": 775.85,
+    "grassi": 30.03,
+    "carboidrati": 87.23,
+    "proteine": 39.24
+   }
+  ],
+  "foto": "inclinata",
+  "file_originale": "nutritionverse-manual/nutritionverse-manual/images/dish_27_IMG_5845_jpeg.rf.bf5b06868f2ba366d630652023875109.jpg",
+  "gruppo": "taratura"
+ },
+ {
+  "id": "nv_209",
+  "kcal": 730.4,
+  "grammi": 300.0,
+  "grassi": 38.5,
+  "carboidrati": 26.3,
+  "proteine": 66.5,
+  "ingredienti": [
+   {
+    "id": "chicken-wing",
+    "nome": "chicken wings",
+    "parole": "chicken|poll|wing|alett",
+    "grammi": 86.0,
+    "kcal": 266.6,
+    "grassi": 17.28,
+    "carboidrati": 9.62,
+    "proteine": 18.18
+   },
+   {
+    "id": "crispy-pork-rib",
+    "nome": "crispy pork ribs",
+    "parole": "\\bribs?\\b|costin|costol|puntin|pork|maial",
+    "grammi": 25.0,
+    "kcal": 56.0,
+    "grassi": 2.95,
+    "carboidrati": 0.0,
+    "proteine": 6.92
+   },
+   {
+    "id": "rib",
+    "nome": "ribs",
+    "parole": "\\bribs?\\b|costin|costol|puntin",
+    "grammi": 133.0,
+    "kcal": 329.84,
+    "grassi": 18.1,
+    "carboidrati": 0.0,
+    "proteine": 39.41
+   },
+   {
+    "id": "costco-shrimp-sushi-roll-1",
+    "nome": "shrimp sushi roll",
+    "parole": "sushi|maki|roll",
+    "grammi": 29.0,
+    "kcal": 46.4,
+    "grassi": 0.14,
+    "carboidrati": 9.68,
+    "proteine": 1.38
+   },
+   {
+    "id": "costco-salad-sushi-roll-1",
+    "nome": "salad sushi roll",
+    "parole": "sushi|maki|roll",
+    "grammi": 27.0,
+    "kcal": 31.59,
+    "grassi": 0.06,
+    "carboidrati": 6.95,
+    "proteine": 0.59
+   }
+  ],
+  "foto": "inclinata",
+  "file_originale": "nutritionverse-manual/nutritionverse-manual/images/dish_209_IMG_2326_jpeg.rf.d0096f023a72e42d48170da0377afeca.jpg",
+  "gruppo": "verifica"
+ },
+ {
+  "id": "nv_024",
+  "kcal": 674.4,
+  "grammi": 302.0,
+  "grassi": 36.3,
+  "carboidrati": 3.4,
+  "proteine": 79.2,
+  "ingredienti": [
+   {
+    "id": "rib",
+    "nome": "ribs",
+    "parole": "\\bribs?\\b|costin|costol|puntin",
+    "grammi": 266.0,
+    "kcal": 659.68,
+    "grassi": 36.2,
+    "carboidrati": 0.0,
+    "proteine": 78.82
+   },
+   {
+    "id": "carrot",
+    "nome": "carrot",
+    "parole": "carrot|carot",
+    "grammi": 36.0,
+    "kcal": 14.76,
+    "grassi": 0.08,
+    "carboidrati": 3.44,
+    "proteine": 0.32
+   }
+  ],
+  "foto": "inclinata",
+  "file_originale": "nutritionverse-manual/nutritionverse-manual/images/dish_24_IMG_5773_jpeg.rf.2169c716b648c89c817b81be74b50cbe.jpg",
+  "gruppo": "taratura"
+ },
+ {
+  "id": "nv_108",
+  "kcal": 399.1,
+  "grammi": 307.0,
+  "grassi": 16.4,
+  "carboidrati": 42.5,
+  "proteine": 20.1,
+  "ingredienti": [
+   {
+    "id": "lasagna",
+    "nome": "lasagna",
+    "parole": "lasagn",
+    "grammi": 307.0,
+    "kcal": 399.1,
+    "grassi": 16.36,
+    "carboidrati": 42.49,
+    "proteine": 20.08
+   }
+  ],
+  "foto": "inclinata",
+  "file_originale": "nutritionverse-manual/nutritionverse-manual/images/dish_108_IMG_8780_jpeg.rf.2b0cad313e5cec4c40d5212ebdbeb19e.jpg",
+  "gruppo": "verifica"
+ },
+ {
+  "id": "nv_029",
+  "kcal": 798.7,
+  "grammi": 307.0,
+  "grassi": 35.3,
+  "carboidrati": 88.5,
+  "proteine": 31.2,
+  "ingredienti": [
+   {
+    "id": "chicken-sandwich",
+    "nome": "chicken sandwich",
+    "parole": "sandwich|panin|burger",
+    "grammi": 252.0,
+    "kcal": 695.52,
+    "grassi": 34.25,
+    "carboidrati": 69.05,
+    "proteine": 27.57
+   },
+   {
+    "id": "toast-with-strawberry-jam",
+    "nome": "toast with strawberry jam",
+    "parole": "toast|bread|\\bpan[ei]\\b|jam|marmell|confettur",
+    "grammi": 55.0,
+    "kcal": 103.2,
+    "grassi": 1.05,
+    "carboidrati": 19.45,
+    "proteine": 3.61
+   }
+  ],
+  "foto": "inclinata",
+  "file_originale": "nutritionverse-manual/nutritionverse-manual/images/dish_29_IMG_6431_jpeg.rf.ae7d11defb02a58a3fb280bc30fa7c3b.jpg",
+  "gruppo": "taratura"
+ },
+ {
+  "id": "nv_073",
+  "kcal": 771.9,
+  "grammi": 309.0,
+  "grassi": 37.3,
+  "carboidrati": 21.2,
+  "proteine": 82.7,
+  "ingredienti": [
+   {
+    "id": "rib",
+    "nome": "ribs",
+    "parole": "\\bribs?\\b|costin|costol|puntin",
+    "grammi": 266.0,
+    "kcal": 659.68,
+    "grassi": 36.2,
+    "carboidrati": 0.0,
+    "proteine": 78.82
+   },
+   {
+    "id": "half-bread-loaf",
+    "nome": "bread loaf",
+    "parole": "bread|\\bpan[ei]\\b|panin|loaf|baguett|toast",
+    "grammi": 43.0,
+    "kcal": 112.23,
+    "grassi": 1.14,
+    "carboidrati": 21.16,
+    "proteine": 3.93
+   }
+  ],
+  "foto": "inclinata",
+  "file_originale": "nutritionverse-manual/nutritionverse-manual/images/dish_73_IMG_7433_jpeg.rf.9a886dc5be72e278bddfea69e6d3555c.jpg",
+  "gruppo": "verifica"
+ },
+ {
+  "id": "nv_177",
+  "kcal": 603.0,
+  "grammi": 316.0,
+  "grassi": 43.8,
+  "carboidrati": 44.3,
+  "proteine": 53.1,
+  "ingredienti": [
+   {
+    "id": "stack-of-tofu-4pc",
+    "nome": "tofu",
+    "parole": "tofu",
+    "grammi": 190.0,
+    "kcal": 144.4,
+    "grassi": 17.88,
+    "carboidrati": 8.94,
+    "proteine": 31.3
+   },
+   {
+    "id": "nature-valley-granola-bar",
+    "nome": "granola bar",
+    "parole": "granola|barrett|cereal|muesli|\\bbar\\b",
+    "grammi": 40.0,
+    "kcal": 192.0,
+    "grassi": 8.6,
+    "carboidrati": 25.76,
+    "proteine": 3.6
+   },
+   {
+    "id": "chicken-wing",
+    "nome": "chicken wings",
+    "parole": "chicken|poll|wing|alett",
+    "grammi": 86.0,
+    "kcal": 266.6,
+    "grassi": 17.28,
+    "carboidrati": 9.62,
+    "proteine": 18.18
+   }
+  ],
+  "foto": "inclinata",
+  "file_originale": "nutritionverse-manual/nutritionverse-manual/images/dish_177_IMG_1160_jpeg.rf.3ac0bca526b3e073eb9f314113f1926a.jpg",
+  "gruppo": "taratura"
+ },
+ {
+  "id": "nv_036",
+  "kcal": 675.2,
+  "grammi": 316.0,
+  "grassi": 25.9,
+  "carboidrati": 21.7,
+  "proteine": 86.9,
+  "ingredienti": [
+   {
+    "id": "crispy-pork-rib",
+    "nome": "crispy pork ribs",
+    "parole": "\\bribs?\\b|costin|costol|puntin|pork|maial",
+    "grammi": 75.0,
+    "kcal": 168.0,
+    "grassi": 8.85,
+    "carboidrati": 0.0,
+    "proteine": 20.76
+   },
+   {
+    "id": "lamb-shank",
+    "nome": "lamb shank",
+    "parole": "lamb|agnell|shank|stinc",
+    "grammi": 201.0,
+    "kcal": 391.95,
+    "grassi": 15.92,
+    "carboidrati": 0.0,
+    "proteine": 62.13
+   },
+   {
+    "id": "plain-toast",
+    "nome": "toast",
+    "parole": "toast|bread|\\bpan[ei]\\b|fett. di pan",
+    "grammi": 40.0,
+    "kcal": 115.2,
+    "grassi": 1.17,
+    "carboidrati": 21.71,
+    "proteine": 4.03
+   }
+  ],
+  "foto": "inclinata",
+  "file_originale": "nutritionverse-manual/nutritionverse-manual/images/dish_36_IMG_6490_jpeg.rf.f01172709b66dfe1edfb825fdcd9e47a.jpg",
+  "gruppo": "verifica"
+ },
+ {
+  "id": "nv_127",
+  "kcal": 310.4,
+  "grammi": 322.0,
+  "grassi": 12.8,
+  "carboidrati": 16.3,
+  "proteine": 32.6,
+  "ingredienti": [
+   {
+    "id": "shrimp-salad-roll",
+    "nome": "shrimp salad roll",
+    "parole": "roll|involtin|rotol",
+    "grammi": 238.0,
+    "kcal": 107.1,
+    "grassi": 2.5,
+    "carboidrati": 6.66,
+    "proteine": 14.64
+   },
+   {
+    "id": "half-minced-shrimp",
+    "nome": "minced shrimp",
+    "parole": "shrimp|prawn|gamber",
+    "grammi": 84.0,
+    "kcal": 203.28,
+    "grassi": 10.32,
+    "carboidrati": 9.64,
+    "proteine": 17.96
+   }
+  ],
+  "foto": "inclinata",
+  "file_originale": "nutritionverse-manual/nutritionverse-manual/images/dish_127_IMG_9401_jpeg.rf.9806a1d878bab17b03f1a12f46e53e9e.jpg",
+  "gruppo": "taratura"
+ },
+ {
+  "id": "nv_175",
+  "kcal": 529.7,
+  "grammi": 326.0,
+  "grassi": 34.7,
+  "carboidrati": 59.8,
+  "proteine": 41.9,
+  "ingredienti": [
+   {
+    "id": "meatball",
+    "nome": "meatballs",
+    "parole": "meatball|polpett",
+    "grammi": 74.0,
+    "kcal": 118.4,
+    "grassi": 6.52,
+    "carboidrati": 8.04,
+    "proteine": 6.44
+   },
+   {
+    "id": "chocolate-granola-bar",
+    "nome": "chocolate granola bar",
+    "parole": "granola|barrett|cereal|muesli|\\bbar\\b",
+    "grammi": 37.0,
+    "kcal": 146.89,
+    "grassi": 4.96,
+    "carboidrati": 26.7,
+    "proteine": 1.96
+   },
+   {
+    "id": "captain-crunch-granola-bar",
+    "nome": "cereal bar",
+    "parole": "granola|barrett|cereal|muesli|\\bbar\\b",
+    "grammi": 25.0,
+    "kcal": 120.0,
+    "grassi": 5.38,
+    "carboidrati": 16.1,
+    "proteine": 2.25
+   },
+   {
+    "id": "stack-of-tofu-4pc",
+    "nome": "tofu",
+    "parole": "tofu",
+    "grammi": 190.0,
+    "kcal": 144.4,
+    "grassi": 17.88,
+    "carboidrati": 8.94,
+    "proteine": 31.3
+   }
+  ],
+  "foto": "inclinata",
+  "file_originale": "nutritionverse-manual/nutritionverse-manual/images/dish_175_IMG_1056_jpeg.rf.db3c0a00867cf4c8712e328a6073b782.jpg",
+  "gruppo": "verifica"
+ },
+ {
+  "id": "nv_221",
+  "kcal": 411.1,
+  "grammi": 330.0,
+  "grassi": 13.7,
+  "carboidrati": 26.5,
+  "proteine": 43.1,
+  "ingredienti": [
+   {
+    "id": "chicken-leg",
+    "nome": "chicken leg",
+    "parole": "chicken|poll|drumstick",
+    "grammi": 119.0,
+    "kcal": 218.96,
+    "grassi": 10.7,
+    "carboidrati": 0.0,
+    "proteine": 28.6
+   },
+   {
+    "id": "plain-toast",
+    "nome": "toast",
+    "parole": "toast|bread|\\bpan[ei]\\b|fett. di pan",
+    "grammi": 40.0,
+    "kcal": 115.2,
+    "grassi": 1.17,
+    "carboidrati": 21.71,
+    "proteine": 4.03
+   },
+   {
+    "id": "shrimp-salad-roll",
+    "nome": "shrimp salad roll",
+    "parole": "roll|involtin|rotol",
+    "grammi": 119.0,
+    "kcal": 53.55,
+    "grassi": 1.25,
+    "carboidrati": 3.33,
+    "proteine": 7.32
+   },
+   {
+    "id": "half-shrimp-salad-roll",
+    "nome": "shrimp salad roll",
+    "parole": "roll|involtin|rotol",
+    "grammi": 52.0,
+    "kcal": 23.4,
+    "grassi": 0.55,
+    "carboidrati": 1.46,
+    "proteine": 3.2
+   }
+  ],
+  "foto": "inclinata",
+  "file_originale": "nutritionverse-manual/nutritionverse-manual/images/dish_221_IMG_2765_jpeg.rf.82434628c9e336dbfcc5f7fd6d161406.jpg",
+  "gruppo": "taratura"
+ },
+ {
+  "id": "nv_216",
+  "kcal": 893.6,
+  "grammi": 334.0,
+  "grassi": 47.4,
+  "carboidrati": 19.4,
+  "proteine": 92.1,
+  "ingredienti": [
+   {
+    "id": "chicken-wing",
+    "nome": "chicken wings",
+    "parole": "chicken|poll|wing|alett",
+    "grammi": 129.0,
+    "kcal": 399.9,
+    "grassi": 25.92,
+    "carboidrati": 14.43,
+    "proteine": 27.27
+   },
+   {
+    "id": "half-minced-shrimp",
+    "nome": "minced shrimp",
+    "parole": "shrimp|prawn|gamber",
+    "grammi": 42.0,
+    "kcal": 101.64,
+    "grassi": 5.16,
+    "carboidrati": 4.82,
+    "proteine": 8.98
+   },
+   {
+    "id": "salad-beef-strip",
+    "nome": "beef strips",
+    "parole": "beef|manz|carne|meat",
+    "grammi": 10.0,
+    "kcal": 17.24,
+    "grassi": 0.78,
+    "carboidrati": 0.17,
+    "proteine": 2.41
+   },
+   {
+    "id": "steak",
+    "nome": "steak",
+    "parole": "steak|bistecc|beef|manz|tagliat",
+    "grammi": 153.0,
+    "kcal": 374.85,
+    "grassi": 15.54,
+    "carboidrati": 0.0,
+    "proteine": 53.47
+   }
+  ],
+  "foto": "inclinata",
+  "file_originale": "nutritionverse-manual/nutritionverse-manual/images/dish_216_IMG_2573_jpeg.rf.5e79e683ef63d93b1c6fb90512365916.jpg",
+  "gruppo": "verifica"
+ },
+ {
+  "id": "nv_030",
+  "kcal": 891.1,
+  "grammi": 335.0,
+  "grassi": 31.2,
+  "carboidrati": 108.9,
+  "proteine": 43.3,
+  "ingredienti": [
+   {
+    "id": "hamburger",
+    "nome": "hamburger",
+    "parole": "burger|panin",
+    "grammi": 295.0,
+    "kcal": 775.85,
+    "grassi": 30.03,
+    "carboidrati": 87.23,
+    "proteine": 39.24
+   },
+   {
+    "id": "plain-toast",
+    "nome": "toast",
+    "parole": "toast|bread|\\bpan[ei]\\b|fett. di pan",
+    "grammi": 40.0,
+    "kcal": 115.2,
+    "grassi": 1.17,
+    "carboidrati": 21.71,
+    "proteine": 4.03
+   }
+  ],
+  "foto": "inclinata",
+  "file_originale": "nutritionverse-manual/nutritionverse-manual/images/dish_30_IMG_5985_jpeg.rf.22fa40b63507c6dd133d59faddf34c87.jpg",
+  "gruppo": "taratura"
+ },
+ {
+  "id": "nv_043",
+  "kcal": 595.8,
+  "grammi": 336.0,
+  "grassi": 21.1,
+  "carboidrati": 25.6,
+  "proteine": 72.5,
+  "ingredienti": [
+   {
+    "id": "steak",
+    "nome": "steak",
+    "parole": "steak|bistecc|beef|manz|tagliat",
+    "grammi": 153.0,
+    "kcal": 374.85,
+    "grassi": 15.54,
+    "carboidrati": 0.0,
+    "proteine": 53.47
+   },
+   {
+    "id": "corn",
+    "nome": "corn",
+    "parole": "\\bcorn|\\bmais\\b|pannocch",
+    "grammi": 79.0,
+    "kcal": 83.74,
+    "grassi": 1.86,
+    "carboidrati": 17.29,
+    "proteine": 2.42
+   },
+   {
+    "id": "lobster",
+    "nome": "lobster",
+    "parole": "lobster|aragost|astic",
+    "grammi": 84.0,
+    "kcal": 74.76,
+    "grassi": 0.72,
+    "carboidrati": 0.0,
+    "proteine": 15.96
+   },
+   {
+    "id": "french-fry",
+    "nome": "french fries",
+    "parole": "fries|french fr|patat|potato",
+    "grammi": 20.0,
+    "kcal": 62.4,
+    "grassi": 2.96,
+    "carboidrati": 8.28,
+    "proteine": 0.68
+   }
+  ],
+  "foto": "inclinata",
+  "file_originale": "nutritionverse-manual/nutritionverse-manual/images/dish_43_IMG_6603_jpeg.rf.f78f0b88d764ef91a1da6530bcbcda6e.jpg",
+  "gruppo": "verifica"
+ },
+ {
+  "id": "nv_220",
+  "kcal": 442.3,
+  "grammi": 340.0,
+  "grassi": 15.1,
+  "carboidrati": 30.6,
+  "proteine": 43.5,
+  "ingredienti": [
+   {
+    "id": "chicken-leg",
+    "nome": "chicken leg",
+    "parole": "chicken|poll|drumstick",
+    "grammi": 119.0,
+    "kcal": 218.96,
+    "grassi": 10.7,
+    "carboidrati": 0.0,
+    "proteine": 28.6
+   },
+   {
+    "id": "french-fry",
+    "nome": "french fries",
+    "parole": "fries|french fr|patat|potato",
+    "grammi": 10.0,
+    "kcal": 31.2,
+    "grassi": 1.48,
+    "carboidrati": 4.14,
+    "proteine": 0.34
+   },
+   {
+    "id": "plain-toast",
+    "nome": "toast",
+    "parole": "toast|bread|\\bpan[ei]\\b|fett. di pan",
+    "grammi": 40.0,
+    "kcal": 115.2,
+    "grassi": 1.17,
+    "carboidrati": 21.71,
+    "proteine": 4.03
+   },
+   {
+    "id": "shrimp-salad-roll",
+    "nome": "shrimp salad roll",
+    "parole": "roll|involtin|rotol",
+    "grammi": 119.0,
+    "kcal": 53.55,
+    "grassi": 1.25,
+    "carboidrati": 3.33,
+    "proteine": 7.32
+   },
+   {
+    "id": "half-shrimp-salad-roll",
+    "nome": "shrimp salad roll",
+    "parole": "roll|involtin|rotol",
+    "grammi": 52.0,
+    "kcal": 23.4,
+    "grassi": 0.55,
+    "carboidrati": 1.46,
+    "proteine": 3.2
+   }
+  ],
+  "foto": "inclinata",
+  "file_originale": "nutritionverse-manual/nutritionverse-manual/images/dish_220_IMG_2713_jpeg.rf.92d3fae17b193d4c3d6f6b59339831ed.jpg",
+  "gruppo": "taratura"
+ },
+ {
+  "id": "nv_058",
+  "kcal": 604.2,
+  "grammi": 341.0,
+  "grassi": 23.4,
+  "carboidrati": 4.1,
+  "proteine": 92.3,
+  "ingredienti": [
+   {
+    "id": "lobster",
+    "nome": "lobster",
+    "parole": "lobster|aragost|astic",
+    "grammi": 84.0,
+    "kcal": 74.76,
+    "grassi": 0.72,
+    "carboidrati": 0.0,
+    "proteine": 15.96
+   },
+   {
+    "id": "lamb-shank",
+    "nome": "lamb shank",
+    "parole": "lamb|agnell|shank|stinc",
+    "grammi": 201.0,
+    "kcal": 391.95,
+    "grassi": 15.92,
+    "carboidrati": 0.0,
+    "proteine": 62.13
+   },
+   {
+    "id": "veal-kebab-piece",
+    "nome": "veal kebab",
+    "parole": "kebab|veal|vitell|beef|manz|carne|meat|spiedin|skewer",
+    "grammi": 46.0,
+    "kcal": 106.26,
+    "grassi": 5.24,
+    "carboidrati": 0.0,
+    "proteine": 13.84
+   },
+   {
+    "id": "french-fry",
+    "nome": "french fries",
+    "parole": "fries|french fr|patat|potato",
+    "grammi": 10.0,
+    "kcal": 31.2,
+    "grassi": 1.48,
+    "carboidrati": 4.14,
+    "proteine": 0.34
+   }
+  ],
+  "foto": "inclinata",
+  "file_originale": "nutritionverse-manual/nutritionverse-manual/images/dish_58_IMG_6491_jpeg.rf.acd135117489f2cd6aa11e7ca7491471.jpg",
+  "gruppo": "verifica"
+ },
+ {
+  "id": "nv_176",
+  "kcal": 529.4,
+  "grammi": 350.0,
+  "grassi": 41.7,
+  "carboidrati": 26.6,
+  "proteine": 55.9,
+  "ingredienti": [
+   {
+    "id": "meatball",
+    "nome": "meatballs",
+    "parole": "meatball|polpett",
+    "grammi": 74.0,
+    "kcal": 118.4,
+    "grassi": 6.52,
+    "carboidrati": 8.04,
+    "proteine": 6.44
+   },
+   {
+    "id": "stack-of-tofu-4pc",
+    "nome": "tofu",
+    "parole": "tofu",
+    "grammi": 190.0,
+    "kcal": 144.4,
+    "grassi": 17.88,
+    "carboidrati": 8.94,
+    "proteine": 31.3
+   },
+   {
+    "id": "chicken-wing",
+    "nome": "chicken wings",
+    "parole": "chicken|poll|wing|alett",
+    "grammi": 86.0,
+    "kcal": 266.6,
+    "grassi": 17.28,
+    "carboidrati": 9.62,
+    "proteine": 18.18
+   }
+  ],
+  "foto": "inclinata",
+  "file_originale": "nutritionverse-manual/nutritionverse-manual/images/dish_176_IMG_1122_jpeg.rf.6a94320336d341dab32bf69b3d3dbe0c.jpg",
+  "gruppo": "taratura"
+ },
+ {
+  "id": "nv_113",
+  "kcal": 511.3,
+  "grammi": 350.0,
+  "grassi": 17.5,
+  "carboidrati": 63.6,
+  "proteine": 24.0,
+  "ingredienti": [
+   {
+    "id": "lasagna",
+    "nome": "lasagna",
+    "parole": "lasagn",
+    "grammi": 307.0,
+    "kcal": 399.1,
+    "grassi": 16.36,
+    "carboidrati": 42.49,
+    "proteine": 20.08
+   },
+   {
+    "id": "half-bread-loaf",
+    "nome": "bread loaf",
+    "parole": "bread|\\bpan[ei]\\b|panin|loaf|baguett|toast",
+    "grammi": 43.0,
+    "kcal": 112.23,
+    "grassi": 1.14,
+    "carboidrati": 21.16,
+    "proteine": 3.93
+   }
+  ],
+  "foto": "inclinata",
+  "file_originale": "nutritionverse-manual/nutritionverse-manual/images/dish_113_IMG_8942_jpeg.rf.43c56f902329233f7ae1b37cf56d9d2a.jpg",
+  "gruppo": "verifica"
+ },
+ {
+  "id": "nv_042",
+  "kcal": 708.8,
+  "grammi": 351.0,
+  "grassi": 38.7,
+  "carboidrati": 10.6,
+  "proteine": 75.5,
+  "ingredienti": [
+   {
+    "id": "chicken-leg",
+    "nome": "chicken leg",
+    "parole": "chicken|poll|drumstick",
+    "grammi": 238.0,
+    "kcal": 437.92,
+    "grassi": 21.4,
+    "carboidrati": 0.0,
+    "proteine": 57.2
+   },
+   {
+    "id": "chicken-wing",
+    "nome": "chicken wings",
+    "parole": "chicken|poll|wing|alett",
+    "grammi": 86.0,
+    "kcal": 266.6,
+    "grassi": 17.28,
+    "carboidrati": 9.62,
+    "proteine": 18.18
+   },
+   {
+    "id": "cucumber-piece",
+    "nome": "cucumber",
+    "parole": "cucumber|cetriol",
+    "grammi": 27.0,
+    "kcal": 4.32,
+    "grassi": 0.03,
+    "carboidrati": 0.98,
+    "proteine": 0.18
+   }
+  ],
+  "foto": "inclinata",
+  "file_originale": "nutritionverse-manual/nutritionverse-manual/images/dish_42_IMG_6283_jpeg.rf.b1feddda8714e3cf904853be8216a4c4.jpg",
+  "gruppo": "taratura"
+ },
+ {
+  "id": "nv_056",
+  "kcal": 339.5,
+  "grammi": 351.0,
+  "grassi": 18.2,
+  "carboidrati": 10.0,
+  "proteine": 53.4,
+  "ingredienti": [
+   {
+    "id": "lobster",
+    "nome": "lobster",
+    "parole": "lobster|aragost|astic",
+    "grammi": 84.0,
+    "kcal": 74.76,
+    "grassi": 0.72,
+    "carboidrati": 0.0,
+    "proteine": 15.96
+   },
+   {
+    "id": "stack-of-tofu-4pc",
+    "nome": "tofu",
+    "parole": "tofu",
+    "grammi": 95.0,
+    "kcal": 72.2,
+    "grassi": 8.94,
+    "carboidrati": 4.47,
+    "proteine": 15.65
+   },
+   {
+    "id": "pork-feet",
+    "nome": "pork feet",
+    "parole": "pork|maial|piedin|zampon|trotter|hock|stinc",
+    "grammi": 44.0,
+    "kcal": 104.72,
+    "grassi": 7.06,
+    "carboidrati": 0.0,
+    "proteine": 9.65
+   },
+   {
+    "id": "costco-egg",
+    "nome": "egg",
+    "parole": "\\begg|\\buov",
+    "grammi": 118.0,
+    "kcal": 56.64,
+    "grassi": 0.0,
+    "carboidrati": 1.4,
+    "proteine": 11.78
+   },
+   {
+    "id": "french-fry",
+    "nome": "french fries",
+    "parole": "fries|french fr|patat|potato",
+    "grammi": 10.0,
+    "kcal": 31.2,
+    "grassi": 1.48,
+    "carboidrati": 4.14,
+    "proteine": 0.34
+   }
+  ],
+  "foto": "inclinata",
+  "file_originale": "nutritionverse-manual/nutritionverse-manual/images/dish_56_IMG_6930_jpeg.rf.f83c84d964edd91ead8267ec4911d0f6.jpg",
+  "gruppo": "verifica"
+ },
+ {
+  "id": "nv_063",
+  "kcal": 367.1,
+  "grammi": 369.0,
+  "grassi": 2.5,
+  "carboidrati": 64.5,
+  "proteine": 19.9,
+  "ingredienti": [
+   {
+    "id": "plain-toast",
+    "nome": "toast",
+    "parole": "toast|bread|\\bpan[ei]\\b|fett. di pan",
+    "grammi": 40.0,
+    "kcal": 115.2,
+    "grassi": 1.17,
+    "carboidrati": 21.71,
+    "proteine": 4.03
+   },
+   {
+    "id": "toast-with-strawberry-jam",
+    "nome": "toast with strawberry jam",
+    "parole": "toast|bread|\\bpan[ei]\\b|jam|marmell|confettur",
+    "grammi": 55.0,
+    "kcal": 103.2,
+    "grassi": 1.05,
+    "carboidrati": 19.45,
+    "proteine": 3.61
+   },
+   {
+    "id": "costco-egg",
+    "nome": "egg",
+    "parole": "\\begg|\\buov",
+    "grammi": 118.0,
+    "kcal": 56.64,
+    "grassi": 0.0,
+    "carboidrati": 1.4,
+    "proteine": 11.78
+   },
+   {
+    "id": "red-apple",
+    "nome": "red apple",
+    "parole": "apple|\\bmel[ae]\\b",
+    "grammi": 156.0,
+    "kcal": 92.04,
+    "grassi": 0.31,
+    "carboidrati": 21.93,
+    "proteine": 0.42
+   }
+  ],
+  "foto": "inclinata",
+  "file_originale": "nutritionverse-manual/nutritionverse-manual/images/dish_63_IMG_6571_jpeg.rf.5f607d277265940fff09ff121b0a514a.jpg",
+  "gruppo": "taratura"
+ },
+ {
+  "id": "nv_034",
+  "kcal": 1095.4,
+  "grammi": 381.0,
+  "grassi": 60.2,
+  "carboidrati": 83.5,
+  "proteine": 54.8,
+  "ingredienti": [
+   {
+    "id": "chicken-sandwich",
+    "nome": "chicken sandwich",
+    "parole": "sandwich|panin|burger",
+    "grammi": 252.0,
+    "kcal": 695.52,
+    "grassi": 34.25,
+    "carboidrati": 69.05,
+    "proteine": 27.57
+   },
+   {
+    "id": "chicken-wing",
+    "nome": "chicken wings",
+    "parole": "chicken|poll|wing|alett",
+    "grammi": 129.0,
+    "kcal": 399.9,
+    "grassi": 25.92,
+    "carboidrati": 14.43,
+    "proteine": 27.27
+   }
+  ],
+  "foto": "inclinata",
+  "file_originale": "nutritionverse-manual/nutritionverse-manual/images/dish_34_IMG_6081_jpeg.rf.a4b6cfff8c3a3f206c893f23972bf99c.jpg",
+  "gruppo": "verifica"
+ },
+ {
+  "id": "nv_228",
+  "kcal": 160.9,
+  "grammi": 384.0,
+  "grassi": 0.9,
+  "carboidrati": 40.5,
+  "proteine": 2.1,
+  "ingredienti": [
+   {
+    "id": "asian-pear",
+    "nome": "asian pear",
+    "parole": "\\bpear|\\bper[ae]\\b|nashi",
+    "grammi": 348.0,
+    "kcal": 146.16,
+    "grassi": 0.8,
+    "carboidrati": 37.06,
+    "proteine": 1.74
+   },
+   {
+    "id": "carrot",
+    "nome": "carrot",
+    "parole": "carrot|carot",
+    "grammi": 36.0,
+    "kcal": 14.76,
+    "grassi": 0.08,
+    "carboidrati": 3.44,
+    "proteine": 0.32
+   }
+  ],
+  "foto": "inclinata",
+  "file_originale": "nutritionverse-manual/nutritionverse-manual/images/dish_228_IMG_3021_jpeg.rf.1179c5851bc2bba9077b05e943611903.jpg",
+  "gruppo": "taratura"
+ },
+ {
+  "id": "nv_035",
+  "kcal": 851.1,
+  "grammi": 386.0,
+  "grassi": 43.1,
+  "carboidrati": 4.8,
+  "proteine": 108.6,
+  "ingredienti": [
+   {
+    "id": "chicken-wing",
+    "nome": "chicken wings",
+    "parole": "chicken|poll|wing|alett",
+    "grammi": 43.0,
+    "kcal": 133.3,
+    "grassi": 8.64,
+    "carboidrati": 4.81,
+    "proteine": 9.09
+   },
+   {
+    "id": "crispy-pork-rib",
+    "nome": "crispy pork ribs",
+    "parole": "\\bribs?\\b|costin|costol|puntin|pork|maial",
+    "grammi": 75.0,
+    "kcal": 168.0,
+    "grassi": 8.85,
+    "carboidrati": 0.0,
+    "proteine": 20.76
+   },
+   {
+    "id": "pork-feet",
+    "nome": "pork feet",
+    "parole": "pork|maial|piedin|zampon|trotter|hock|stinc",
+    "grammi": 44.0,
+    "kcal": 104.72,
+    "grassi": 7.06,
+    "carboidrati": 0.0,
+    "proteine": 9.65
+   },
+   {
+    "id": "lamb-shank",
+    "nome": "lamb shank",
+    "parole": "lamb|agnell|shank|stinc",
+    "grammi": 201.0,
+    "kcal": 391.95,
+    "grassi": 15.92,
+    "carboidrati": 0.0,
+    "proteine": 62.13
+   },
+   {
+    "id": "veal-kebab-piece",
+    "nome": "veal kebab",
+    "parole": "kebab|veal|vitell|beef|manz|carne|meat|spiedin|skewer",
+    "grammi": 23.0,
+    "kcal": 53.13,
+    "grassi": 2.62,
+    "carboidrati": 0.0,
+    "proteine": 6.92
+   }
+  ],
+  "foto": "inclinata",
+  "file_originale": "nutritionverse-manual/nutritionverse-manual/images/dish_35_IMG_6478_jpeg.rf.5e6e2dab7de16357a807976a9f6205e6.jpg",
+  "gruppo": "verifica"
+ },
+ {
+  "id": "nv_060",
+  "kcal": 881.8,
+  "grammi": 389.0,
+  "grassi": 32.2,
+  "carboidrati": 91.4,
+  "proteine": 55.5,
+  "ingredienti": [
+   {
+    "id": "lobster",
+    "nome": "lobster",
+    "parole": "lobster|aragost|astic",
+    "grammi": 84.0,
+    "kcal": 74.76,
+    "grassi": 0.72,
+    "carboidrati": 0.0,
+    "proteine": 15.96
+   },
+   {
+    "id": "french-fry",
+    "nome": "french fries",
+    "parole": "fries|french fr|patat|potato",
+    "grammi": 10.0,
+    "kcal": 31.2,
+    "grassi": 1.48,
+    "carboidrati": 4.14,
+    "proteine": 0.34
+   },
+   {
+    "id": "hamburger",
+    "nome": "hamburger",
+    "parole": "burger|panin",
+    "grammi": 295.0,
+    "kcal": 775.85,
+    "grassi": 30.03,
+    "carboidrati": 87.23,
+    "proteine": 39.24
+   }
+  ],
+  "foto": "inclinata",
+  "file_originale": "nutritionverse-manual/nutritionverse-manual/images/dish_60_IMG_7026_jpeg.rf.23c9c4f6302f4b6de9247a54b319f329.jpg",
+  "gruppo": "taratura"
+ },
+ {
+  "id": "nv_194",
+  "kcal": 857.6,
+  "grammi": 391.0,
+  "grassi": 38.7,
+  "carboidrati": 29.0,
+  "proteine": 96.9,
+  "ingredienti": [
+   {
+    "id": "costco-shrimp-sushi-roll-1",
+    "nome": "shrimp sushi roll",
+    "parole": "sushi|maki|roll",
+    "grammi": 58.0,
+    "kcal": 92.8,
+    "grassi": 0.28,
+    "carboidrati": 19.36,
+    "proteine": 2.76
+   },
+   {
+    "id": "chicken-wing",
+    "nome": "chicken wings",
+    "parole": "chicken|poll|wing|alett",
+    "grammi": 86.0,
+    "kcal": 266.6,
+    "grassi": 17.28,
+    "carboidrati": 9.62,
+    "proteine": 18.18
+   },
+   {
+    "id": "lamb-shank",
+    "nome": "lamb shank",
+    "parole": "lamb|agnell|shank|stinc",
+    "grammi": 201.0,
+    "kcal": 391.95,
+    "grassi": 15.92,
+    "carboidrati": 0.0,
+    "proteine": 62.13
+   },
+   {
+    "id": "veal-kebab-piece",
+    "nome": "veal kebab",
+    "parole": "kebab|veal|vitell|beef|manz|carne|meat|spiedin|skewer",
+    "grammi": 46.0,
+    "kcal": 106.26,
+    "grassi": 5.24,
+    "carboidrati": 0.0,
+    "proteine": 13.84
+   }
+  ],
+  "foto": "inclinata",
+  "file_originale": "nutritionverse-manual/nutritionverse-manual/images/dish_194_IMG_1772_jpeg.rf.db5c822d1b49970cad8f43e40f1f01df.jpg",
+  "gruppo": "verifica"
+ },
+ {
+  "id": "nv_195",
+  "kcal": 857.6,
+  "grammi": 391.0,
+  "grassi": 38.7,
+  "carboidrati": 29.0,
+  "proteine": 96.9,
+  "ingredienti": [
+   {
+    "id": "costco-shrimp-sushi-roll-1",
+    "nome": "shrimp sushi roll",
+    "parole": "sushi|maki|roll",
+    "grammi": 58.0,
+    "kcal": 92.8,
+    "grassi": 0.28,
+    "carboidrati": 19.36,
+    "proteine": 2.76
+   },
+   {
+    "id": "chicken-wing",
+    "nome": "chicken wings",
+    "parole": "chicken|poll|wing|alett",
+    "grammi": 86.0,
+    "kcal": 266.6,
+    "grassi": 17.28,
+    "carboidrati": 9.62,
+    "proteine": 18.18
+   },
+   {
+    "id": "lamb-shank",
+    "nome": "lamb shank",
+    "parole": "lamb|agnell|shank|stinc",
+    "grammi": 201.0,
+    "kcal": 391.95,
+    "grassi": 15.92,
+    "carboidrati": 0.0,
+    "proteine": 62.13
+   },
+   {
+    "id": "veal-kebab-piece",
+    "nome": "veal kebab",
+    "parole": "kebab|veal|vitell|beef|manz|carne|meat|spiedin|skewer",
+    "grammi": 46.0,
+    "kcal": 106.26,
+    "grassi": 5.24,
+    "carboidrati": 0.0,
+    "proteine": 13.84
+   }
+  ],
+  "foto": "inclinata",
+  "file_originale": "nutritionverse-manual/nutritionverse-manual/images/dish_195_IMG_1800_jpeg.rf.2b158678e50ac0651f3408c3dc666bee.jpg",
+  "gruppo": "taratura"
+ },
+ {
+  "id": "nv_229",
+  "kcal": 192.1,
+  "grammi": 394.0,
+  "grassi": 2.4,
+  "carboidrati": 44.7,
+  "proteine": 2.4,
+  "ingredienti": [
+   {
+    "id": "asian-pear",
+    "nome": "asian pear",
+    "parole": "\\bpear|\\bper[ae]\\b|nashi",
+    "grammi": 348.0,
+    "kcal": 146.16,
+    "grassi": 0.8,
+    "carboidrati": 37.06,
+    "proteine": 1.74
+   },
+   {
+    "id": "carrot",
+    "nome": "carrot",
+    "parole": "carrot|carot",
+    "grammi": 36.0,
+    "kcal": 14.76,
+    "grassi": 0.08,
+    "carboidrati": 3.44,
+    "proteine": 0.32
+   },
+   {
+    "id": "french-fry",
+    "nome": "french fries",
+    "parole": "fries|french fr|patat|potato",
+    "grammi": 10.0,
+    "kcal": 31.2,
+    "grassi": 1.48,
+    "carboidrati": 4.14,
+    "proteine": 0.34
+   }
+  ],
+  "foto": "inclinata",
+  "file_originale": "nutritionverse-manual/nutritionverse-manual/images/dish_229_IMG_3055_jpeg.rf.498edb92c91abb121b338d269d83503a.jpg",
+  "gruppo": "verifica"
+ },
+ {
+  "id": "nv_037",
+  "kcal": 911.4,
+  "grammi": 397.0,
+  "grassi": 43.0,
+  "carboidrati": 37.1,
+  "proteine": 93.6,
+  "ingredienti": [
+   {
+    "id": "cucumber-piece",
+    "nome": "cucumber",
+    "parole": "cucumber|cetriol",
+    "grammi": 27.0,
+    "kcal": 4.32,
+    "grassi": 0.03,
+    "carboidrati": 0.98,
+    "proteine": 0.18
+   },
+   {
+    "id": "plain-toast",
+    "nome": "toast",
+    "parole": "toast|bread|\\bpan[ei]\\b|fett. di pan",
+    "grammi": 40.0,
+    "kcal": 115.2,
+    "grassi": 1.17,
+    "carboidrati": 21.71,
+    "proteine": 4.03
+   },
+   {
+    "id": "chicken-wing",
+    "nome": "chicken wings",
+    "parole": "chicken|poll|wing|alett",
+    "grammi": 129.0,
+    "kcal": 399.9,
+    "grassi": 25.92,
+    "carboidrati": 14.43,
+    "proteine": 27.27
+   },
+   {
+    "id": "lamb-shank",
+    "nome": "lamb shank",
+    "parole": "lamb|agnell|shank|stinc",
+    "grammi": 201.0,
+    "kcal": 391.95,
+    "grassi": 15.92,
+    "carboidrati": 0.0,
+    "proteine": 62.13
+   }
+  ],
+  "foto": "inclinata",
+  "file_originale": "nutritionverse-manual/nutritionverse-manual/images/dish_37_IMG_6168_jpeg.rf.b432a0ccdca4e90a7cd5098e2aa5ef49.jpg",
+  "gruppo": "taratura"
+ },
+ {
+  "id": "nv_123",
+  "kcal": 575.7,
+  "grammi": 403.0,
+  "grassi": 25.0,
+  "carboidrati": 42.5,
+  "proteine": 43.1,
+  "ingredienti": [
+   {
+    "id": "chicken-breast",
+    "nome": "chicken breast",
+    "parole": "chicken|poll",
+    "grammi": 96.0,
+    "kcal": 176.64,
+    "grassi": 8.64,
+    "carboidrati": 0.0,
+    "proteine": 23.06
+   },
+   {
+    "id": "lasagna",
+    "nome": "lasagna",
+    "parole": "lasagn",
+    "grammi": 307.0,
+    "kcal": 399.1,
+    "grassi": 16.36,
+    "carboidrati": 42.49,
+    "proteine": 20.08
+   }
+  ],
+  "foto": "inclinata",
+  "file_originale": "nutritionverse-manual/nutritionverse-manual/images/dish_123_IMG_9233_jpeg.rf.a906bbba1a6e244d9b95aa75bd408538.jpg",
+  "gruppo": "verifica"
+ },
+ {
+  "id": "nv_230",
+  "kcal": 207.3,
+  "grammi": 413.0,
+  "grassi": 1.0,
+  "carboidrati": 50.2,
+  "proteine": 3.5,
+  "ingredienti": [
+   {
+    "id": "asian-pear",
+    "nome": "asian pear",
+    "parole": "\\bpear|\\bper[ae]\\b|nashi",
+    "grammi": 348.0,
+    "kcal": 146.16,
+    "grassi": 0.8,
+    "carboidrati": 37.06,
+    "proteine": 1.74
+   },
+   {
+    "id": "carrot",
+    "nome": "carrot",
+    "parole": "carrot|carot",
+    "grammi": 36.0,
+    "kcal": 14.76,
+    "grassi": 0.08,
+    "carboidrati": 3.44,
+    "proteine": 0.32
+   },
+   {
+    "id": "costco-shrimp-sushi-roll-1",
+    "nome": "shrimp sushi roll",
+    "parole": "sushi|maki|roll",
+    "grammi": 29.0,
+    "kcal": 46.4,
+    "grassi": 0.14,
+    "carboidrati": 9.68,
+    "proteine": 1.38
+   }
+  ],
+  "foto": "inclinata",
+  "file_originale": "nutritionverse-manual/nutritionverse-manual/images/dish_230_IMG_3096_jpeg.rf.607d81b133c44ba14864485c4a667a15.jpg",
+  "gruppo": "taratura"
+ },
+ {
+  "id": "nv_050",
+  "kcal": 871.2,
+  "grammi": 416.0,
+  "grassi": 38.0,
+  "carboidrati": 87.3,
+  "proteine": 47.9,
+  "ingredienti": [
+   {
+    "id": "cucumber-piece",
+    "nome": "cucumber",
+    "parole": "cucumber|cetriol",
+    "grammi": 27.0,
+    "kcal": 4.32,
+    "grassi": 0.03,
+    "carboidrati": 0.98,
+    "proteine": 0.18
+   },
+   {
+    "id": "corn",
+    "nome": "corn",
+    "parole": "\\bcorn|\\bmais\\b|pannocch",
+    "grammi": 79.0,
+    "kcal": 83.74,
+    "grassi": 1.86,
+    "carboidrati": 17.29,
+    "proteine": 2.42
+   },
+   {
+    "id": "chicken-sandwich",
+    "nome": "chicken sandwich",
+    "parole": "sandwich|panin|burger",
+    "grammi": 252.0,
+    "kcal": 695.52,
+    "grassi": 34.25,
+    "carboidrati": 69.05,
+    "proteine": 27.57
+   },
+   {
+    "id": "salad-chicken-strip",
+    "nome": "chicken strips",
+    "parole": "chicken|poll",
+    "grammi": 58.0,
+    "kcal": 87.58,
+    "grassi": 1.84,
+    "carboidrati": 0.0,
+    "proteine": 17.72
+   }
+  ],
+  "foto": "inclinata",
+  "file_originale": "nutritionverse-manual/nutritionverse-manual/images/dish_50_IMG_6806_jpeg.rf.eaf8c782c5610891e2f9e6bc51f69857.jpg",
+  "gruppo": "verifica"
+ },
+ {
+  "id": "nv_033",
+  "kcal": 1175.8,
+  "grammi": 424.0,
+  "grassi": 55.9,
+  "carboidrati": 101.7,
+  "proteine": 66.5,
+  "ingredienti": [
+   {
+    "id": "hamburger",
+    "nome": "hamburger",
+    "parole": "burger|panin",
+    "grammi": 295.0,
+    "kcal": 775.85,
+    "grassi": 30.03,
+    "carboidrati": 87.23,
+    "proteine": 39.24
+   },
+   {
+    "id": "chicken-wing",
+    "nome": "chicken wings",
+    "parole": "chicken|poll|wing|alett",
+    "grammi": 129.0,
+    "kcal": 399.9,
+    "grassi": 25.92,
+    "carboidrati": 14.43,
+    "proteine": 27.27
+   }
+  ],
+  "foto": "inclinata",
+  "file_originale": "nutritionverse-manual/nutritionverse-manual/images/dish_33_IMG_6058_jpeg.rf.8e48a93e0b90cd7521a9513f3bf745d9.jpg",
+  "gruppo": "taratura"
+ },
+ {
+  "id": "nv_135",
+  "kcal": 633.4,
+  "grammi": 428.0,
+  "grassi": 20.9,
+  "carboidrati": 64.0,
+  "proteine": 46.5,
+  "ingredienti": [
+   {
+    "id": "lasagna",
+    "nome": "lasagna",
+    "parole": "lasagn",
+    "grammi": 307.0,
+    "kcal": 399.1,
+    "grassi": 16.36,
+    "carboidrati": 42.49,
+    "proteine": 20.08
+   },
+   {
+    "id": "half-bread-loaf",
+    "nome": "bread loaf",
+    "parole": "bread|\\bpan[ei]\\b|panin|loaf|baguett|toast",
+    "grammi": 43.0,
+    "kcal": 112.23,
+    "grassi": 1.14,
+    "carboidrati": 21.16,
+    "proteine": 3.93
+   },
+   {
+    "id": "salad-chicken-strip",
+    "nome": "chicken strips",
+    "parole": "chicken|poll",
+    "grammi": 58.0,
+    "kcal": 87.58,
+    "grassi": 1.84,
+    "carboidrati": 0.0,
+    "proteine": 17.72
+   },
+   {
+    "id": "salad-beef-strip",
+    "nome": "beef strips",
+    "parole": "beef|manz|carne|meat",
+    "grammi": 20.0,
+    "kcal": 34.48,
+    "grassi": 1.56,
+    "carboidrati": 0.34,
+    "proteine": 4.82
+   }
+  ],
+  "foto": "inclinata",
+  "file_originale": "nutritionverse-manual/nutritionverse-manual/images/dish_135_IMG_9686_jpeg.rf.9e55de7e084dca2cf7bbe77e5e8dc68a.jpg",
+  "gruppo": "verifica"
+ },
+ {
+  "id": "nv_163",
+  "kcal": 711.6,
+  "grammi": 435.0,
+  "grassi": 25.0,
+  "carboidrati": 30.0,
+  "proteine": 89.5,
+  "ingredienti": [
+   {
+    "id": "lamb-shank",
+    "nome": "lamb shank",
+    "parole": "lamb|agnell|shank|stinc",
+    "grammi": 201.0,
+    "kcal": 391.95,
+    "grassi": 15.92,
+    "carboidrati": 0.0,
+    "proteine": 62.13
+   },
+   {
+    "id": "cucumber-piece",
+    "nome": "cucumber",
+    "parole": "cucumber|cetriol",
+    "grammi": 54.0,
+    "kcal": 8.64,
+    "grassi": 0.06,
+    "carboidrati": 1.96,
+    "proteine": 0.36
+   },
+   {
+    "id": "costco-tuna-rice-ball",
+    "nome": "tuna rice ball",
+    "parole": "onigiri|rice|\\briso\\b|tuna|tonn|sushi",
+    "grammi": 84.0,
+    "kcal": 134.4,
+    "grassi": 0.4,
+    "carboidrati": 28.04,
+    "proteine": 3.98
+   },
+   {
+    "id": "chicken-breast",
+    "nome": "chicken breast",
+    "parole": "chicken|poll",
+    "grammi": 96.0,
+    "kcal": 176.64,
+    "grassi": 8.64,
+    "carboidrati": 0.0,
+    "proteine": 23.06
+   }
+  ],
+  "foto": "inclinata",
+  "file_originale": "nutritionverse-manual/nutritionverse-manual/images/dish_163_IMG_0641_jpeg.rf.61dd25d27bca51b9d5ca5d9a745fb63a.jpg",
+  "gruppo": "taratura"
+ },
+ {
+  "id": "nv_065",
+  "kcal": 364.6,
+  "grammi": 443.0,
+  "grassi": 3.0,
+  "carboidrati": 78.2,
+  "proteine": 9.4,
+  "ingredienti": [
+   {
+    "id": "plain-toast",
+    "nome": "toast",
+    "parole": "toast|bread|\\bpan[ei]\\b|fett. di pan",
+    "grammi": 40.0,
+    "kcal": 115.2,
+    "grassi": 1.17,
+    "carboidrati": 21.71,
+    "proteine": 4.03
+   },
+   {
+    "id": "toast-with-strawberry-jam",
+    "nome": "toast with strawberry jam",
+    "parole": "toast|bread|\\bpan[ei]\\b|jam|marmell|confettur",
+    "grammi": 55.0,
+    "kcal": 103.2,
+    "grassi": 1.05,
+    "carboidrati": 19.45,
+    "proteine": 3.61
+   },
+   {
+    "id": "asian-pear",
+    "nome": "asian pear",
+    "parole": "\\bpear|\\bper[ae]\\b|nashi",
+    "grammi": 348.0,
+    "kcal": 146.16,
+    "grassi": 0.8,
+    "carboidrati": 37.06,
+    "proteine": 1.74
+   }
+  ],
+  "foto": "inclinata",
+  "file_originale": "nutritionverse-manual/nutritionverse-manual/images/dish_65_IMG_6605_jpeg.rf.e655e5342d73f6071fb1fcf424d43533.jpg",
+  "gruppo": "verifica"
+ },
+ {
+  "id": "nv_057",
+  "kcal": 659.3,
+  "grammi": 457.0,
+  "grassi": 25.2,
+  "carboidrati": 5.5,
+  "proteine": 99.9,
+  "ingredienti": [
+   {
+    "id": "lobster",
+    "nome": "lobster",
+    "parole": "lobster|aragost|astic",
+    "grammi": 84.0,
+    "kcal": 74.76,
+    "grassi": 0.72,
+    "carboidrati": 0.0,
+    "proteine": 15.96
+   },
+   {
+    "id": "pork-feet",
+    "nome": "pork feet",
+    "parole": "pork|maial|piedin|zampon|trotter|hock|stinc",
+    "grammi": 44.0,
+    "kcal": 104.72,
+    "grassi": 7.06,
+    "carboidrati": 0.0,
+    "proteine": 9.65
+   },
+   {
+    "id": "costco-egg",
+    "nome": "egg",
+    "parole": "\\begg|\\buov",
+    "grammi": 118.0,
+    "kcal": 56.64,
+    "grassi": 0.0,
+    "carboidrati": 1.4,
+    "proteine": 11.78
+   },
+   {
+    "id": "french-fry",
+    "nome": "french fries",
+    "parole": "fries|french fr|patat|potato",
+    "grammi": 10.0,
+    "kcal": 31.2,
+    "grassi": 1.48,
+    "carboidrati": 4.14,
+    "proteine": 0.34
+   },
+   {
+    "id": "lamb-shank",
+    "nome": "lamb shank",
+    "parole": "lamb|agnell|shank|stinc",
+    "grammi": 201.0,
+    "kcal": 391.95,
+    "grassi": 15.92,
+    "carboidrati": 0.0,
+    "proteine": 62.13
+   }
+  ],
+  "foto": "inclinata",
+  "file_originale": "nutritionverse-manual/nutritionverse-manual/images/dish_57_IMG_6485_jpeg.rf.e0e5ed1f234ad148f8ce0dea64f2b43b.jpg",
+  "gruppo": "taratura"
+ },
+ {
+  "id": "nv_178",
+  "kcal": 695.0,
+  "grammi": 472.0,
+  "grassi": 44.1,
+  "carboidrati": 66.3,
+  "proteine": 53.5,
+  "ingredienti": [
+   {
+    "id": "stack-of-tofu-4pc",
+    "nome": "tofu",
+    "parole": "tofu",
+    "grammi": 190.0,
+    "kcal": 144.4,
+    "grassi": 17.88,
+    "carboidrati": 8.94,
+    "proteine": 31.3
+   },
+   {
+    "id": "red-apple",
+    "nome": "red apple",
+    "parole": "apple|\\bmel[ae]\\b",
+    "grammi": 156.0,
+    "kcal": 92.04,
+    "grassi": 0.31,
+    "carboidrati": 21.93,
+    "proteine": 0.42
+   },
+   {
+    "id": "chicken-wing",
+    "nome": "chicken wings",
+    "parole": "chicken|poll|wing|alett",
+    "grammi": 86.0,
+    "kcal": 266.6,
+    "grassi": 17.28,
+    "carboidrati": 9.62,
+    "proteine": 18.18
+   },
+   {
+    "id": "nature-valley-granola-bar",
+    "nome": "granola bar",
+    "parole": "granola|barrett|cereal|muesli|\\bbar\\b",
+    "grammi": 40.0,
+    "kcal": 192.0,
+    "grassi": 8.6,
+    "carboidrati": 25.76,
+    "proteine": 3.6
+   }
+  ],
+  "foto": "inclinata",
+  "file_originale": "nutritionverse-manual/nutritionverse-manual/images/dish_178_IMG_1173_jpeg.rf.c04ba8a6031d61c36941830195f59df1.jpg",
+  "gruppo": "verifica"
+ },
+ {
+  "id": "nv_225",
+  "kcal": 679.2,
+  "grammi": 475.0,
+  "grassi": 28.0,
+  "carboidrati": 6.8,
+  "proteine": 98.4,
+  "ingredienti": [
+   {
+    "id": "chicken-leg",
+    "nome": "chicken leg",
+    "parole": "chicken|poll|drumstick",
+    "grammi": 119.0,
+    "kcal": 218.96,
+    "grassi": 10.7,
+    "carboidrati": 0.0,
+    "proteine": 28.6
+   },
+   {
+    "id": "lamb-shank",
+    "nome": "lamb shank",
+    "parole": "lamb|agnell|shank|stinc",
+    "grammi": 201.0,
+    "kcal": 391.95,
+    "grassi": 15.92,
+    "carboidrati": 0.0,
+    "proteine": 62.13
+   },
+   {
+    "id": "shrimp-salad-roll",
+    "nome": "shrimp salad roll",
+    "parole": "roll|involtin|rotol",
+    "grammi": 119.0,
+    "kcal": 53.55,
+    "grassi": 1.25,
+    "carboidrati": 3.33,
+    "proteine": 7.32
+   },
+   {
+    "id": "carrot",
+    "nome": "carrot",
+    "parole": "carrot|carot",
+    "grammi": 36.0,
+    "kcal": 14.76,
+    "grassi": 0.08,
+    "carboidrati": 3.44,
+    "proteine": 0.32
+   }
+  ],
+  "foto": "inclinata",
+  "file_originale": "nutritionverse-manual/nutritionverse-manual/images/dish_225_IMG_2921_jpeg.rf.4dd704a67631f52f76c328ae21341802.jpg",
+  "gruppo": "taratura"
+ },
+ {
+  "id": "nv_160",
+  "kcal": 913.7,
+  "grammi": 480.0,
+  "grassi": 40.4,
+  "carboidrati": 22.6,
+  "proteine": 111.6,
+  "ingredienti": [
+   {
+    "id": "pork-feet",
+    "nome": "pork feet",
+    "parole": "pork|maial|piedin|zampon|trotter|hock|stinc",
+    "grammi": 88.0,
+    "kcal": 209.44,
+    "grassi": 14.12,
+    "carboidrati": 0.0,
+    "proteine": 19.3
+   },
+   {
+    "id": "half-shrimp-salad-roll",
+    "nome": "shrimp salad roll",
+    "parole": "roll|involtin|rotol",
+    "grammi": 52.0,
+    "kcal": 23.4,
+    "grassi": 0.55,
+    "carboidrati": 1.46,
+    "proteine": 3.2
+   },
+   {
+    "id": "half-bread-loaf",
+    "nome": "bread loaf",
+    "parole": "bread|\\bpan[ei]\\b|panin|loaf|baguett|toast",
+    "grammi": 43.0,
+    "kcal": 112.23,
+    "grassi": 1.14,
+    "carboidrati": 21.16,
+    "proteine": 3.93
+   },
+   {
+    "id": "lamb-shank",
+    "nome": "lamb shank",
+    "parole": "lamb|agnell|shank|stinc",
+    "grammi": 201.0,
+    "kcal": 391.95,
+    "grassi": 15.92,
+    "carboidrati": 0.0,
+    "proteine": 62.13
+   },
+   {
+    "id": "chicken-breast",
+    "nome": "chicken breast",
+    "parole": "chicken|poll",
+    "grammi": 96.0,
+    "kcal": 176.64,
+    "grassi": 8.64,
+    "carboidrati": 0.0,
+    "proteine": 23.06
+   }
+  ],
+  "foto": "inclinata",
+  "file_originale": "nutritionverse-manual/nutritionverse-manual/images/dish_160_IMG_0544_jpeg.rf.e5fd462efe9b7016884568ee9f7dc7a1.jpg",
+  "gruppo": "verifica"
+ },
+ {
+  "id": "nv_223",
+  "kcal": 770.7,
+  "grammi": 485.0,
+  "grassi": 33.1,
+  "carboidrati": 3.3,
+  "proteine": 111.9,
+  "ingredienti": [
+   {
+    "id": "chicken-leg",
+    "nome": "chicken leg",
+    "parole": "chicken|poll|drumstick",
+    "grammi": 119.0,
+    "kcal": 218.96,
+    "grassi": 10.7,
+    "carboidrati": 0.0,
+    "proteine": 28.6
+   },
+   {
+    "id": "lamb-shank",
+    "nome": "lamb shank",
+    "parole": "lamb|agnell|shank|stinc",
+    "grammi": 201.0,
+    "kcal": 391.95,
+    "grassi": 15.92,
+    "carboidrati": 0.0,
+    "proteine": 62.13
+   },
+   {
+    "id": "shrimp-salad-roll",
+    "nome": "shrimp salad roll",
+    "parole": "roll|involtin|rotol",
+    "grammi": 119.0,
+    "kcal": 53.55,
+    "grassi": 1.25,
+    "carboidrati": 3.33,
+    "proteine": 7.32
+   },
+   {
+    "id": "veal-kebab-piece",
+    "nome": "veal kebab",
+    "parole": "kebab|veal|vitell|beef|manz|carne|meat|spiedin|skewer",
+    "grammi": 46.0,
+    "kcal": 106.26,
+    "grassi": 5.24,
+    "carboidrati": 0.0,
+    "proteine": 13.84
+   }
+  ],
+  "foto": "inclinata",
+  "file_originale": "nutritionverse-manual/nutritionverse-manual/images/dish_223_IMG_2845_jpeg.rf.74be1cc2a995320ef02a1f57c16fd344.jpg",
+  "gruppo": "taratura"
+ },
+ {
+  "id": "nv_191",
+  "kcal": 1139.7,
+  "grammi": 486.0,
+  "grassi": 54.0,
+  "carboidrati": 9.6,
+  "proteine": 147.6,
+  "ingredienti": [
+   {
+    "id": "steak",
+    "nome": "steak",
+    "parole": "steak|bistecc|beef|manz|tagliat",
+    "grammi": 153.0,
+    "kcal": 374.85,
+    "grassi": 15.54,
+    "carboidrati": 0.0,
+    "proteine": 53.47
+   },
+   {
+    "id": "veal-kebab-piece",
+    "nome": "veal kebab",
+    "parole": "kebab|veal|vitell|beef|manz|carne|meat|spiedin|skewer",
+    "grammi": 46.0,
+    "kcal": 106.26,
+    "grassi": 5.24,
+    "carboidrati": 0.0,
+    "proteine": 13.84
+   },
+   {
+    "id": "chicken-wing",
+    "nome": "chicken wings",
+    "parole": "chicken|poll|wing|alett",
+    "grammi": 86.0,
+    "kcal": 266.6,
+    "grassi": 17.28,
+    "carboidrati": 9.62,
+    "proteine": 18.18
+   },
+   {
+    "id": "lamb-shank",
+    "nome": "lamb shank",
+    "parole": "lamb|agnell|shank|stinc",
+    "grammi": 201.0,
+    "kcal": 391.95,
+    "grassi": 15.92,
+    "carboidrati": 0.0,
+    "proteine": 62.13
+   }
+  ],
+  "foto": "inclinata",
+  "file_originale": "nutritionverse-manual/nutritionverse-manual/images/dish_191_IMG_1661_jpeg.rf.bada7493cb4236f401ee9f264bc891e3.jpg",
+  "gruppo": "verifica"
+ },
+ {
+  "id": "nv_188",
+  "kcal": 1139.7,
+  "grammi": 486.0,
+  "grassi": 54.0,
+  "carboidrati": 9.6,
+  "proteine": 147.6,
+  "ingredienti": [
+   {
+    "id": "steak",
+    "nome": "steak",
+    "parole": "steak|bistecc|beef|manz|tagliat",
+    "grammi": 153.0,
+    "kcal": 374.85,
+    "grassi": 15.54,
+    "carboidrati": 0.0,
+    "proteine": 53.47
+   },
+   {
+    "id": "veal-kebab-piece",
+    "nome": "veal kebab",
+    "parole": "kebab|veal|vitell|beef|manz|carne|meat|spiedin|skewer",
+    "grammi": 46.0,
+    "kcal": 106.26,
+    "grassi": 5.24,
+    "carboidrati": 0.0,
+    "proteine": 13.84
+   },
+   {
+    "id": "chicken-wing",
+    "nome": "chicken wings",
+    "parole": "chicken|poll|wing|alett",
+    "grammi": 86.0,
+    "kcal": 266.6,
+    "grassi": 17.28,
+    "carboidrati": 9.62,
+    "proteine": 18.18
+   },
+   {
+    "id": "lamb-shank",
+    "nome": "lamb shank",
+    "parole": "lamb|agnell|shank|stinc",
+    "grammi": 201.0,
+    "kcal": 391.95,
+    "grassi": 15.92,
+    "carboidrati": 0.0,
+    "proteine": 62.13
+   }
+  ],
+  "foto": "inclinata",
+  "file_originale": "nutritionverse-manual/nutritionverse-manual/images/dish_188_IMG_1548_jpeg.rf.139e2113844e92117544fd8c6ad2b3ef.jpg",
+  "gruppo": "taratura"
+ },
+ {
+  "id": "nv_070",
+  "kcal": 238.2,
+  "grammi": 504.0,
+  "grassi": 1.1,
+  "carboidrati": 59.0,
+  "proteine": 2.2,
+  "ingredienti": [
+   {
+    "id": "red-apple",
+    "nome": "red apple",
+    "parole": "apple|\\bmel[ae]\\b",
+    "grammi": 156.0,
+    "kcal": 92.04,
+    "grassi": 0.31,
+    "carboidrati": 21.93,
+    "proteine": 0.42
+   },
+   {
+    "id": "asian-pear",
+    "nome": "asian pear",
+    "parole": "\\bpear|\\bper[ae]\\b|nashi",
+    "grammi": 348.0,
+    "kcal": 146.16,
+    "grassi": 0.8,
+    "carboidrati": 37.06,
+    "proteine": 1.74
+   }
+  ],
+  "foto": "inclinata",
+  "file_originale": "nutritionverse-manual/nutritionverse-manual/images/dish_70_IMG_7315_jpeg.rf.ede3fc4c59a23042410c9064d3b47295.jpg",
+  "gruppo": "verifica"
+ },
+ {
+  "id": "nv_064",
+  "kcal": 553.9,
+  "grammi": 511.0,
+  "grassi": 14.6,
+  "carboidrati": 83.0,
+  "proteine": 25.4,
+  "ingredienti": [
+   {
+    "id": "plain-toast",
+    "nome": "toast",
+    "parole": "toast|bread|\\bpan[ei]\\b|fett. di pan",
+    "grammi": 40.0,
+    "kcal": 115.2,
+    "grassi": 1.17,
+    "carboidrati": 21.71,
+    "proteine": 4.03
+   },
+   {
+    "id": "toast-with-strawberry-jam",
+    "nome": "toast with strawberry jam",
+    "parole": "toast|bread|\\bpan[ei]\\b|jam|marmell|confettur",
+    "grammi": 55.0,
+    "kcal": 103.2,
+    "grassi": 1.05,
+    "carboidrati": 19.45,
+    "proteine": 3.61
+   },
+   {
+    "id": "crispy-pork-rib",
+    "nome": "crispy pork ribs",
+    "parole": "\\bribs?\\b|costin|costol|puntin|pork|maial",
+    "grammi": 25.0,
+    "kcal": 56.0,
+    "grassi": 2.95,
+    "carboidrati": 0.0,
+    "proteine": 6.92
+   },
+   {
+    "id": "chicken-wing",
+    "nome": "chicken wings",
+    "parole": "chicken|poll|wing|alett",
+    "grammi": 43.0,
+    "kcal": 133.3,
+    "grassi": 8.64,
+    "carboidrati": 4.81,
+    "proteine": 9.09
+   },
+   {
+    "id": "asian-pear",
+    "nome": "asian pear",
+    "parole": "\\bpear|\\bper[ae]\\b|nashi",
+    "grammi": 348.0,
+    "kcal": 146.16,
+    "grassi": 0.8,
+    "carboidrati": 37.06,
+    "proteine": 1.74
+   }
+  ],
+  "foto": "inclinata",
+  "file_originale": "nutritionverse-manual/nutritionverse-manual/images/dish_64_IMG_7146_jpeg.rf.8f9f81ed69fc53b4af5d23a00db21ef2.jpg",
+  "gruppo": "taratura"
+ },
+ {
+  "id": "nv_237",
+  "kcal": 468.3,
+  "grammi": 522.0,
+  "grassi": 12.5,
+  "carboidrati": 56.5,
+  "proteine": 33.9,
+  "ingredienti": [
+   {
+    "id": "asian-pear",
+    "nome": "asian pear",
+    "parole": "\\bpear|\\bper[ae]\\b|nashi",
+    "grammi": 348.0,
+    "kcal": 146.16,
+    "grassi": 0.8,
+    "carboidrati": 37.06,
+    "proteine": 1.74
+   },
+   {
+    "id": "toast-with-strawberry-jam",
+    "nome": "toast with strawberry jam",
+    "parole": "toast|bread|\\bpan[ei]\\b|jam|marmell|confettur",
+    "grammi": 55.0,
+    "kcal": 103.2,
+    "grassi": 1.05,
+    "carboidrati": 19.45,
+    "proteine": 3.61
+   },
+   {
+    "id": "chicken-leg",
+    "nome": "chicken leg",
+    "parole": "chicken|poll|drumstick",
+    "grammi": 119.0,
+    "kcal": 218.96,
+    "grassi": 10.7,
+    "carboidrati": 0.0,
+    "proteine": 28.6
+   }
+  ],
+  "foto": "inclinata",
+  "file_originale": "nutritionverse-manual/nutritionverse-manual/images/dish_237_IMG_3328_jpeg.rf.8d8c7410929b4252ea0cc3699206a8fa.jpg",
+  "gruppo": "verifica"
+ },
+ {
+  "id": "nv_119",
+  "kcal": 966.0,
+  "grammi": 525.0,
+  "grassi": 47.2,
+  "carboidrati": -0.0,
+  "proteine": 126.0,
+  "ingredienti": [
+   {
+    "id": "near-whole-chicken",
+    "nome": "roast chicken",
+    "parole": "chicken|poll",
+    "grammi": 525.0,
+    "kcal": 966.0,
+    "grassi": 47.25,
+    "carboidrati": 0.0,
+    "proteine": 126.0
+   }
+  ],
+  "foto": "inclinata",
+  "file_originale": "nutritionverse-manual/nutritionverse-manual/images/dish_119_IMG_9107_jpeg.rf.3e77834bc88b5af5211d9526827ecdc0.jpg",
+  "gruppo": "taratura"
+ },
+ {
+  "id": "nv_153",
+  "kcal": 902.9,
+  "grammi": 533.0,
+  "grassi": 44.5,
+  "carboidrati": 21.9,
+  "proteine": 101.2,
+  "ingredienti": [
+   {
+    "id": "red-apple",
+    "nome": "red apple",
+    "parole": "apple|\\bmel[ae]\\b",
+    "grammi": 156.0,
+    "kcal": 92.04,
+    "grassi": 0.31,
+    "carboidrati": 21.93,
+    "proteine": 0.42
+   },
+   {
+    "id": "pork-feet",
+    "nome": "pork feet",
+    "parole": "pork|maial|piedin|zampon|trotter|hock|stinc",
+    "grammi": 176.0,
+    "kcal": 418.88,
+    "grassi": 28.24,
+    "carboidrati": 0.0,
+    "proteine": 38.6
+   },
+   {
+    "id": "lamb-shank",
+    "nome": "lamb shank",
+    "parole": "lamb|agnell|shank|stinc",
+    "grammi": 201.0,
+    "kcal": 391.95,
+    "grassi": 15.92,
+    "carboidrati": 0.0,
+    "proteine": 62.13
+   }
+  ],
+  "foto": "inclinata",
+  "file_originale": "nutritionverse-manual/nutritionverse-manual/images/dish_153_IMG_0326_jpeg.rf.2f697608a16ca484f17cf8b742a77d2f.jpg",
+  "gruppo": "verifica"
+ },
+ {
+  "id": "nv_069",
+  "kcal": 353.4,
+  "grammi": 544.0,
+  "grassi": 2.3,
+  "carboidrati": 80.7,
+  "proteine": 6.2,
+  "ingredienti": [
+   {
+    "id": "plain-toast",
+    "nome": "toast",
+    "parole": "toast|bread|\\bpan[ei]\\b|fett. di pan",
+    "grammi": 40.0,
+    "kcal": 115.2,
+    "grassi": 1.17,
+    "carboidrati": 21.71,
+    "proteine": 4.03
+   },
+   {
+    "id": "red-apple",
+    "nome": "red apple",
+    "parole": "apple|\\bmel[ae]\\b",
+    "grammi": 156.0,
+    "kcal": 92.04,
+    "grassi": 0.31,
+    "carboidrati": 21.93,
+    "proteine": 0.42
+   },
+   {
+    "id": "asian-pear",
+    "nome": "asian pear",
+    "parole": "\\bpear|\\bper[ae]\\b|nashi",
+    "grammi": 348.0,
+    "kcal": 146.16,
+    "grassi": 0.8,
+    "carboidrati": 37.06,
+    "proteine": 1.74
+   }
+  ],
+  "foto": "inclinata",
+  "file_originale": "nutritionverse-manual/nutritionverse-manual/images/dish_69_IMG_7279_jpeg.rf.9758b7365f05c3a249bd75ca88514404.jpg",
+  "gruppo": "taratura"
+ },
+ {
+  "id": "nv_200",
+  "kcal": 1401.5,
+  "grammi": 554.0,
+  "grassi": 69.9,
+  "carboidrati": 102.3,
+  "proteine": 87.7,
+  "ingredienti": [
+   {
+    "id": "costco-salad-sushi-roll-1",
+    "nome": "salad sushi roll",
+    "parole": "sushi|maki|roll",
+    "grammi": 54.0,
+    "kcal": 63.18,
+    "grassi": 0.12,
+    "carboidrati": 13.9,
+    "proteine": 1.18
+   },
+   {
+    "id": "rib",
+    "nome": "ribs",
+    "parole": "\\bribs?\\b|costin|costol|puntin",
+    "grammi": 133.0,
+    "kcal": 329.84,
+    "grassi": 18.1,
+    "carboidrati": 0.0,
+    "proteine": 39.41
+   },
+   {
+    "id": "chicken-sandwich",
+    "nome": "chicken sandwich",
+    "parole": "sandwich|panin|burger",
+    "grammi": 252.0,
+    "kcal": 695.52,
+    "grassi": 34.25,
+    "carboidrati": 69.05,
+    "proteine": 27.57
+   },
+   {
+    "id": "costco-shrimp-sushi-roll-1",
+    "nome": "shrimp sushi roll",
+    "parole": "sushi|maki|roll",
+    "grammi": 29.0,
+    "kcal": 46.4,
+    "grassi": 0.14,
+    "carboidrati": 9.68,
+    "proteine": 1.38
+   },
+   {
+    "id": "chicken-wing",
+    "nome": "chicken wings",
+    "parole": "chicken|poll|wing|alett",
+    "grammi": 86.0,
+    "kcal": 266.6,
+    "grassi": 17.28,
+    "carboidrati": 9.62,
+    "proteine": 18.18
+   }
+  ],
+  "foto": "inclinata",
+  "file_originale": "nutritionverse-manual/nutritionverse-manual/images/dish_200_IMG_1987_jpeg.rf.2ad830cb3625fa1d7a26fad191160bdd.jpg",
+  "gruppo": "verifica"
+ },
+ {
+  "id": "nv_201",
+  "kcal": 1401.5,
+  "grammi": 554.0,
+  "grassi": 69.9,
+  "carboidrati": 102.3,
+  "proteine": 87.7,
+  "ingredienti": [
+   {
+    "id": "costco-salad-sushi-roll-1",
+    "nome": "salad sushi roll",
+    "parole": "sushi|maki|roll",
+    "grammi": 54.0,
+    "kcal": 63.18,
+    "grassi": 0.12,
+    "carboidrati": 13.9,
+    "proteine": 1.18
+   },
+   {
+    "id": "rib",
+    "nome": "ribs",
+    "parole": "\\bribs?\\b|costin|costol|puntin",
+    "grammi": 133.0,
+    "kcal": 329.84,
+    "grassi": 18.1,
+    "carboidrati": 0.0,
+    "proteine": 39.41
+   },
+   {
+    "id": "chicken-sandwich",
+    "nome": "chicken sandwich",
+    "parole": "sandwich|panin|burger",
+    "grammi": 252.0,
+    "kcal": 695.52,
+    "grassi": 34.25,
+    "carboidrati": 69.05,
+    "proteine": 27.57
+   },
+   {
+    "id": "costco-shrimp-sushi-roll-1",
+    "nome": "shrimp sushi roll",
+    "parole": "sushi|maki|roll",
+    "grammi": 29.0,
+    "kcal": 46.4,
+    "grassi": 0.14,
+    "carboidrati": 9.68,
+    "proteine": 1.38
+   },
+   {
+    "id": "chicken-wing",
+    "nome": "chicken wings",
+    "parole": "chicken|poll|wing|alett",
+    "grammi": 86.0,
+    "kcal": 266.6,
+    "grassi": 17.28,
+    "carboidrati": 9.62,
+    "proteine": 18.18
+   }
+  ],
+  "foto": "inclinata",
+  "file_originale": "nutritionverse-manual/nutritionverse-manual/images/dish_201_IMG_2036_jpeg.rf.2001d20e521d1c2581b7b742a47678f9.jpg",
+  "gruppo": "taratura"
+ },
+ {
+  "id": "nv_068",
+  "kcal": 341.4,
+  "grammi": 559.0,
+  "grassi": 2.2,
+  "carboidrati": 78.4,
+  "proteine": 5.8,
+  "ingredienti": [
+   {
+    "id": "toast-with-strawberry-jam",
+    "nome": "toast with strawberry jam",
+    "parole": "toast|bread|\\bpan[ei]\\b|jam|marmell|confettur",
+    "grammi": 55.0,
+    "kcal": 103.2,
+    "grassi": 1.05,
+    "carboidrati": 19.45,
+    "proteine": 3.61
+   },
+   {
+    "id": "red-apple",
+    "nome": "red apple",
+    "parole": "apple|\\bmel[ae]\\b",
+    "grammi": 156.0,
+    "kcal": 92.04,
+    "grassi": 0.31,
+    "carboidrati": 21.93,
+    "proteine": 0.42
+   },
+   {
+    "id": "asian-pear",
+    "nome": "asian pear",
+    "parole": "\\bpear|\\bper[ae]\\b|nashi",
+    "grammi": 348.0,
+    "kcal": 146.16,
+    "grassi": 0.8,
+    "carboidrati": 37.06,
+    "proteine": 1.74
+   }
+  ],
+  "foto": "inclinata",
+  "file_originale": "nutritionverse-manual/nutritionverse-manual/images/dish_68_IMG_6625_jpeg.rf.5e8c56d5d244b7d5d037201dcb38201f.jpg",
+  "gruppo": "verifica"
+ },
+ {
+  "id": "nv_162",
+  "kcal": 874.4,
+  "grammi": 568.0,
+  "grassi": 39.0,
+  "carboidrati": 22.9,
+  "proteine": 105.1,
+  "ingredienti": [
+   {
+    "id": "pork-feet",
+    "nome": "pork feet",
+    "parole": "pork|maial|piedin|zampon|trotter|hock|stinc",
+    "grammi": 88.0,
+    "kcal": 209.44,
+    "grassi": 14.12,
+    "carboidrati": 0.0,
+    "proteine": 19.3
+   },
+   {
+    "id": "cucumber-piece",
+    "nome": "cucumber",
+    "parole": "cucumber|cetriol",
+    "grammi": 27.0,
+    "kcal": 4.32,
+    "grassi": 0.03,
+    "carboidrati": 0.98,
+    "proteine": 0.18
+   },
+   {
+    "id": "red-apple",
+    "nome": "red apple",
+    "parole": "apple|\\bmel[ae]\\b",
+    "grammi": 156.0,
+    "kcal": 92.04,
+    "grassi": 0.31,
+    "carboidrati": 21.93,
+    "proteine": 0.42
+   },
+   {
+    "id": "lamb-shank",
+    "nome": "lamb shank",
+    "parole": "lamb|agnell|shank|stinc",
+    "grammi": 201.0,
+    "kcal": 391.95,
+    "grassi": 15.92,
+    "carboidrati": 0.0,
+    "proteine": 62.13
+   },
+   {
+    "id": "chicken-breast",
+    "nome": "chicken breast",
+    "parole": "chicken|poll",
+    "grammi": 96.0,
+    "kcal": 176.64,
+    "grassi": 8.64,
+    "carboidrati": 0.0,
+    "proteine": 23.06
+   }
+  ],
+  "foto": "inclinata",
+  "file_originale": "nutritionverse-manual/nutritionverse-manual/images/dish_162_IMG_0622_jpeg.rf.6b1494be2e7ee325bfd6f2013ae82d86.jpg",
+  "gruppo": "taratura"
+ },
+ {
+  "id": "nv_141",
+  "kcal": 989.4,
+  "grammi": 577.0,
+  "grassi": 47.8,
+  "carboidrati": 1.5,
+  "proteine": 129.2,
+  "ingredienti": [
+   {
+    "id": "near-whole-chicken",
+    "nome": "roast chicken",
+    "parole": "chicken|poll",
+    "grammi": 525.0,
+    "kcal": 966.0,
+    "grassi": 47.25,
+    "carboidrati": 0.0,
+    "proteine": 126.0
+   },
+   {
+    "id": "half-shrimp-salad-roll",
+    "nome": "shrimp salad roll",
+    "parole": "roll|involtin|rotol",
+    "grammi": 52.0,
+    "kcal": 23.4,
+    "grassi": 0.55,
+    "carboidrati": 1.46,
+    "proteine": 3.2
+   }
+  ],
+  "foto": "inclinata",
+  "file_originale": "nutritionverse-manual/nutritionverse-manual/images/dish_141_IMG_9914_jpeg.rf.42d7fc7a738ad2ef5a04516ad56e649e.jpg",
+  "gruppo": "verifica"
+ },
+ {
+  "id": "nv_246",
+  "kcal": 405.6,
+  "grammi": 590.0,
+  "grassi": 10.5,
+  "carboidrati": 70.3,
+  "proteine": 11.5,
+  "ingredienti": [
+   {
+    "id": "french-fry",
+    "nome": "french fries",
+    "parole": "fries|french fr|patat|potato",
+    "grammi": 5.0,
+    "kcal": 15.6,
+    "grassi": 0.74,
+    "carboidrati": 2.07,
+    "proteine": 0.17
+   },
+   {
+    "id": "chicken-wing",
+    "nome": "chicken wings",
+    "parole": "chicken|poll|wing|alett",
+    "grammi": 43.0,
+    "kcal": 133.3,
+    "grassi": 8.64,
+    "carboidrati": 4.81,
+    "proteine": 9.09
+   },
+   {
+    "id": "asian-pear",
+    "nome": "asian pear",
+    "parole": "\\bpear|\\bper[ae]\\b|nashi",
+    "grammi": 348.0,
+    "kcal": 146.16,
+    "grassi": 0.8,
+    "carboidrati": 37.06,
+    "proteine": 1.74
+   },
+   {
+    "id": "red-yellow-apple",
+    "nome": "red and yellow apple",
+    "parole": "apple|\\bmel[ae]\\b",
+    "grammi": 194.0,
+    "kcal": 110.58,
+    "grassi": 0.29,
+    "carboidrati": 26.38,
+    "proteine": 0.54
+   }
+  ],
+  "foto": "inclinata",
+  "file_originale": "nutritionverse-manual/nutritionverse-manual/images/dish_246_IMG_3663_jpeg.rf.18ea9a91f9045cbcdb533a5bb02e674e.jpg",
+  "gruppo": "taratura"
+ },
+ {
+  "id": "nv_067",
+  "kcal": 456.6,
+  "grammi": 599.0,
+  "grassi": 3.3,
+  "carboidrati": 100.2,
+  "proteine": 9.8,
+  "ingredienti": [
+   {
+    "id": "plain-toast",
+    "nome": "toast",
+    "parole": "toast|bread|\\bpan[ei]\\b|fett. di pan",
+    "grammi": 40.0,
+    "kcal": 115.2,
+    "grassi": 1.17,
+    "carboidrati": 21.71,
+    "proteine": 4.03
+   },
+   {
+    "id": "toast-with-strawberry-jam",
+    "nome": "toast with strawberry jam",
+    "parole": "toast|bread|\\bpan[ei]\\b|jam|marmell|confettur",
+    "grammi": 55.0,
+    "kcal": 103.2,
+    "grassi": 1.05,
+    "carboidrati": 19.45,
+    "proteine": 3.61
+   },
+   {
+    "id": "red-apple",
+    "nome": "red apple",
+    "parole": "apple|\\bmel[ae]\\b",
+    "grammi": 156.0,
+    "kcal": 92.04,
+    "grassi": 0.31,
+    "carboidrati": 21.93,
+    "proteine": 0.42
+   },
+   {
+    "id": "asian-pear",
+    "nome": "asian pear",
+    "parole": "\\bpear|\\bper[ae]\\b|nashi",
+    "grammi": 348.0,
+    "kcal": 146.16,
+    "grassi": 0.8,
+    "carboidrati": 37.06,
+    "proteine": 1.74
+   }
+  ],
+  "foto": "inclinata",
+  "file_originale": "nutritionverse-manual/nutritionverse-manual/images/dish_67_IMG_7239_jpeg.rf.6b5b3c7418e37db4a21762817ba873c0.jpg",
+  "gruppo": "verifica"
+ },
+ {
+  "id": "nv_166",
+  "kcal": 787.3,
+  "grammi": 602.0,
+  "grassi": 17.8,
+  "carboidrati": 72.5,
+  "proteine": 82.3,
+  "ingredienti": [
+   {
+    "id": "lamb-shank",
+    "nome": "lamb shank",
+    "parole": "lamb|agnell|shank|stinc",
+    "grammi": 201.0,
+    "kcal": 391.95,
+    "grassi": 15.92,
+    "carboidrati": 0.0,
+    "proteine": 62.13
+   },
+   {
+    "id": "red-apple",
+    "nome": "red apple",
+    "parole": "apple|\\bmel[ae]\\b",
+    "grammi": 156.0,
+    "kcal": 92.04,
+    "grassi": 0.31,
+    "carboidrati": 21.93,
+    "proteine": 0.42
+   },
+   {
+    "id": "costco-tuna-rice-ball",
+    "nome": "tuna rice ball",
+    "parole": "onigiri|rice|\\briso\\b|tuna|tonn|sushi",
+    "grammi": 84.0,
+    "kcal": 134.4,
+    "grassi": 0.4,
+    "carboidrati": 28.04,
+    "proteine": 3.98
+   },
+   {
+    "id": "costco-egg",
+    "nome": "egg",
+    "parole": "\\begg|\\buov",
+    "grammi": 118.0,
+    "kcal": 56.64,
+    "grassi": 0.0,
+    "carboidrati": 1.4,
+    "proteine": 11.78
+   },
+   {
+    "id": "half-bread-loaf",
+    "nome": "bread loaf",
+    "parole": "bread|\\bpan[ei]\\b|panin|loaf|baguett|toast",
+    "grammi": 43.0,
+    "kcal": 112.23,
+    "grassi": 1.14,
+    "carboidrati": 21.16,
+    "proteine": 3.93
+   }
+  ],
+  "foto": "inclinata",
+  "file_originale": "nutritionverse-manual/nutritionverse-manual/images/dish_166_IMG_0710_jpeg.rf.a14ea120ccd3dd87743fc328351a1b02.jpg",
+  "gruppo": "taratura"
+ },
+ {
+  "id": "nv_190",
+  "kcal": 1193.2,
+  "grammi": 605.0,
+  "grassi": 55.2,
+  "carboidrati": 13.0,
+  "proteine": 154.9,
+  "ingredienti": [
+   {
+    "id": "steak",
+    "nome": "steak",
+    "parole": "steak|bistecc|beef|manz|tagliat",
+    "grammi": 153.0,
+    "kcal": 374.85,
+    "grassi": 15.54,
+    "carboidrati": 0.0,
+    "proteine": 53.47
+   },
+   {
+    "id": "veal-kebab-piece",
+    "nome": "veal kebab",
+    "parole": "kebab|veal|vitell|beef|manz|carne|meat|spiedin|skewer",
+    "grammi": 46.0,
+    "kcal": 106.26,
+    "grassi": 5.24,
+    "carboidrati": 0.0,
+    "proteine": 13.84
+   },
+   {
+    "id": "chicken-wing",
+    "nome": "chicken wings",
+    "parole": "chicken|poll|wing|alett",
+    "grammi": 86.0,
+    "kcal": 266.6,
+    "grassi": 17.28,
+    "carboidrati": 9.62,
+    "proteine": 18.18
+   },
+   {
+    "id": "lamb-shank",
+    "nome": "lamb shank",
+    "parole": "lamb|agnell|shank|stinc",
+    "grammi": 201.0,
+    "kcal": 391.95,
+    "grassi": 15.92,
+    "carboidrati": 0.0,
+    "proteine": 62.13
+   },
+   {
+    "id": "shrimp-salad-roll",
+    "nome": "shrimp salad roll",
+    "parole": "roll|involtin|rotol",
+    "grammi": 119.0,
+    "kcal": 53.55,
+    "grassi": 1.25,
+    "carboidrati": 3.33,
+    "proteine": 7.32
+   }
+  ],
+  "foto": "inclinata",
+  "file_originale": "nutritionverse-manual/nutritionverse-manual/images/dish_190_IMG_1632_jpeg.rf.8092184c7c1ab638f9d6ba9de7a9f9ec.jpg",
+  "gruppo": "verifica"
+ },
+ {
+  "id": "nv_189",
+  "kcal": 1193.2,
+  "grammi": 605.0,
+  "grassi": 55.2,
+  "carboidrati": 13.0,
+  "proteine": 154.9,
+  "ingredienti": [
+   {
+    "id": "steak",
+    "nome": "steak",
+    "parole": "steak|bistecc|beef|manz|tagliat",
+    "grammi": 153.0,
+    "kcal": 374.85,
+    "grassi": 15.54,
+    "carboidrati": 0.0,
+    "proteine": 53.47
+   },
+   {
+    "id": "veal-kebab-piece",
+    "nome": "veal kebab",
+    "parole": "kebab|veal|vitell|beef|manz|carne|meat|spiedin|skewer",
+    "grammi": 46.0,
+    "kcal": 106.26,
+    "grassi": 5.24,
+    "carboidrati": 0.0,
+    "proteine": 13.84
+   },
+   {
+    "id": "chicken-wing",
+    "nome": "chicken wings",
+    "parole": "chicken|poll|wing|alett",
+    "grammi": 86.0,
+    "kcal": 266.6,
+    "grassi": 17.28,
+    "carboidrati": 9.62,
+    "proteine": 18.18
+   },
+   {
+    "id": "lamb-shank",
+    "nome": "lamb shank",
+    "parole": "lamb|agnell|shank|stinc",
+    "grammi": 201.0,
+    "kcal": 391.95,
+    "grassi": 15.92,
+    "carboidrati": 0.0,
+    "proteine": 62.13
+   },
+   {
+    "id": "shrimp-salad-roll",
+    "nome": "shrimp salad roll",
+    "parole": "roll|involtin|rotol",
+    "grammi": 119.0,
+    "kcal": 53.55,
+    "grassi": 1.25,
+    "carboidrati": 3.33,
+    "proteine": 7.32
+   }
+  ],
+  "foto": "inclinata",
+  "file_originale": "nutritionverse-manual/nutritionverse-manual/images/dish_189_IMG_1574_jpeg.rf.d758baba6cd21b66b536882353476ff1.jpg",
+  "gruppo": "taratura"
+ },
+ {
+  "id": "nv_142",
+  "kcal": 1136.3,
+  "grammi": 614.0,
+  "grassi": 52.8,
+  "carboidrati": 28.1,
+  "proteine": 131.2,
+  "ingredienti": [
+   {
+    "id": "half-shrimp-salad-roll",
+    "nome": "shrimp salad roll",
+    "parole": "roll|involtin|rotol",
+    "grammi": 52.0,
+    "kcal": 23.4,
+    "grassi": 0.55,
+    "carboidrati": 1.46,
+    "proteine": 3.2
+   },
+   {
+    "id": "near-whole-chicken",
+    "nome": "roast chicken",
+    "parole": "chicken|poll",
+    "grammi": 525.0,
+    "kcal": 966.0,
+    "grassi": 47.25,
+    "carboidrati": 0.0,
+    "proteine": 126.0
+   },
+   {
+    "id": "chocolate-granola-bar",
+    "nome": "chocolate granola bar",
+    "parole": "granola|barrett|cereal|muesli|\\bbar\\b",
+    "grammi": 37.0,
+    "kcal": 146.89,
+    "grassi": 4.96,
+    "carboidrati": 26.7,
+    "proteine": 1.96
+   }
+  ],
+  "foto": "inclinata",
+  "file_originale": "nutritionverse-manual/nutritionverse-manual/images/dish_142_IMG_9951_jpeg.rf.c2d841621634a218526246973fb4ccae.jpg",
+  "gruppo": "verifica"
+ },
+ {
+  "id": "nv_198",
+  "kcal": 1500.0,
+  "grammi": 620.0,
+  "grassi": 70.3,
+  "carboidrati": 98.0,
+  "proteine": 117.6,
+  "ingredienti": [
+   {
+    "id": "costco-shrimp-sushi-roll-1",
+    "nome": "shrimp sushi roll",
+    "parole": "sushi|maki|roll",
+    "grammi": 58.0,
+    "kcal": 92.8,
+    "grassi": 0.28,
+    "carboidrati": 19.36,
+    "proteine": 2.76
+   },
+   {
+    "id": "chicken-wing",
+    "nome": "chicken wings",
+    "parole": "chicken|poll|wing|alett",
+    "grammi": 86.0,
+    "kcal": 266.6,
+    "grassi": 17.28,
+    "carboidrati": 9.62,
+    "proteine": 18.18
+   },
+   {
+    "id": "lamb-shank",
+    "nome": "lamb shank",
+    "parole": "lamb|agnell|shank|stinc",
+    "grammi": 201.0,
+    "kcal": 391.95,
+    "grassi": 15.92,
+    "carboidrati": 0.0,
+    "proteine": 62.13
+   },
+   {
+    "id": "chicken-sandwich",
+    "nome": "chicken sandwich",
+    "parole": "sandwich|panin|burger",
+    "grammi": 252.0,
+    "kcal": 695.52,
+    "grassi": 34.25,
+    "carboidrati": 69.05,
+    "proteine": 27.57
+   },
+   {
+    "id": "veal-kebab-piece",
+    "nome": "veal kebab",
+    "parole": "kebab|veal|vitell|beef|manz|carne|meat|spiedin|skewer",
+    "grammi": 23.0,
+    "kcal": 53.13,
+    "grassi": 2.62,
+    "carboidrati": 0.0,
+    "proteine": 6.92
+   }
+  ],
+  "foto": "inclinata",
+  "file_originale": "nutritionverse-manual/nutritionverse-manual/images/dish_198_IMG_1924_jpeg.rf.558855c63f6d811063de865ab3ffe154.jpg",
+  "gruppo": "taratura"
+ },
+ {
+  "id": "nv_251",
+  "kcal": 457.4,
+  "grammi": 620.0,
+  "grassi": 12.8,
+  "carboidrati": 70.8,
+  "proteine": 18.8,
+  "ingredienti": [
+   {
+    "id": "french-fry",
+    "nome": "french fries",
+    "parole": "fries|french fr|patat|potato",
+    "grammi": 5.0,
+    "kcal": 15.6,
+    "grassi": 0.74,
+    "carboidrati": 2.07,
+    "proteine": 0.17
+   },
+   {
+    "id": "chicken-wing",
+    "nome": "chicken wings",
+    "parole": "chicken|poll|wing|alett",
+    "grammi": 43.0,
+    "kcal": 133.3,
+    "grassi": 8.64,
+    "carboidrati": 4.81,
+    "proteine": 9.09
+   },
+   {
+    "id": "asian-pear",
+    "nome": "asian pear",
+    "parole": "\\bpear|\\bper[ae]\\b|nashi",
+    "grammi": 348.0,
+    "kcal": 146.16,
+    "grassi": 0.8,
+    "carboidrati": 37.06,
+    "proteine": 1.74
+   },
+   {
+    "id": "red-yellow-apple",
+    "nome": "red and yellow apple",
+    "parole": "apple|\\bmel[ae]\\b",
+    "grammi": 194.0,
+    "kcal": 110.58,
+    "grassi": 0.29,
+    "carboidrati": 26.38,
+    "proteine": 0.54
+   },
+   {
+    "id": "salad-beef-strip",
+    "nome": "beef strips",
+    "parole": "beef|manz|carne|meat",
+    "grammi": 30.0,
+    "kcal": 51.72,
+    "grassi": 2.34,
+    "carboidrati": 0.51,
+    "proteine": 7.23
+   }
+  ],
+  "foto": "inclinata",
+  "file_originale": "nutritionverse-manual/nutritionverse-manual/images/dish_251_IMG_3880_jpeg.rf.67712ed24116b333a2bcfd2de21b680f.jpg",
+  "gruppo": "verifica"
+ },
+ {
+  "id": "nv_232",
+  "kcal": 741.4,
+  "grammi": 629.0,
+  "grassi": 29.7,
+  "carboidrati": 46.7,
+  "proteine": 71.1,
+  "ingredienti": [
+   {
+    "id": "asian-pear",
+    "nome": "asian pear",
+    "parole": "\\bpear|\\bper[ae]\\b|nashi",
+    "grammi": 348.0,
+    "kcal": 146.16,
+    "grassi": 0.8,
+    "carboidrati": 37.06,
+    "proteine": 1.74
+   },
+   {
+    "id": "costco-shrimp-sushi-roll-1",
+    "nome": "shrimp sushi roll",
+    "parole": "sushi|maki|roll",
+    "grammi": 29.0,
+    "kcal": 46.4,
+    "grassi": 0.14,
+    "carboidrati": 9.68,
+    "proteine": 1.38
+   },
+   {
+    "id": "rib",
+    "nome": "ribs",
+    "parole": "\\bribs?\\b|costin|costol|puntin",
+    "grammi": 133.0,
+    "kcal": 329.84,
+    "grassi": 18.1,
+    "carboidrati": 0.0,
+    "proteine": 39.41
+   },
+   {
+    "id": "chicken-leg",
+    "nome": "chicken leg",
+    "parole": "chicken|poll|drumstick",
+    "grammi": 119.0,
+    "kcal": 218.96,
+    "grassi": 10.7,
+    "carboidrati": 0.0,
+    "proteine": 28.6
+   }
+  ],
+  "foto": "inclinata",
+  "file_originale": "nutritionverse-manual/nutritionverse-manual/images/dish_232_IMG_3165_jpeg.rf.8a79ef8a4a6f1407613ed1bf81630c51.jpg",
+  "gruppo": "taratura"
+ },
+ {
+  "id": "nv_247",
+  "kcal": 520.8,
+  "grammi": 630.0,
+  "grassi": 11.6,
+  "carboidrati": 92.0,
+  "proteine": 15.6,
+  "ingredienti": [
+   {
+    "id": "french-fry",
+    "nome": "french fries",
+    "parole": "fries|french fr|patat|potato",
+    "grammi": 5.0,
+    "kcal": 15.6,
+    "grassi": 0.74,
+    "carboidrati": 2.07,
+    "proteine": 0.17
+   },
+   {
+    "id": "chicken-wing",
+    "nome": "chicken wings",
+    "parole": "chicken|poll|wing|alett",
+    "grammi": 43.0,
+    "kcal": 133.3,
+    "grassi": 8.64,
+    "carboidrati": 4.81,
+    "proteine": 9.09
+   },
+   {
+    "id": "asian-pear",
+    "nome": "asian pear",
+    "parole": "\\bpear|\\bper[ae]\\b|nashi",
+    "grammi": 348.0,
+    "kcal": 146.16,
+    "grassi": 0.8,
+    "carboidrati": 37.06,
+    "proteine": 1.74
+   },
+   {
+    "id": "red-yellow-apple",
+    "nome": "red and yellow apple",
+    "parole": "apple|\\bmel[ae]\\b",
+    "grammi": 194.0,
+    "kcal": 110.58,
+    "grassi": 0.29,
+    "carboidrati": 26.38,
+    "proteine": 0.54
+   },
+   {
+    "id": "plain-toast",
+    "nome": "toast",
+    "parole": "toast|bread|\\bpan[ei]\\b|fett. di pan",
+    "grammi": 40.0,
+    "kcal": 115.2,
+    "grassi": 1.17,
+    "carboidrati": 21.71,
+    "proteine": 4.03
+   }
+  ],
+  "foto": "inclinata",
+  "file_originale": "nutritionverse-manual/nutritionverse-manual/images/dish_247_IMG_3724_jpeg.rf.62c60865479c0808942967dffeb3937d.jpg",
+  "gruppo": "verifica"
+ },
+ {
+  "id": "nv_118",
+  "kcal": 1054.1,
+  "grammi": 631.0,
+  "grassi": 49.1,
+  "carboidrati": 18.3,
+  "proteine": 128.6,
+  "ingredienti": [
+   {
+    "id": "near-whole-chicken",
+    "nome": "roast chicken",
+    "parole": "chicken|poll",
+    "grammi": 525.0,
+    "kcal": 966.0,
+    "grassi": 47.25,
+    "carboidrati": 0.0,
+    "proteine": 126.0
+   },
+   {
+    "id": "cucumber-piece",
+    "nome": "cucumber",
+    "parole": "cucumber|cetriol",
+    "grammi": 27.0,
+    "kcal": 4.32,
+    "grassi": 0.03,
+    "carboidrati": 0.98,
+    "proteine": 0.18
+   },
+   {
+    "id": "corn",
+    "nome": "corn",
+    "parole": "\\bcorn|\\bmais\\b|pannocch",
+    "grammi": 79.0,
+    "kcal": 83.74,
+    "grassi": 1.86,
+    "carboidrati": 17.29,
+    "proteine": 2.42
+   }
+  ],
+  "foto": "inclinata",
+  "file_originale": "nutritionverse-manual/nutritionverse-manual/images/dish_118_IMG_6727_jpeg.rf.bd6c9c74006f2287d182e73dc1f99860.jpg",
+  "gruppo": "taratura"
+ },
+ {
+  "id": "nv_235",
+  "kcal": 853.2,
+  "grammi": 639.0,
+  "grassi": 35.2,
+  "carboidrati": 68.4,
+  "proteine": 66.4,
+  "ingredienti": [
+   {
+    "id": "asian-pear",
+    "nome": "asian pear",
+    "parole": "\\bpear|\\bper[ae]\\b|nashi",
+    "grammi": 348.0,
+    "kcal": 146.16,
+    "grassi": 0.8,
+    "carboidrati": 37.06,
+    "proteine": 1.74
+   },
+   {
+    "id": "plain-toast",
+    "nome": "toast",
+    "parole": "toast|bread|\\bpan[ei]\\b|fett. di pan",
+    "grammi": 40.0,
+    "kcal": 115.2,
+    "grassi": 1.17,
+    "carboidrati": 21.71,
+    "proteine": 4.03
+   },
+   {
+    "id": "chicken-leg",
+    "nome": "chicken leg",
+    "parole": "chicken|poll|drumstick",
+    "grammi": 119.0,
+    "kcal": 218.96,
+    "grassi": 10.7,
+    "carboidrati": 0.0,
+    "proteine": 28.6
+   },
+   {
+    "id": "chicken-wing",
+    "nome": "chicken wings",
+    "parole": "chicken|poll|wing|alett",
+    "grammi": 86.0,
+    "kcal": 266.6,
+    "grassi": 17.28,
+    "carboidrati": 9.62,
+    "proteine": 18.18
+   },
+   {
+    "id": "veal-kebab-piece",
+    "nome": "veal kebab",
+    "parole": "kebab|veal|vitell|beef|manz|carne|meat|spiedin|skewer",
+    "grammi": 46.0,
+    "kcal": 106.26,
+    "grassi": 5.24,
+    "carboidrati": 0.0,
+    "proteine": 13.84
+   }
+  ],
+  "foto": "inclinata",
+  "file_originale": "nutritionverse-manual/nutritionverse-manual/images/dish_235_IMG_3268_jpeg.rf.af26ac7de519c4206fa20c9c313d5905.jpg",
+  "gruppo": "verifica"
+ },
+ {
+  "id": "nv_249",
+  "kcal": 508.8,
+  "grammi": 645.0,
+  "grassi": 11.5,
+  "carboidrati": 89.8,
+  "proteine": 15.2,
+  "ingredienti": [
+   {
+    "id": "french-fry",
+    "nome": "french fries",
+    "parole": "fries|french fr|patat|potato",
+    "grammi": 5.0,
+    "kcal": 15.6,
+    "grassi": 0.74,
+    "carboidrati": 2.07,
+    "proteine": 0.17
+   },
+   {
+    "id": "chicken-wing",
+    "nome": "chicken wings",
+    "parole": "chicken|poll|wing|alett",
+    "grammi": 43.0,
+    "kcal": 133.3,
+    "grassi": 8.64,
+    "carboidrati": 4.81,
+    "proteine": 9.09
+   },
+   {
+    "id": "asian-pear",
+    "nome": "asian pear",
+    "parole": "\\bpear|\\bper[ae]\\b|nashi",
+    "grammi": 348.0,
+    "kcal": 146.16,
+    "grassi": 0.8,
+    "carboidrati": 37.06,
+    "proteine": 1.74
+   },
+   {
+    "id": "red-yellow-apple",
+    "nome": "red and yellow apple",
+    "parole": "apple|\\bmel[ae]\\b",
+    "grammi": 194.0,
+    "kcal": 110.58,
+    "grassi": 0.29,
+    "carboidrati": 26.38,
+    "proteine": 0.54
+   },
+   {
+    "id": "toast-with-strawberry-jam",
+    "nome": "toast with strawberry jam",
+    "parole": "toast|bread|\\bpan[ei]\\b|jam|marmell|confettur",
+    "grammi": 55.0,
+    "kcal": 103.2,
+    "grassi": 1.05,
+    "carboidrati": 19.45,
+    "proteine": 3.61
+   }
+  ],
+  "foto": "inclinata",
+  "file_originale": "nutritionverse-manual/nutritionverse-manual/images/dish_249_IMG_3780_jpeg.rf.03dfb14f0c8e706dade173c49b08b7cc.jpg",
+  "gruppo": "taratura"
+ },
+ {
+  "id": "nv_167",
+  "kcal": 747.2,
+  "grammi": 654.0,
+  "grassi": 25.6,
+  "carboidrati": 55.8,
+  "proteine": 94.0,
+  "ingredienti": [
+   {
+    "id": "lamb-shank",
+    "nome": "lamb shank",
+    "parole": "lamb|agnell|shank|stinc",
+    "grammi": 201.0,
+    "kcal": 391.95,
+    "grassi": 15.92,
+    "carboidrati": 0.0,
+    "proteine": 62.13
+   },
+   {
+    "id": "red-apple",
+    "nome": "red apple",
+    "parole": "apple|\\bmel[ae]\\b",
+    "grammi": 156.0,
+    "kcal": 92.04,
+    "grassi": 0.31,
+    "carboidrati": 21.93,
+    "proteine": 0.42
+   },
+   {
+    "id": "costco-tuna-rice-ball",
+    "nome": "tuna rice ball",
+    "parole": "onigiri|rice|\\briso\\b|tuna|tonn|sushi",
+    "grammi": 84.0,
+    "kcal": 134.4,
+    "grassi": 0.4,
+    "carboidrati": 28.04,
+    "proteine": 3.98
+   },
+   {
+    "id": "costco-egg",
+    "nome": "egg",
+    "parole": "\\begg|\\buov",
+    "grammi": 118.0,
+    "kcal": 56.64,
+    "grassi": 0.0,
+    "carboidrati": 1.4,
+    "proteine": 11.78
+   },
+   {
+    "id": "stack-of-tofu-4pc",
+    "nome": "tofu",
+    "parole": "tofu",
+    "grammi": 95.0,
+    "kcal": 72.2,
+    "grassi": 8.94,
+    "carboidrati": 4.47,
+    "proteine": 15.65
+   }
+  ],
+  "foto": "inclinata",
+  "file_originale": "nutritionverse-manual/nutritionverse-manual/images/dish_167_IMG_0768_jpeg.rf.a34ed8f5124f01b27c9564d8d4a410e6.jpg",
+  "gruppo": "verifica"
+ },
+ {
+  "id": "nv_143",
+  "kcal": 1237.9,
+  "grammi": 656.0,
+  "grassi": 57.9,
+  "carboidrati": 33.0,
+  "proteine": 140.1,
+  "ingredienti": [
+   {
+    "id": "half-shrimp-salad-roll",
+    "nome": "shrimp salad roll",
+    "parole": "roll|involtin|rotol",
+    "grammi": 52.0,
+    "kcal": 23.4,
+    "grassi": 0.55,
+    "carboidrati": 1.46,
+    "proteine": 3.2
+   },
+   {
+    "id": "near-whole-chicken",
+    "nome": "roast chicken",
+    "parole": "chicken|poll",
+    "grammi": 525.0,
+    "kcal": 966.0,
+    "grassi": 47.25,
+    "carboidrati": 0.0,
+    "proteine": 126.0
+   },
+   {
+    "id": "chocolate-granola-bar",
+    "nome": "chocolate granola bar",
+    "parole": "granola|barrett|cereal|muesli|\\bbar\\b",
+    "grammi": 37.0,
+    "kcal": 146.89,
+    "grassi": 4.96,
+    "carboidrati": 26.7,
+    "proteine": 1.96
+   },
+   {
+    "id": "half-minced-shrimp",
+    "nome": "minced shrimp",
+    "parole": "shrimp|prawn|gamber",
+    "grammi": 42.0,
+    "kcal": 101.64,
+    "grassi": 5.16,
+    "carboidrati": 4.82,
+    "proteine": 8.98
+   }
+  ],
+  "foto": "inclinata",
+  "file_originale": "nutritionverse-manual/nutritionverse-manual/images/dish_143_IMG_9983_jpeg.rf.508befabfc380de12ee96e3b9bb7b3b2.jpg",
+  "gruppo": "taratura"
+ },
+ {
+  "id": "nv_197",
+  "kcal": 1580.3,
+  "grammi": 663.0,
+  "grassi": 66.1,
+  "carboidrati": 116.2,
+  "proteine": 129.2,
+  "ingredienti": [
+   {
+    "id": "costco-shrimp-sushi-roll-1",
+    "nome": "shrimp sushi roll",
+    "parole": "sushi|maki|roll",
+    "grammi": 58.0,
+    "kcal": 92.8,
+    "grassi": 0.28,
+    "carboidrati": 19.36,
+    "proteine": 2.76
+   },
+   {
+    "id": "chicken-wing",
+    "nome": "chicken wings",
+    "parole": "chicken|poll|wing|alett",
+    "grammi": 86.0,
+    "kcal": 266.6,
+    "grassi": 17.28,
+    "carboidrati": 9.62,
+    "proteine": 18.18
+   },
+   {
+    "id": "lamb-shank",
+    "nome": "lamb shank",
+    "parole": "lamb|agnell|shank|stinc",
+    "grammi": 201.0,
+    "kcal": 391.95,
+    "grassi": 15.92,
+    "carboidrati": 0.0,
+    "proteine": 62.13
+   },
+   {
+    "id": "hamburger",
+    "nome": "hamburger",
+    "parole": "burger|panin",
+    "grammi": 295.0,
+    "kcal": 775.85,
+    "grassi": 30.03,
+    "carboidrati": 87.23,
+    "proteine": 39.24
+   },
+   {
+    "id": "veal-kebab-piece",
+    "nome": "veal kebab",
+    "parole": "kebab|veal|vitell|beef|manz|carne|meat|spiedin|skewer",
+    "grammi": 23.0,
+    "kcal": 53.13,
+    "grassi": 2.62,
+    "carboidrati": 0.0,
+    "proteine": 6.92
+   }
+  ],
+  "foto": "inclinata",
+  "file_originale": "nutritionverse-manual/nutritionverse-manual/images/dish_197_IMG_1882_jpeg.rf.a5501b07ac437726b8bfc2b699d51c60.jpg",
+  "gruppo": "verifica"
+ },
+ {
+  "id": "nv_196",
+  "kcal": 1580.3,
+  "grammi": 663.0,
+  "grassi": 66.1,
+  "carboidrati": 116.2,
+  "proteine": 129.2,
+  "ingredienti": [
+   {
+    "id": "costco-shrimp-sushi-roll-1",
+    "nome": "shrimp sushi roll",
+    "parole": "sushi|maki|roll",
+    "grammi": 58.0,
+    "kcal": 92.8,
+    "grassi": 0.28,
+    "carboidrati": 19.36,
+    "proteine": 2.76
+   },
+   {
+    "id": "chicken-wing",
+    "nome": "chicken wings",
+    "parole": "chicken|poll|wing|alett",
+    "grammi": 86.0,
+    "kcal": 266.6,
+    "grassi": 17.28,
+    "carboidrati": 9.62,
+    "proteine": 18.18
+   },
+   {
+    "id": "lamb-shank",
+    "nome": "lamb shank",
+    "parole": "lamb|agnell|shank|stinc",
+    "grammi": 201.0,
+    "kcal": 391.95,
+    "grassi": 15.92,
+    "carboidrati": 0.0,
+    "proteine": 62.13
+   },
+   {
+    "id": "hamburger",
+    "nome": "hamburger",
+    "parole": "burger|panin",
+    "grammi": 295.0,
+    "kcal": 775.85,
+    "grassi": 30.03,
+    "carboidrati": 87.23,
+    "proteine": 39.24
+   },
+   {
+    "id": "veal-kebab-piece",
+    "nome": "veal kebab",
+    "parole": "kebab|veal|vitell|beef|manz|carne|meat|spiedin|skewer",
+    "grammi": 23.0,
+    "kcal": 53.13,
+    "grassi": 2.62,
+    "carboidrati": 0.0,
+    "proteine": 6.92
+   }
+  ],
+  "foto": "inclinata",
+  "file_originale": "nutritionverse-manual/nutritionverse-manual/images/dish_196_IMG_1853_jpeg.rf.7116952655eda87cda7a74424c36ee09.jpg",
+  "gruppo": "taratura"
+ },
+ {
+  "id": "nv_146",
+  "kcal": 1215.4,
+  "grammi": 671.0,
+  "grassi": 58.4,
+  "carboidrati": 23.3,
+  "proteine": 140.6,
+  "ingredienti": [
+   {
+    "id": "half-shrimp-salad-roll",
+    "nome": "shrimp salad roll",
+    "parole": "roll|involtin|rotol",
+    "grammi": 52.0,
+    "kcal": 23.4,
+    "grassi": 0.55,
+    "carboidrati": 1.46,
+    "proteine": 3.2
+   },
+   {
+    "id": "near-whole-chicken",
+    "nome": "roast chicken",
+    "parole": "chicken|poll",
+    "grammi": 525.0,
+    "kcal": 966.0,
+    "grassi": 47.25,
+    "carboidrati": 0.0,
+    "proteine": 126.0
+   },
+   {
+    "id": "cucumber-piece",
+    "nome": "cucumber",
+    "parole": "cucumber|cetriol",
+    "grammi": 27.0,
+    "kcal": 4.32,
+    "grassi": 0.03,
+    "carboidrati": 0.98,
+    "proteine": 0.18
+   },
+   {
+    "id": "half-minced-shrimp",
+    "nome": "minced shrimp",
+    "parole": "shrimp|prawn|gamber",
+    "grammi": 42.0,
+    "kcal": 101.64,
+    "grassi": 5.16,
+    "carboidrati": 4.82,
+    "proteine": 8.98
+   },
+   {
+    "id": "captain-crunch-granola-bar",
+    "nome": "cereal bar",
+    "parole": "granola|barrett|cereal|muesli|\\bbar\\b",
+    "grammi": 25.0,
+    "kcal": 120.0,
+    "grassi": 5.38,
+    "carboidrati": 16.1,
+    "proteine": 2.25
+   }
+  ],
+  "foto": "inclinata",
+  "file_originale": "nutritionverse-manual/nutritionverse-manual/images/dish_146_IMG_0091_jpeg.rf.8c863306e5339cdd79686aafa25763f5.jpg",
+  "gruppo": "verifica"
+ },
+ {
+  "id": "nv_182",
+  "kcal": 1401.8,
+  "grammi": 701.0,
+  "grassi": 62.0,
+  "carboidrati": 47.9,
+  "proteine": 155.0,
+  "ingredienti": [
+   {
+    "id": "half-bread-loaf",
+    "nome": "bread loaf",
+    "parole": "bread|\\bpan[ei]\\b|panin|loaf|baguett|toast",
+    "grammi": 43.0,
+    "kcal": 112.23,
+    "grassi": 1.14,
+    "carboidrati": 21.16,
+    "proteine": 3.93
+   },
+   {
+    "id": "near-whole-chicken",
+    "nome": "roast chicken",
+    "parole": "chicken|poll",
+    "grammi": 525.0,
+    "kcal": 966.0,
+    "grassi": 47.25,
+    "carboidrati": 0.0,
+    "proteine": 126.0
+   },
+   {
+    "id": "chicken-breast",
+    "nome": "chicken breast",
+    "parole": "chicken|poll",
+    "grammi": 96.0,
+    "kcal": 176.64,
+    "grassi": 8.64,
+    "carboidrati": 0.0,
+    "proteine": 23.06
+   },
+   {
+    "id": "chocolate-granola-bar",
+    "nome": "chocolate granola bar",
+    "parole": "granola|barrett|cereal|muesli|\\bbar\\b",
+    "grammi": 37.0,
+    "kcal": 146.89,
+    "grassi": 4.96,
+    "carboidrati": 26.7,
+    "proteine": 1.96
+   }
+  ],
+  "foto": "inclinata",
+  "file_originale": "nutritionverse-manual/nutritionverse-manual/images/dish_182_IMG_1336_jpeg.rf.70a1bb41c8c008c5d1b16bdb2987aad8.jpg",
+  "gruppo": "taratura"
+ },
+ {
+  "id": "nv_092",
+  "kcal": 1633.3,
+  "grammi": 701.0,
+  "grassi": 100.7,
+  "carboidrati": 0.0,
+  "proteine": 181.8,
+  "ingredienti": [
+   {
+    "id": "meatloaf",
+    "nome": "meatloaf",
+    "parole": "meatloaf|meat loaf|polpetton",
+    "grammi": 701.0,
+    "kcal": 1633.33,
+    "grassi": 100.66,
+    "carboidrati": 0.0,
+    "proteine": 181.77
+   }
+  ],
+  "foto": "inclinata",
+  "file_originale": "nutritionverse-manual/nutritionverse-manual/images/dish_92_IMG_8198_jpeg.rf.e1db5ae0ae3ac7f70502eada42c60419.jpg",
+  "gruppo": "verifica"
+ },
+ {
+  "id": "nv_233",
+  "kcal": 1008.0,
+  "grammi": 715.0,
+  "grassi": 47.0,
+  "carboidrati": 56.4,
+  "proteine": 89.3,
+  "ingredienti": [
+   {
+    "id": "asian-pear",
+    "nome": "asian pear",
+    "parole": "\\bpear|\\bper[ae]\\b|nashi",
+    "grammi": 348.0,
+    "kcal": 146.16,
+    "grassi": 0.8,
+    "carboidrati": 37.06,
+    "proteine": 1.74
+   },
+   {
+    "id": "costco-shrimp-sushi-roll-1",
+    "nome": "shrimp sushi roll",
+    "parole": "sushi|maki|roll",
+    "grammi": 29.0,
+    "kcal": 46.4,
+    "grassi": 0.14,
+    "carboidrati": 9.68,
+    "proteine": 1.38
+   },
+   {
+    "id": "rib",
+    "nome": "ribs",
+    "parole": "\\bribs?\\b|costin|costol|puntin",
+    "grammi": 133.0,
+    "kcal": 329.84,
+    "grassi": 18.1,
+    "carboidrati": 0.0,
+    "proteine": 39.41
+   },
+   {
+    "id": "chicken-leg",
+    "nome": "chicken leg",
+    "parole": "chicken|poll|drumstick",
+    "grammi": 119.0,
+    "kcal": 218.96,
+    "grassi": 10.7,
+    "carboidrati": 0.0,
+    "proteine": 28.6
+   },
+   {
+    "id": "chicken-wing",
+    "nome": "chicken wings",
+    "parole": "chicken|poll|wing|alett",
+    "grammi": 86.0,
+    "kcal": 266.6,
+    "grassi": 17.28,
+    "carboidrati": 9.62,
+    "proteine": 18.18
+   }
+  ],
+  "foto": "inclinata",
+  "file_originale": "nutritionverse-manual/nutritionverse-manual/images/dish_233_IMG_3187_jpeg.rf.0e979222d5c3617915ba19716ff3fd8c.jpg",
+  "gruppo": "taratura"
+ },
+ {
+  "id": "nv_180",
+  "kcal": 1263.5,
+  "grammi": 718.0,
+  "grassi": 57.1,
+  "carboidrati": 23.1,
+  "proteine": 153.4,
+  "ingredienti": [
+   {
+    "id": "half-bread-loaf",
+    "nome": "bread loaf",
+    "parole": "bread|\\bpan[ei]\\b|panin|loaf|baguett|toast",
+    "grammi": 43.0,
+    "kcal": 112.23,
+    "grassi": 1.14,
+    "carboidrati": 21.16,
+    "proteine": 3.93
+   },
+   {
+    "id": "cucumber-piece",
+    "nome": "cucumber",
+    "parole": "cucumber|cetriol",
+    "grammi": 54.0,
+    "kcal": 8.64,
+    "grassi": 0.06,
+    "carboidrati": 1.96,
+    "proteine": 0.36
+   },
+   {
+    "id": "near-whole-chicken",
+    "nome": "roast chicken",
+    "parole": "chicken|poll",
+    "grammi": 525.0,
+    "kcal": 966.0,
+    "grassi": 47.25,
+    "carboidrati": 0.0,
+    "proteine": 126.0
+   },
+   {
+    "id": "chicken-breast",
+    "nome": "chicken breast",
+    "parole": "chicken|poll",
+    "grammi": 96.0,
+    "kcal": 176.64,
+    "grassi": 8.64,
+    "carboidrati": 0.0,
+    "proteine": 23.06
+   }
+  ],
+  "foto": "inclinata",
+  "file_originale": "nutritionverse-manual/nutritionverse-manual/images/dish_180_IMG_1255_jpeg.rf.9f2ff584471f6d17dbac564033522332.jpg",
+  "gruppo": "verifica"
+ },
+ {
+  "id": "nv_234",
+  "kcal": 1067.8,
+  "grammi": 732.0,
+  "grassi": 52.1,
+  "carboidrati": 46.7,
+  "proteine": 101.8,
+  "ingredienti": [
+   {
+    "id": "asian-pear",
+    "nome": "asian pear",
+    "parole": "\\bpear|\\bper[ae]\\b|nashi",
+    "grammi": 348.0,
+    "kcal": 146.16,
+    "grassi": 0.8,
+    "carboidrati": 37.06,
+    "proteine": 1.74
+   },
+   {
+    "id": "rib",
+    "nome": "ribs",
+    "parole": "\\bribs?\\b|costin|costol|puntin",
+    "grammi": 133.0,
+    "kcal": 329.84,
+    "grassi": 18.1,
+    "carboidrati": 0.0,
+    "proteine": 39.41
+   },
+   {
+    "id": "chicken-leg",
+    "nome": "chicken leg",
+    "parole": "chicken|poll|drumstick",
+    "grammi": 119.0,
+    "kcal": 218.96,
+    "grassi": 10.7,
+    "carboidrati": 0.0,
+    "proteine": 28.6
+   },
+   {
+    "id": "chicken-wing",
+    "nome": "chicken wings",
+    "parole": "chicken|poll|wing|alett",
+    "grammi": 86.0,
+    "kcal": 266.6,
+    "grassi": 17.28,
+    "carboidrati": 9.62,
+    "proteine": 18.18
+   },
+   {
+    "id": "veal-kebab-piece",
+    "nome": "veal kebab",
+    "parole": "kebab|veal|vitell|beef|manz|carne|meat|spiedin|skewer",
+    "grammi": 46.0,
+    "kcal": 106.26,
+    "grassi": 5.24,
+    "carboidrati": 0.0,
+    "proteine": 13.84
+   }
+  ],
+  "foto": "inclinata",
+  "file_originale": "nutritionverse-manual/nutritionverse-manual/images/dish_234_IMG_3226_jpeg.rf.394d2cede7ae25567f7451319b8d3522.jpg",
+  "gruppo": "taratura"
+ },
+ {
+  "id": "nv_095",
+  "kcal": 1648.1,
+  "grammi": 737.0,
+  "grassi": 100.8,
+  "carboidrati": 3.4,
+  "proteine": 182.1,
+  "ingredienti": [
+   {
+    "id": "meatloaf",
+    "nome": "meatloaf",
+    "parole": "meatloaf|meat loaf|polpetton",
+    "grammi": 701.0,
+    "kcal": 1633.33,
+    "grassi": 100.66,
+    "carboidrati": 0.0,
+    "proteine": 181.77
+   },
+   {
+    "id": "carrot",
+    "nome": "carrot",
+    "parole": "carrot|carot",
+    "grammi": 36.0,
+    "kcal": 14.76,
+    "grassi": 0.08,
+    "carboidrati": 3.44,
+    "proteine": 0.32
+   }
+  ],
+  "foto": "inclinata",
+  "file_originale": "nutritionverse-manual/nutritionverse-manual/images/dish_95_IMG_8295_jpeg.rf.617af9e797ebaee2adfdd920be08d2e8.jpg",
+  "gruppo": "verifica"
+ },
+ {
+  "id": "nv_093",
+  "kcal": 1745.6,
+  "grammi": 744.0,
+  "grassi": 101.8,
+  "carboidrati": 21.2,
+  "proteine": 185.7,
+  "ingredienti": [
+   {
+    "id": "meatloaf",
+    "nome": "meatloaf",
+    "parole": "meatloaf|meat loaf|polpetton",
+    "grammi": 701.0,
+    "kcal": 1633.33,
+    "grassi": 100.66,
+    "carboidrati": 0.0,
+    "proteine": 181.77
+   },
+   {
+    "id": "half-bread-loaf",
+    "nome": "bread loaf",
+    "parole": "bread|\\bpan[ei]\\b|panin|loaf|baguett|toast",
+    "grammi": 43.0,
+    "kcal": 112.23,
+    "grassi": 1.14,
+    "carboidrati": 21.16,
+    "proteine": 3.93
+   }
+  ],
+  "foto": "inclinata",
+  "file_originale": "nutritionverse-manual/nutritionverse-manual/images/dish_93_IMG_8231_jpeg.rf.40c33268bfa75ce39a7b694126ce9034.jpg",
+  "gruppo": "taratura"
+ },
+ {
+  "id": "nv_136",
+  "kcal": 1365.1,
+  "grammi": 832.0,
+  "grassi": 63.6,
+  "carboidrati": 42.5,
+  "proteine": 146.1,
+  "ingredienti": [
+   {
+    "id": "near-whole-chicken",
+    "nome": "roast chicken",
+    "parole": "chicken|poll",
+    "grammi": 525.0,
+    "kcal": 966.0,
+    "grassi": 47.25,
+    "carboidrati": 0.0,
+    "proteine": 126.0
+   },
+   {
+    "id": "lasagna",
+    "nome": "lasagna",
+    "parole": "lasagn",
+    "grammi": 307.0,
+    "kcal": 399.1,
+    "grassi": 16.36,
+    "carboidrati": 42.49,
+    "proteine": 20.08
+   }
+  ],
+  "foto": "inclinata",
+  "file_originale": "nutritionverse-manual/nutritionverse-manual/images/dish_136_IMG_9728_jpeg.rf.c1538de0a2e37ab11fd00b0b80692f23.jpg",
+  "gruppo": "verifica"
+ },
+ {
+  "id": "nv_096",
+  "kcal": 1862.9,
+  "grammi": 859.0,
+  "grassi": 101.3,
+  "carboidrati": 48.6,
+  "proteine": 187.9,
+  "ingredienti": [
+   {
+    "id": "meatloaf",
+    "nome": "meatloaf",
+    "parole": "meatloaf|meat loaf|polpetton",
+    "grammi": 701.0,
+    "kcal": 1633.33,
+    "grassi": 100.66,
+    "carboidrati": 0.0,
+    "proteine": 181.77
+   },
+   {
+    "id": "costco-salad-sushi-roll-1",
+    "nome": "salad sushi roll",
+    "parole": "sushi|maki|roll",
+    "grammi": 54.0,
+    "kcal": 63.18,
+    "grassi": 0.12,
+    "carboidrati": 13.9,
+    "proteine": 1.18
+   },
+   {
+    "id": "costco-california-sushi-roll-1",
+    "nome": "california sushi roll",
+    "parole": "sushi|maki|roll",
+    "grammi": 75.0,
+    "kcal": 120.0,
+    "grassi": 0.36,
+    "carboidrati": 25.05,
+    "proteine": 3.57
+   },
+   {
+    "id": "costco-shrimp-sushi-roll-1",
+    "nome": "shrimp sushi roll",
+    "parole": "sushi|maki|roll",
+    "grammi": 29.0,
+    "kcal": 46.4,
+    "grassi": 0.14,
+    "carboidrati": 9.68,
+    "proteine": 1.38
+   }
+  ],
+  "foto": "inclinata",
+  "file_originale": "nutritionverse-manual/nutritionverse-manual/images/dish_96_IMG_8343_jpeg.rf.455c6edddf5831e85c8cb86a9d3e5a95.jpg",
+  "gruppo": "taratura"
+ },
+ {
+  "id": "nv_137",
+  "kcal": 1477.3,
+  "grammi": 875.0,
+  "grassi": 64.8,
+  "carboidrati": 63.6,
+  "proteine": 150.0,
+  "ingredienti": [
+   {
+    "id": "near-whole-chicken",
+    "nome": "roast chicken",
+    "parole": "chicken|poll",
+    "grammi": 525.0,
+    "kcal": 966.0,
+    "grassi": 47.25,
+    "carboidrati": 0.0,
+    "proteine": 126.0
+   },
+   {
+    "id": "lasagna",
+    "nome": "lasagna",
+    "parole": "lasagn",
+    "grammi": 307.0,
+    "kcal": 399.1,
+    "grassi": 16.36,
+    "carboidrati": 42.49,
+    "proteine": 20.08
+   },
+   {
+    "id": "half-bread-loaf",
+    "nome": "bread loaf",
+    "parole": "bread|\\bpan[ei]\\b|panin|loaf|baguett|toast",
+    "grammi": 43.0,
+    "kcal": 112.23,
+    "grassi": 1.14,
+    "carboidrati": 21.16,
+    "proteine": 3.93
+   }
+  ],
+  "foto": "inclinata",
+  "file_originale": "nutritionverse-manual/nutritionverse-manual/images/dish_137_IMG_9778_jpeg.rf.a0d332690663f93ea64e9656d0acd223.jpg",
+  "gruppo": "verifica"
+ },
+ {
+  "id": "nv_138",
+  "kcal": 1511.8,
+  "grammi": 895.0,
+  "grassi": 66.3,
+  "carboidrati": 64.0,
+  "proteine": 154.8,
+  "ingredienti": [
+   {
+    "id": "lasagna",
+    "nome": "lasagna",
+    "parole": "lasagn",
+    "grammi": 307.0,
+    "kcal": 399.1,
+    "grassi": 16.36,
+    "carboidrati": 42.49,
+    "proteine": 20.08
+   },
+   {
+    "id": "near-whole-chicken",
+    "nome": "roast chicken",
+    "parole": "chicken|poll",
+    "grammi": 525.0,
+    "kcal": 966.0,
+    "grassi": 47.25,
+    "carboidrati": 0.0,
+    "proteine": 126.0
+   },
+   {
+    "id": "half-bread-loaf",
+    "nome": "bread loaf",
+    "parole": "bread|\\bpan[ei]\\b|panin|loaf|baguett|toast",
+    "grammi": 43.0,
+    "kcal": 112.23,
+    "grassi": 1.14,
+    "carboidrati": 21.16,
+    "proteine": 3.93
+   },
+   {
+    "id": "salad-beef-strip",
+    "nome": "beef strips",
+    "parole": "beef|manz|carne|meat",
+    "grammi": 20.0,
+    "kcal": 34.48,
+    "grassi": 1.56,
+    "carboidrati": 0.34,
+    "proteine": 4.82
+   }
+  ],
+  "foto": "inclinata",
+  "file_originale": "nutritionverse-manual/nutritionverse-manual/images/dish_138_IMG_9808_jpeg.rf.147ac6ddd12a5f70ae3532edf667a0c7.jpg",
+  "gruppo": "taratura"
+ },
+ {
+  "id": "nv_139",
+  "kcal": 1538.4,
+  "grammi": 914.0,
+  "grassi": 66.4,
+  "carboidrati": 63.8,
+  "proteine": 161.3,
+  "ingredienti": [
+   {
+    "id": "lasagna",
+    "nome": "lasagna",
+    "parole": "lasagn",
+    "grammi": 307.0,
+    "kcal": 399.1,
+    "grassi": 16.36,
+    "carboidrati": 42.49,
+    "proteine": 20.08
+   },
+   {
+    "id": "near-whole-chicken",
+    "nome": "roast chicken",
+    "parole": "chicken|poll",
+    "grammi": 525.0,
+    "kcal": 966.0,
+    "grassi": 47.25,
+    "carboidrati": 0.0,
+    "proteine": 126.0
+   },
+   {
+    "id": "half-bread-loaf",
+    "nome": "bread loaf",
+    "parole": "bread|\\bpan[ei]\\b|panin|loaf|baguett|toast",
+    "grammi": 43.0,
+    "kcal": 112.23,
+    "grassi": 1.14,
+    "carboidrati": 21.16,
+    "proteine": 3.93
+   },
+   {
+    "id": "salad-chicken-strip",
+    "nome": "chicken strips",
+    "parole": "chicken|poll",
+    "grammi": 29.0,
+    "kcal": 43.79,
+    "grassi": 0.92,
+    "carboidrati": 0.0,
+    "proteine": 8.86
+   },
+   {
+    "id": "salad-beef-strip",
+    "nome": "beef strips",
+    "parole": "beef|manz|carne|meat",
+    "grammi": 10.0,
+    "kcal": 17.24,
+    "grassi": 0.78,
+    "carboidrati": 0.17,
+    "proteine": 2.41
+   }
+  ],
+  "foto": "inclinata",
+  "file_originale": "nutritionverse-manual/nutritionverse-manual/images/dish_139_IMG_9840_jpeg.rf.f6a3ff1aaf54198881bd39658f3d7d8c.jpg",
+  "gruppo": "verifica"
+ },
+ {
+  "id": "nv_140",
+  "kcal": 1564.9,
+  "grammi": 933.0,
+  "grassi": 66.6,
+  "carboidrati": 63.6,
+  "proteine": 167.7,
+  "ingredienti": [
+   {
+    "id": "lasagna",
+    "nome": "lasagna",
+    "parole": "lasagn",
+    "grammi": 307.0,
+    "kcal": 399.1,
+    "grassi": 16.36,
+    "carboidrati": 42.49,
+    "proteine": 20.08
+   },
+   {
+    "id": "near-whole-chicken",
+    "nome": "roast chicken",
+    "parole": "chicken|poll",
+    "grammi": 525.0,
+    "kcal": 966.0,
+    "grassi": 47.25,
+    "carboidrati": 0.0,
+    "proteine": 126.0
+   },
+   {
+    "id": "half-bread-loaf",
+    "nome": "bread loaf",
+    "parole": "bread|\\bpan[ei]\\b|panin|loaf|baguett|toast",
+    "grammi": 43.0,
+    "kcal": 112.23,
+    "grassi": 1.14,
+    "carboidrati": 21.16,
+    "proteine": 3.93
+   },
+   {
+    "id": "salad-chicken-strip",
+    "nome": "chicken strips",
+    "parole": "chicken|poll",
+    "grammi": 58.0,
+    "kcal": 87.58,
+    "grassi": 1.84,
+    "carboidrati": 0.0,
+    "proteine": 17.72
+   }
+  ],
+  "foto": "inclinata",
+  "file_originale": "nutritionverse-manual/nutritionverse-manual/images/dish_140_IMG_9882_jpeg.rf.5af62e2af974e2741ca5d2042a598bcf.jpg",
+  "gruppo": "taratura"
+ },
+ {
+  "id": "nv_124",
+  "kcal": 2241.8,
+  "grammi": 1132.0,
+  "grassi": 125.7,
+  "carboidrati": 49.7,
+  "proteine": 225.5,
+  "ingredienti": [
+   {
+    "id": "chicken-breast",
+    "nome": "chicken breast",
+    "parole": "chicken|poll",
+    "grammi": 96.0,
+    "kcal": 176.64,
+    "grassi": 8.64,
+    "carboidrati": 0.0,
+    "proteine": 23.06
+   },
+   {
+    "id": "lasagna",
+    "nome": "lasagna",
+    "parole": "lasagn",
+    "grammi": 307.0,
+    "kcal": 399.1,
+    "grassi": 16.36,
+    "carboidrati": 42.49,
+    "proteine": 20.08
+   },
+   {
+    "id": "costco-cucumber-sushi-roll-1",
+    "nome": "cucumber sushi roll",
+    "parole": "sushi|maki|roll",
+    "grammi": 28.0,
+    "kcal": 32.76,
+    "grassi": 0.06,
+    "carboidrati": 7.2,
+    "proteine": 0.62
+   },
+   {
+    "id": "meatloaf",
+    "nome": "meatloaf",
+    "parole": "meatloaf|meat loaf|polpetton",
+    "grammi": 701.0,
+    "kcal": 1633.33,
+    "grassi": 100.66,
+    "carboidrati": 0.0,
+    "proteine": 181.77
+   }
+  ],
+  "foto": "inclinata",
+  "file_originale": "nutritionverse-manual/nutritionverse-manual/images/dish_124_IMG_9289_jpeg.rf.89cbc938fcdad2e877df2f4fc80e0ac0.jpg",
+  "gruppo": "verifica"
+ }
+]

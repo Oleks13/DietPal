@@ -32,13 +32,15 @@ from psycopg_pool import ConnectionPool
 from slowapi.errors import RateLimitExceeded
 
 import chat
-# importati anche per gli script di benchmark (main.cerca_simili, main.SQL_CERCA, ...)
+# alcuni nomi non sono usati qui: servono agli script di prova
 from banca_dati import SQL_CERCA, _voce, aggiungi_valori, carica_embedding, cerca_simili, scala  # noqa: F401
 from comune import (CHAT_MODEL, DATABASE_URL, FONTI_DATI, OLLAMA_KEEP_ALIVE, OLLAMA_MODEL,  # noqa: F401
                     OLLAMA_URL, OPZIONI_MODELLO, PRECARICA_MODELLO, TIENI_SVEGLIO, JSONUtf8, aggiorna_sveglia,
                     chiave_valida, limiter, stato_app, verifica_chiave)
 
-FOTO_LATO_MAX = 768
+# La foto viene ridotta al massimo a 1280x720 (720x1280 se è verticale), mai ingrandita.
+FOTO_LATO_MAX = 1280       # lato lungo
+FOTO_LATO_CORTO_MAX = 720  # lato corto: una foto in 4:3 diventa 960x720
 MAX_FOTO_BYTES = 8 * 1024 * 1024
 # oltre questi pixel la foto si rifiuta (es. PNG "trappola" da pochi KB ma di 20.000 x 20.000 pixel);
 # le fotocamere dei telefoni arrivano di solito a 108 megapixel
@@ -139,37 +141,17 @@ app.include_router(chat.router)
 
 # ---------------------------------------------------------------- riconoscimento delle foto
 
-# Nota: gli esempi nel prompt sono volutamente su cibi diversi da quelli di prova, perché il
-# modello tende a ripeterli. Un prompt troppo "prudente" lo porta a rispondere "nessun cibo"
-# (es. con una teglia intera): prima di cambiarlo, riprova tutte le foto in benchmark\.
-# Versione 4 (benchmark del 04/12/2026 su 16 foto): i piatti composti sono una sola voce, così le
-# calorie non vengono contate due volte (es. "pizza" + "mozzarella" + "salsa"), e gli ingredienti di
-# scena intorno al piatto sono ignorati.
-# Versione 5 (15/12/2026, 33 foto di benchmark\ e Foto benchmark\, testo anche in benchmark\prompt_v5.txt):
-# - campo 'osservazioni' scritto PRIMA del nome: il modello descrive ingredienti e condimento e solo dopo
-#   sceglie il nome, così riconosce più spesso la ricetta (carbonara, ramen, pasta alla panna...);
-# - nome della ricetta invece dell'elenco degli ingredienti, con i condimenti tipici della pasta;
-# - 'nome_en' nello stile USDA ("cibo principale, dettagli"): la ricerca in banca dati sbaglia molto meno
-#   (es. "Snails, French-style" trova le lumache, "Snails in garlic sauce" trovava "Garlic sauce");
-# - peso della sola parte che si mangia, peso = pezzi x peso di un pezzo, più pesi tipici.
-# Gli esempi non usano cibi delle foto di prova perché il modello li copia ("zucchini, grilled" in un
-# prompt di prova ha fatto diventare zucchine la zucca). Costo: circa 6 s a foto invece di 3.
-# Versione 6 (16/12/2026, insieme al passaggio a qwen3.5:9b; testo anche in benchmark\prompt_v6.txt): come la v5
-# senza i nomi di piatti delle foto di prova, più la grandezza della porzione rispetto a piatto e posate nelle
-# osservazioni e pesi tipici di torta intera e condimenti. Confronto dei modelli in prove_modelli\.
-# Versione 7 (17/12/2026; testo anche in Altro\benchmark\prompt_v7.txt): la v6 con osservazioni di al massimo 35
-# parole. Stessa precisione (33 foto italiane: 21 giuste contro 22; Nutrition5k: errore mediano 61% contro 57%)
-# ma circa 1 s in meno a foto. Le versioni che stimano i grammi dal volume del piatto vanno meglio su Nutrition5k
-# (piatti misti americani) ma peggio sui piatti italiani interi: vedi Altro\benchmark\nutrition5k\RESOCONTO_COMPLETO.md.
-# Versione 8 (17/12/2026; testo anche in Altro\benchmark\prompt_v8.txt, era v7_veloce2 nelle prove): prompt corto,
-# grammi stimati da quanta parte del piatto occupa il cibo, frutta e verdura con i nomi singoli. Scelta su
-# Nutrition5k (150 piatti mai usati, con la correzione dei piatti misti): riconoscimento F1 71,8 (v7: 69,9),
-# errore medio sulle calorie +7% (v7: +48%), 4,1 s a foto. Sulle 33 foto italiane 28 nomi giusti su 33 (v7: 30).
+# Istruzioni per il modello. Un piatto composto è una sola voce, per non contare due volte le calorie;
+# 'nome_en' segue lo stile USDA perché così la ricerca in banca dati trova più facilmente l'alimento.
 PROMPT = (
     "Sei un nutrizionista italiano. Registra nel diario il cibo della porzione nella foto.\n"
+    "- 'cibo': true solo se nella foto c'è davvero del cibo o una bevanda da consumare; false se ci sono "
+    "solo oggetti, mobili, elettrodomestici, stoviglie vuote, animali, persone o ambienti. Un oggetto non"
+    " è mai un alimento, nemmeno se serve a preparare o contenere cibo. Se è false lascia 'piatto' vuoto "
+    "e 'alimenti' vuoto.\n"
     "- 'osservazioni': al massimo 25 parole: i cibi che vedi e, per ciascuno, quanta parte del piatto "
     "occupa (un quarto, metà, tutto) o quanti pezzi sono.\n"
-    "- 'piatto': breve descrizione in italiano.\n"
+    "- 'piatto': breve descrizione in italiano del cibo (non del piatto di ceramica o del tavolo).\n"
     "- 'alimenti': una voce per ogni cibo distinto (carne, contorno, frutta, pane...). Una ricetta o un "
     "piatto composto (pizza, lasagna, zuppa, panino, pasta condita, piatto unico) è UNA voce con il suo "
     "nome, non l'elenco degli ingredienti. Ignora cibi di scena, in altri piatti o tagliati dal bordo "
@@ -178,19 +160,25 @@ PROMPT = (
     " 'frutta mista' o 'verdure miste'.\n"
     "- Per ogni voce: 'nome' in italiano (il nome della ricetta se la riconosci); 'nome_en' in inglese "
     "stile USDA, prima il cibo principale e poi i dettagli (es. 'Chicken breast, grilled'); 'confidenza' "
-    "da 0 a 1; 'grammi' = peso della parte che si mangia, cotto, stimato dal volume che vedi: in un "
-    "piatto piano di circa 26 cm un cibo in strato basso su un quarto del piatto pesa 50-100 g, su metà "
-    "piatto 120-200 g, su tutto il piatto 250-400 g, di più solo se il mucchio è alto; nel dubbio scegli "
-    "il valore più basso; insalata a foglia 30-80 g a mucchio; frutta a pezzi 80-120 g a manciata; carne "
-    "o pesce grande come il palmo 100-150 g; pizza intera 300-450 g; fetta di torta 80-150 g; biscotto "
-    "10-25 g; frutto medio 120-180 g.\n"
+    "da 0 a 1; 'grammi' = peso della parte che si mangia, cotto, stimato da quello che vedi. Frutti "
+    "interi: conta i pezzi e usa il peso di quel frutto, guardando se è piccolo o grande (mandarino o "
+    "clementina 60-90 g, kiwi 70-100 g, albicocca o prugna 40-60 g, pesca 130-180 g, mela 150-220 g, pera"
+    " 170-250 g, arancia 150-250 g, banana senza buccia 100-140 g). Piatti interi: piatto di pasta o di "
+    "riso 250-350 g, fetta di lasagna o di parmigiana 250-350 g, scodella di zuppa 300-400 g, pizza "
+    "intera 300-450 g, trancio di pizza 120-180 g, fetta di torta 80-150 g, biscotto 10-25 g. Piatti con "
+    "più cibi o porzioni piccole: in un piatto piano di circa 26 cm un cibo in strato basso su un quarto "
+    "del piatto pesa 50-100 g, su metà piatto 120-200 g, su tutto il piatto 250-400 g, di più se il "
+    "mucchio è alto; insalata a foglia 30-80 g a mucchio; frutta a pezzi 80-120 g a manciata; carne o "
+    "pesce grande come il palmo 100-150 g. Non fare voci separate per le foglie di decorazione (basilico,"
+    " prezzemolo).\n"
     "Se nella foto non c'è cibo: piatto vuoto e alimenti vuoto."
 )
 
-# 'osservazioni' viene per prima apposta (il modello scrive i campi in ordine); non va all'app.
+# Il modello scrive i campi in ordine: 'cibo' e 'osservazioni' vengono prima del nome. Non vanno all'app.
 SCHEMA = {
     "type": "object",
     "properties": {
+        "cibo": {"type": "boolean"},  # per primo: false = nella foto non c'è cibo (vedi togli_non_cibo)
         "osservazioni": {"type": "string"},
         "piatto": {"type": "string"},
         "alimenti": {
@@ -207,7 +195,7 @@ SCHEMA = {
             },
         },
     },
-    "required": ["osservazioni", "piatto", "alimenti"],
+    "required": ["cibo", "osservazioni", "piatto", "alimenti"],
 }
 
 ALIMENTI_FINTI = {
@@ -220,12 +208,24 @@ ALIMENTI_FINTI = {
 }
 
 
-# Correzione dei grammi nei piatti misti (17/12/2026, benchmark Nutrition5k con piatti pesati): quando il modello
-# trova almeno 2 cibi diversi nella foto sovrastima i grammi; moltiplicarli per 0,8 porta l'errore mediano sulle
-# calorie dal 61% al 48% (150 piatti mai usati per scegliere i valori) senza cambiare le 33 foto italiane, che
-# sono quasi sempre un solo piatto. Vedi Altro\benchmark\nutrition5k\RESOCONTO_COMPLETO.md.
+# Nei piatti con almeno 2 cibi diversi il modello sovrastima i grammi: si moltiplicano per 0,8.
 PIATTO_MISTO_VOCI = 2
 PIATTO_MISTO_FATTORE = 0.8
+
+
+def togli_non_cibo(risultato: dict) -> dict:
+    """Foto senza cibo (oggetti, mobili, animali...): nessuna voce. Se il modello dice che non c'è cibo si svuota
+    tutto; in ogni caso si tolgono le voci senza nome o da 0 g (il modello a volte scriveva "Zaino, 0 g")."""
+    voci = []
+    if risultato.get("cibo") is not False:
+        for a in risultato.get("alimenti") or []:
+            try:
+                grammi = float(a.get("grammi") or 0)
+            except (TypeError, ValueError):
+                grammi = 0.0
+            if grammi > 0 and (a.get("nome") or "").strip():
+                voci.append(a)
+    return {**risultato, "alimenti": voci}
 
 
 def correggi_grammi(alimenti: list[dict]) -> list[dict]:
@@ -258,7 +258,7 @@ def per_l_app(alimenti: list[dict]) -> list[dict]:
 
 
 def riduci_foto(dati: bytes) -> str:
-    """Ruota secondo EXIF, riduce al lato massimo e ricodifica in JPEG (base64).
+    """Ruota secondo EXIF, riduce alla dimensione massima e ricodifica in JPEG (base64).
     Lavoro pesante per il processore: va chiamata in un thread (run_in_threadpool), non nel ciclo dell'API."""
     try:
         img = Image.open(io.BytesIO(dati))  # legge solo l'intestazione: dimensioni note, pixel non ancora caricati
@@ -269,7 +269,8 @@ def riduci_foto(dati: bytes) -> str:
         raise HTTPException(status_code=413, detail="Immagine troppo grande (troppi pixel)") from e
     except (UnidentifiedImageError, OSError) as e:
         raise HTTPException(status_code=415, detail="Immagine non leggibile: usa JPEG, PNG o WebP") from e
-    img.thumbnail((FOTO_LATO_MAX, FOTO_LATO_MAX))
+    orizzontale = img.width >= img.height
+    img.thumbnail((FOTO_LATO_MAX, FOTO_LATO_CORTO_MAX) if orizzontale else (FOTO_LATO_CORTO_MAX, FOTO_LATO_MAX))
     buf = io.BytesIO()
     img.save(buf, "JPEG", quality=85)
     return base64.b64encode(buf.getvalue()).decode()
@@ -304,7 +305,7 @@ async def riconosci(dati: bytes) -> tuple[dict, float]:
         risultato = json.loads(corpo["message"]["content"])
     except (KeyError, json.JSONDecodeError) as e:
         raise HTTPException(status_code=502, detail="Risposta del modello non valida, riprova") from e
-    return risultato, round(corpo.get("total_duration", 0) / 1e9, 1)
+    return togli_non_cibo(risultato), round(corpo.get("total_duration", 0) / 1e9, 1)
 
 
 # ---------------------------------------------------------------- endpoint
