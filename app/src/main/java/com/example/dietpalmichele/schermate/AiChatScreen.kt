@@ -1,3 +1,12 @@
+/*
+   COSA FA QUESTO FILE
+   Gestisce la chat con l'AI. È diviso in due parti:
+      1. StatoChat      la conversazione: apre la chat, manda le domande, riceve le risposte
+      2. AiChatScreen   il disegno: i fumetti, il campo per scrivere, il pulsante di invio
+
+   I dati mandati alla chat si preparano in dati/ChatDati.kt.
+   Le parole di Kotlin sono spiegate all'inizio di MainActivity.kt.
+*/
 package com.example.dietpalmichele.schermate
 
 import android.content.Context
@@ -48,28 +57,34 @@ import com.example.dietpalmichele.dati.caricaDatiChat
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.launch
 
+// Un messaggio: chi l'ha scritto (true = l'utente, false = l'AI) e il testo
 data class MessaggioChat(val daUtente: Boolean, val testo: String)
 
-// Il "contenitore" della conversazione: vive finché l'utente è dentro l'app
+// La conversazione. Resta in memoria finché l'utente è dentro l'app.
 class StatoChat(
     private val scope: CoroutineScope,
     private val context: Context
 ) {
+    // tutti i messaggi, dal più vecchio al più nuovo
     val messaggi = mutableStateListOf<MessaggioChat>()
 
+    // Il codice della chat dato dal server; null = chat chiusa.
+    // "private set" vuol dire che gli altri file possono leggerlo ma non cambiarlo.
     var idChat by mutableStateOf<String?>(null)
         private set
+    // true mentre la chat si sta aprendo
     var inApertura by mutableStateOf(false)
         private set
+    // true mentre l'AI sta scrivendo
     var inRisposta by mutableStateOf(false)
         private set
     var errore by mutableStateOf<String?>(null)
         private set
 
-    // profilo e diario mandati all'apertura: servono per capire se nel frattempo sono cambiati
+    // i dati mandati all'apertura: servono per capire se nel frattempo il diario è cambiato
     private var datiInviati: Pair<ProfiloChat?, List<PastoChat>>? = null
 
-    // Apre la chat se non è già aperta (il saluto parte solo la prima volta).
+    // Apre la chat se è chiusa. Il saluto dell'AI parte solo la prima volta.
     // Se è già aperta ma il diario è cambiato, la riapre con i dati nuovi.
     fun avvia() {
         if (inApertura) return
@@ -88,6 +103,7 @@ class StatoChat(
         }
     }
 
+    // Aggiunge la domanda ai messaggi e la manda. Se la chat è chiusa, prima la apre.
     fun invia(testo: String) {
         val pulito = testo.trim()
         if (pulito.isEmpty() || inRisposta || inApertura) return
@@ -95,11 +111,14 @@ class StatoChat(
         if (idChat == null) apri(saluto = false) { rispondi(pulito) } else rispondi(pulito)
     }
 
+    // Chiude la chat sul server, che così dimentica i dati ricevuti.
     fun chiudi() {
         idChat?.let { Server.chiudiChat(it) }
         idChat = null
     }
 
+    // Manda profilo e diario al server e aspetta il codice della chat.
+    // "dopo" è un'azione da fare appena la chat è aperta (può mancare).
     private fun apri(saluto: Boolean, dopo: (() -> Unit)? = null) {
         inApertura = true
         errore = null
@@ -120,12 +139,14 @@ class StatoChat(
                         errore = esito.messaggio
                     }
                 }
+            // "finally" viene eseguito sempre, sia se è andata bene sia se è andata male
             } finally {
                 inApertura = false
             }
         }
     }
 
+    // Manda la domanda e riempie il fumetto dell'AI un pezzo alla volta.
     private fun rispondi(domanda: String) {
         val id = idChat ?: return
         inRisposta = true
@@ -135,8 +156,10 @@ class StatoChat(
         scope.launch {
             var scaduta = false
             try {
+                // collect riceve i pezzi uno per uno, appena arrivano
                 Server.domandaChat(id, domanda).collect { evento ->
                     when (evento) {
+                        // attacco il pezzo nuovo in fondo al testo già arrivato
                         is EventoChat.Testo -> {
                             messaggi[indice] = messaggi[indice].copy(
                                 testo = messaggi[indice].testo + evento.pezzo
@@ -152,12 +175,14 @@ class StatoChat(
                     }
                 }
             } finally {
+                // se non è arrivato niente, tolgo il fumetto vuoto
                 val fumetto = messaggi.getOrNull(indice)
                 if (fumetto != null && fumetto.testo.isEmpty()) messaggi.removeAt(indice)
                 inRisposta = false
             }
             if (scaduta) {
-                // la chat è stata chiusa dal server per inattività: la riapro in silenzio
+                // il server ha chiuso la chat perché era ferma da tempo:
+                // la riapro senza disturbare l'utente e rifaccio la domanda
                 idChat = null
                 apri(saluto = false) { rispondi(domanda) }
             }
@@ -165,15 +190,16 @@ class StatoChat(
     }
 }
 
+// Il disegno della schermata
 @Composable
 fun AiChatScreen(stato: StatoChat, modifier: Modifier = Modifier) {
     var testo by remember { mutableStateOf("") }
     val lista = rememberLazyListState()
 
-    // all'ingresso e alla fine di ogni risposta controlla che la chat abbia i dati aggiornati
+    // quando si entra, e dopo ogni risposta, controllo che la chat abbia i dati aggiornati
     LaunchedEffect(stato.inRisposta) { stato.avvia() }
 
-    // scorre in fondo a ogni nuovo messaggio o pezzo di risposta
+    // a ogni pezzo di testo nuovo scorro fino all'ultimo messaggio
     LaunchedEffect(stato.messaggi.size, stato.messaggi.lastOrNull()?.testo?.length) {
         if (stato.messaggi.isNotEmpty()) lista.scrollToItem(stato.messaggi.lastIndex)
     }
@@ -189,6 +215,7 @@ fun AiChatScreen(stato: StatoChat, modifier: Modifier = Modifier) {
             modifier = Modifier.padding(start = 16.dp, top = 16.dp, end = 16.dp, bottom = 8.dp)
         )
 
+        // LazyColumn è un elenco che scorre
         LazyColumn(
             state = lista,
             modifier = Modifier.weight(1f).fillMaxWidth(),
@@ -196,6 +223,7 @@ fun AiChatScreen(stato: StatoChat, modifier: Modifier = Modifier) {
             verticalArrangement = Arrangement.spacedBy(10.dp)
         ) {
             items(stato.messaggi) { messaggio -> Fumetto(messaggio) }
+            // mentre la chat si apre: rotellina e messaggio di attesa
             if (stato.inApertura) {
                 item {
                     Row(verticalAlignment = Alignment.CenterVertically) {
@@ -205,6 +233,7 @@ fun AiChatScreen(stato: StatoChat, modifier: Modifier = Modifier) {
                     }
                 }
             }
+            // se qualcosa è andato storto: la frase di errore e, se serve, "Riprova"
             stato.errore?.let { messaggioErrore ->
                 item {
                     Column {
@@ -218,12 +247,14 @@ fun AiChatScreen(stato: StatoChat, modifier: Modifier = Modifier) {
             }
         }
 
+        // l'avviso "non sostituisce un medico" deve restare sempre
         AvvisoMedico(modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp))
 
         Row(
             modifier = Modifier.fillMaxWidth().padding(start = 16.dp, end = 16.dp, bottom = 12.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
+            // il campo per scrivere e il pulsante di invio: spenti mentre l'AI risponde
             OutlinedTextField(
                 value = testo,
                 onValueChange = { testo = it },
@@ -245,7 +276,7 @@ fun AiChatScreen(stato: StatoChat, modifier: Modifier = Modifier) {
     }
 }
 
-// Un messaggio: quelli dell'utente a destra in indaco, le risposte a sinistra
+// Un fumetto: quelli dell'utente a destra in indaco, le risposte a sinistra
 @Composable
 private fun Fumetto(messaggio: MessaggioChat) {
     Box(

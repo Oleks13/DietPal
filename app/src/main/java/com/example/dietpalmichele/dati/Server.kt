@@ -1,3 +1,24 @@
+/*
+   COSA FA QUESTO FILE
+   È l'unico punto in cui l'app parla con il server di Sascia, attraverso internet.
+   Fa quattro cose: manda la foto, cerca un alimento, apre la chat, manda le domande.
+
+   COME FUNZIONA UNA CHIAMATA
+      1. l'app manda una richiesta a un indirizzo
+      2. il server risponde con dei dati, oppure con un codice di errore
+      3. questo file trasforma il risultato in "Ok" oppure in "Errore" con una frase semplice
+
+   PAROLE NUOVE
+      Retrofit, OkHttp   librerie (codice già pronto) che fanno le chiamate via internet
+      @GET, @POST...     il tipo di richiesta: GET chiede, POST manda, DELETE cancella
+      try / catch        "prova a fare questo; se va storto, fai quest'altro"
+      Log.e(...)         scrive l'errore nel registro di Android Studio, l'utente non lo vede
+      codice 404, 503... il numero con cui un server dice che cosa non ha funzionato
+
+   L'indirizzo e la chiave del server non sono scritti qui: stanno in local.properties,
+   un file che non va mai condiviso.
+   Le altre parole di Kotlin sono spiegate all'inizio di MainActivity.kt.
+*/
 package com.example.dietpalmichele.dati
 
 import android.util.Log
@@ -31,18 +52,23 @@ import retrofit2.http.Streaming
 import java.io.IOException
 import java.util.concurrent.TimeUnit
 
-// Le chiamate che l'app può fare al server
+// L'elenco delle chiamate possibili. Qui si scrive solo l'indirizzo e che cosa si manda:
+// il codice che le esegue lo crea Retrofit.
 interface ServerApi {
+    // Manda la foto e riceve gli alimenti riconosciuti
     @Multipart
     @POST("analizza")
     suspend fun analizza(@Part foto: MultipartBody.Part): RisultatoRiconoscimento
 
+    // Cerca un alimento per nome: "q" è il testo, "n" quanti risultati vogliamo
     @GET("alimenti/cerca")
     suspend fun cerca(@Query("q") q: String, @Query("n") n: Int): RisultatoRicerca
 
+    // Apre una nuova conversazione
     @POST("chat")
     suspend fun apriChat(@Body richiesta: AperturaChatRichiesta): AperturaChatRisposta
 
+    // Manda una domanda. La risposta arriva un pezzo alla volta, mentre l'AI la scrive
     @Streaming
     @POST("chat/{id}/messaggi")
     suspend fun domanda(
@@ -51,29 +77,33 @@ interface ServerApi {
         @Body corpo: DomandaChat
     ): ResponseBody
 
+    // Chiude la conversazione
     @DELETE("chat/{id}")
     suspend fun chiudiChat(@Path("id") id: String): ResponseBody
 }
 
-// Il risultato di un'analisi: o va bene, o abbiamo un messaggio da mostrare all'utente
+// Com'è andata l'analisi di una foto. "sealed class" vuol dire che i casi possibili
+// sono solo quelli elencati: o Ok con il risultato, o Errore con una frase per l'utente
 sealed class EsitoAnalisi {
     data class Ok(val risultato: RisultatoRiconoscimento) : EsitoAnalisi()
     data class Errore(val messaggio: String) : EsitoAnalisi()
 }
 
-// Il risultato di una ricerca manuale
+// Com'è andata la ricerca a mano di un alimento
 sealed class EsitoRicerca {
     data class Ok(val risultati: List<VoceBancaDati>) : EsitoRicerca()
     data class Errore(val messaggio: String) : EsitoRicerca()
 }
 
-// Il risultato dell'apertura della chat
+// Com'è andata l'apertura della chat
 sealed class EsitoApertura {
     data class Ok(val idChat: String, val messaggioIniziale: String?) : EsitoApertura()
     data class Errore(val messaggio: String) : EsitoApertura()
 }
 
-// Ciò che esce dal "tubo" mentre il server scrive la risposta
+// Che cosa può arrivare mentre il server scrive la risposta della chat:
+// un pezzo di testo, la fine, un errore, oppure "chat scaduta"
+// (il server chiude le chat lasciate ferme troppo a lungo)
 sealed class EventoChat {
     data class Testo(val pezzo: String) : EventoChat()
     object Fine : EventoChat()
@@ -81,9 +111,15 @@ sealed class EventoChat {
     object Scaduta : EventoChat()   // la chat è stata chiusa dal server per inattività
 }
 
+// "object" vuol dire che ne esiste uno solo in tutta l'app.
+// Le altre schermate lo usano scrivendo, per esempio, Server.analizzaFoto(...)
 object Server {
+    // l'etichetta con cui trovare i nostri messaggi nel registro di Android Studio
     private const val TAG = "DietPalServer"
 
+    // Le regole delle chiamate: quanti secondi aspettare al massimo per collegarsi (15),
+    // per mandare i dati (60) e per ricevere la risposta (150: l'AI può essere lenta).
+    // A ogni chiamata viene aggiunta la chiave, che dice al server che siamo noi
     private val client = OkHttpClient.Builder()
         .connectTimeout(15, TimeUnit.SECONDS)
         .writeTimeout(60, TimeUnit.SECONDS)
@@ -97,6 +133,8 @@ object Server {
         }
         .build()
 
+    // Mette insieme indirizzo, regole e lettura delle risposte.
+    // "by lazy" vuol dire che viene preparato solo la prima volta che serve
     private val api: ServerApi by lazy {
         Retrofit.Builder()
             .baseUrl(BuildConfig.SERVER_URL)
@@ -106,11 +144,11 @@ object Server {
             .create(ServerApi::class.java)
     }
 
-    // Per le operazioni "lancia e dimentica" (chiudere la chat), che non devono
-    // essere interrotte quando l'utente lascia la schermata
+    // Serve per le azioni di cui non aspettiamo la risposta (chiudere la chat):
+    // continuano anche se l'utente cambia schermata
     private val scopeInterno = CoroutineScope(SupervisorJob() + Dispatchers.IO)
 
-    // Messaggi pensati per l'utente: semplici, senza dettagli tecnici
+    // Trasforma il codice di errore del server in una frase semplice per l'utente
     private fun messaggioUtente(codice: Int): String = when (codice) {
         400, 415 -> "Non sono riuscito a usare la foto: riprova a scattare."
         413 -> "La richiesta è troppo grande: riprova."
@@ -123,11 +161,18 @@ object Server {
         else -> "Qualcosa è andato storto. Riprova più tardi."
     }
 
+    // Le altre frasi di errore, usate in più punti
     private const val MSG_RETE = "Connessione assente o servizio non raggiungibile. Controlla internet e riprova."
     private const val MSG_RISPOSTA = "Qualcosa è andato storto. Riprova più tardi."
     private const val MSG_INTERROTTA = "Risposta interrotta, riprova."
 
-    // Manda la foto (già in formato JPEG) e restituisce l'esito
+    // Manda la foto e restituisce com'è andata.
+    // I "catch" sono i possibili problemi, dal più preciso al più generico:
+    //    CancellationException   l'operazione è stata annullata: non è un errore da mostrare
+    //    HttpException           il server ha risposto con un codice di errore
+    //    IOException             internet assente o server non raggiungibile
+    //    Exception               qualsiasi altro problema
+    // Le funzioni qui sotto seguono tutte lo stesso schema
     suspend fun analizzaFoto(jpeg: ByteArray): EsitoAnalisi {
         return try {
             val corpo = jpeg.toRequestBody("image/jpeg".toMediaType())
@@ -147,7 +192,7 @@ object Server {
         }
     }
 
-    // Cerca alimenti per nome (almeno 2 caratteri). Restituisce fino a 10 risultati.
+    // Cerca un alimento per nome (almeno 2 lettere) e restituisce fino a 10 risultati
     suspend fun cercaAlimenti(testo: String): EsitoRicerca {
         return try {
             EsitoRicerca.Ok(api.cerca(testo.trim(), 10).risultati)
@@ -165,8 +210,8 @@ object Server {
         }
     }
 
-    // Apre la chat mandando profilo e diario. Con saluto = true il server scrive
-    // subito un commento sulla settimana (richiede circa 25-30 secondi).
+    // Apre la chat mandando profilo e diario. Se è richiesto il saluto, il server scrive
+    // subito un commento sulla settimana: può metterci circa 25-30 secondi
     suspend fun apriChat(richiesta: AperturaChatRichiesta): EsitoApertura {
         return try {
             val risposta = api.apriChat(richiesta)
@@ -185,10 +230,13 @@ object Server {
         }
     }
 
-    // Manda una domanda e restituisce un "tubo" da cui escono i pezzi della risposta.
-    // Va letto con collect { } dentro una coroutine.
+    // Manda una domanda. Invece di aspettare la risposta intera, restituisce un Flow:
+    // è come un tubo da cui i pezzi di risposta escono uno alla volta, man mano che arrivano.
+    // "emit" mette un pezzo nel tubo; la schermata della chat lo prende e lo mostra
     fun domandaChat(idChat: String, testo: String): Flow<EventoChat> = flow {
         try {
+            // Il server manda una riga per volta. Ogni riga dice di che tipo è:
+            // "testo" (un pezzo di risposta), "fine" oppure "errore"
             val corpo = api.domanda(idChat, 1, DomandaChat(testo))
             var concluso = false
             corpo.use { body ->
@@ -211,11 +259,13 @@ object Server {
                     }
                 }
             }
+            // se il server smette senza dire "fine", la risposta è incompleta: avviso l'utente
             if (!concluso) emit(EventoChat.Errore(MSG_INTERROTTA))
         } catch (e: CancellationException) {
             throw e
         } catch (e: HttpException) {
             Log.e(TAG, "domandaChat: errore HTTP ${e.code()}")
+            // qui 404 vuol dire che il server non ricorda più questa chat
             if (e.code() == 404) emit(EventoChat.Scaduta)
             else emit(EventoChat.Errore(messaggioUtente(e.code())))
         } catch (e: IOException) {
@@ -227,8 +277,8 @@ object Server {
         }
     }.flowOn(Dispatchers.IO)
 
-    // Chiude la chat sul server (che così dimentica tutto). Non aspetta la risposta
-    // e non mostra errori: se fallisce, il server la chiude comunque dopo 20 minuti.
+    // Chiude la chat sul server, che così dimentica i dati ricevuti.
+    // Non aspetta risposta e non mostra errori: se non riesce, il server la chiude da solo dopo 20 minuti
     fun chiudiChat(idChat: String) {
         scopeInterno.launch {
             try {

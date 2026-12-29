@@ -1,3 +1,12 @@
+/*
+   COSA FA QUESTO FILE
+   Disegna lo Scanner: chiede il permesso di usare la fotocamera, mostra
+   l'inquadratura e scatta la foto.
+   L'invio al server NON è qui: la foto scattata passa a MainActivity.kt.
+
+   CameraX è lo strumento di Android che comanda la fotocamera.
+   Le parole di Kotlin sono spiegate all'inizio di MainActivity.kt.
+*/
 package com.example.dietpalmichele.schermate
 
 import android.Manifest
@@ -58,9 +67,10 @@ import androidx.lifecycle.LifecycleOwner
 import com.example.dietpalmichele.R
 import java.io.File
 
-// Lo sfondo scuro e trasparente dei testi sopra la fotocamera
+// Lo sfondo dei testi sopra la fotocamera: nero, visibile al 55%
 private val SfondoSuFoto = Color.Black.copy(alpha = 0.55f)
 
+// La schermata. "onFotoScattata" e "onGalleria" sono le azioni decise da MainActivity.kt.
 @Composable
 fun ScannerScreen(
     modifier: Modifier = Modifier,
@@ -69,6 +79,7 @@ fun ScannerScreen(
 ) {
     val context = LocalContext.current
 
+    // true se l'utente ha già dato il permesso per la fotocamera
     var permessoConcesso by remember {
         mutableStateOf(
             ContextCompat.checkSelfPermission(context, Manifest.permission.CAMERA) ==
@@ -76,18 +87,21 @@ fun ScannerScreen(
         )
     }
 
+    // la finestra di Android che chiede il permesso; "concesso" è la risposta
     val richiediPermesso = rememberLauncherForActivityResult(
         ActivityResultContracts.RequestPermission()
     ) { concesso ->
         permessoConcesso = concesso
     }
 
+    // se il permesso manca, lo chiedo appena si apre lo Scanner
     LaunchedEffect(Unit) {
         if (!permessoConcesso) {
             richiediPermesso.launch(Manifest.permission.CAMERA)
         }
     }
 
+    // con il permesso mostro la fotocamera, senza permesso una spiegazione
     if (permessoConcesso) {
         FotocameraConScatto(
             modifier = modifier.fillMaxSize(),
@@ -125,6 +139,7 @@ fun ScannerScreen(
     }
 }
 
+// L'inquadratura con sopra la cornice, la galleria e il pulsante di scatto
 @Composable
 fun FotocameraConScatto(
     modifier: Modifier = Modifier,
@@ -133,24 +148,26 @@ fun FotocameraConScatto(
 ) {
     val context = LocalContext.current
     val lifecycleOwner = context as LifecycleOwner
+    // imageCapture scatta la foto, previewView mostra l'inquadratura
     val imageCapture = remember { ImageCapture.Builder().build() }
     val previewView = remember {
         PreviewView(context).apply {
-            // così l'immagine segue la dissolvenza quando si cambia schermata
+            // serve perché l'immagine segua la dissolvenza quando si cambia schermata
             implementationMode = PreviewView.ImplementationMode.COMPATIBLE
         }
     }
-    // true mentre la foto viene salvata: evita che due tocchi veloci mandino due foto
+    // true mentre la foto viene salvata: così due tocchi veloci non mandano due foto
     var scattoInCorso by remember { mutableStateOf(false) }
 
-    // accende la fotocamera quando si apre lo Scanner e la spegne quando si esce
+    // Accende la fotocamera quando si apre lo Scanner.
+    // onDispose (più sotto) la spegne quando si esce
     DisposableEffect(lifecycleOwner) {
         var uscito = false
         var provider: ProcessCameraProvider? = null
         val futuroProvider = ProcessCameraProvider.getInstance(context)
 
         futuroProvider.addListener({
-            // se nel frattempo l'utente è già uscito, non la accendo
+            // la fotocamera impiega un attimo: se l'utente è già uscito, non la accendo
             if (!uscito) {
                 val pronto = futuroProvider.get()
                 provider = pronto
@@ -190,7 +207,7 @@ fun FotocameraConScatto(
                 .padding(horizontal = 16.dp, vertical = 8.dp)
         )
 
-        // la cornice aiuta a centrare il piatto: la foto comprende anche quello che sta fuori
+        // la cornice aiuta solo a centrare il piatto: la foto comprende anche quello che sta fuori
         Box(
             modifier = Modifier
                 .align(Alignment.Center)
@@ -242,7 +259,7 @@ fun FotocameraConScatto(
     }
 }
 
-// Il cerchio bianco per scattare, come nelle fotocamere: si rimpicciolisce un po' al tocco
+// Il cerchio bianco per scattare: mentre lo si tocca si rimpicciolisce all'88%
 @Composable
 private fun PulsanteScatto(attivo: Boolean, modifier: Modifier = Modifier, onClick: () -> Unit) {
     val tocco = remember { MutableInteractionSource() }
@@ -272,6 +289,8 @@ private fun PulsanteScatto(attivo: Boolean, modifier: Modifier = Modifier, onCli
     }
 }
 
+// Scatta e salva la foto in un file temporaneo dell'app.
+// Il nome contiene l'ora esatta, così ogni foto ha un nome diverso.
 private fun scattaFoto(
     context: Context,
     imageCapture: ImageCapture,
@@ -285,10 +304,12 @@ private fun scattaFoto(
         opzioni,
         ContextCompat.getMainExecutor(context),
         object : ImageCapture.OnImageSavedCallback {
+            // la foto è stata salvata
             override fun onImageSaved(output: ImageCapture.OutputFileResults) {
                 onFatto(file)
             }
 
+            // la foto non è riuscita: mostro un breve messaggio
             override fun onError(exception: ImageCaptureException) {
                 onErrore()
                 Toast.makeText(

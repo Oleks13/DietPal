@@ -1,6 +1,13 @@
+/*
+   COSA FA QUESTO FILE
+   Contiene un piatto inventato, utile per provare la schermata del risultato
+   senza fotografare niente. In questo momento l'app NON lo usa.
+*/
 package com.example.dietpalmichele.dati
 
-// Dati inventati per provare l'app: NON sono valori nutrizionali veri
+// Dati inventati per le prove: NON sono valori nutrizionali veri.
+// I sette numeri dentro Valori(...) sono, in ordine: kcal, proteine, carboidrati,
+// grassi, fibre, zuccheri e sodio
 val pastoFinto = RisultatoRiconoscimento(
     piatto = "pasta al pomodoro con insalata",
     alimenti = listOf(

@@ -1,3 +1,15 @@
+/*
+   COSA FA QUESTO FILE
+   Sceglie il carattere dei testi (Manrope) e quanto sono spessi.
+   Il file del carattere è res/font/manrope.ttf, la sua licenza è in assets/licenze.
+
+   I NOMI DEI TESTI, dal più grande al più piccolo
+      display    i numeri molto grandi (es. le calorie rimaste)
+      headline   i titoli delle schermate
+      title      i titoli dei riquadri
+      body       i testi normali
+      label      i testi di pulsanti ed etichette
+*/
 package com.example.dietpalmichele.ui.theme
 
 import android.os.Build
@@ -10,7 +22,7 @@ import androidx.compose.ui.text.font.FontVariation
 import androidx.compose.ui.text.font.FontWeight
 import com.example.dietpalmichele.R
 
-// Il file del font contiene tutti gli spessori: qui si sceglie quale usare
+// Il file contiene tutti gli spessori, dal sottile al molto marcato: qui si sceglie quale usare
 @OptIn(ExperimentalTextApi::class)
 private fun manrope(peso: FontWeight) = Font(
     resId = R.font.manrope,
@@ -19,7 +31,7 @@ private fun manrope(peso: FontWeight) = Font(
 )
 
 // Android 7 non sa scegliere lo spessore e mostrerebbe lettere sottilissime:
-// lì resta il font di sistema
+// su quei telefoni resta il carattere del telefono
 private val Manrope: FontFamily = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
     FontFamily(
         manrope(FontWeight.Normal),
@@ -31,13 +43,14 @@ private val Manrope: FontFamily = if (Build.VERSION.SDK_INT >= Build.VERSION_COD
     FontFamily.Default
 }
 
-// I testi di partenza di Material 3
+// Le misure già pronte di Material 3, lo stile grafico di Google
 private val Base = Typography()
 
+// Prende un testo già pronto e gli mette il carattere Manrope
 private fun TextStyle.conManrope(peso: FontWeight? = fontWeight): TextStyle =
     copy(fontFamily = Manrope, fontWeight = peso)
 
-// Uguali a quelli di partenza, ma con il font Manrope e i titoli più marcati
+// Le misure restano quelle di partenza: cambiano il carattere e lo spessore dei titoli
 val Typography = Typography(
     displayLarge = Base.displayLarge.conManrope(),
     displayMedium = Base.displayMedium.conManrope(),

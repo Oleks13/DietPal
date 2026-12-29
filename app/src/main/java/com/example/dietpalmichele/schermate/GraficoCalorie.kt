@@ -1,3 +1,10 @@
+/*
+   COSA FA QUESTO FILE
+   Disegna il grafico delle calorie sotto il Calendario, per settimana o per mese.
+   Le colonne le disegna una libreria già pronta, chiamata Vico: noi prepariamo i numeri
+   e l'aspetto.
+   Le parole di Kotlin sono spiegate all'inizio di MainActivity.kt.
+*/
 package com.example.dietpalmichele.schermate
 
 import androidx.compose.foundation.layout.Arrangement
@@ -48,13 +55,15 @@ import java.time.YearMonth
 import java.time.temporal.TemporalAdjusters
 import kotlin.math.ceil
 
+// Prepara i numeri e scrive la media.
 @Composable
 fun GraficoCalorie(dao: DiarioDao, meseVisibile: YearMonth) {
     val context = LocalContext.current
     val obiettivo = remember { leggiProfilo(context)?.let { fabbisognoGiornaliero(it) } }
+    // false = settimana, true = mese
     var mensile by remember { mutableStateOf(false) }
 
-    // quali giorni mostrare
+    // quali giorni mostrare: la settimana di oggi (da lunedì) o tutto il mese aperto
     val primo = if (mensile) meseVisibile.atDay(1)
     else LocalDate.now().with(TemporalAdjusters.previousOrSame(DayOfWeek.MONDAY))
     val quanti = if (mensile) meseVisibile.lengthOfMonth() else 7
@@ -65,6 +74,7 @@ fun GraficoCalorie(dao: DiarioDao, meseVisibile: YearMonth) {
     }
     val totali by flusso.collectAsState(initial = emptyList())
 
+    // le calorie di ogni giorno; 0 se quel giorno non c'è niente
     val valori = giorni.map { g -> totali.firstOrNull { it.data == g.toString() }?.kcal ?: 0.0 }
     val etichette = if (mensile) giorni.map { it.dayOfMonth.toString() }
     else listOf("Lun", "Mar", "Mer", "Gio", "Ven", "Sab", "Dom")
@@ -88,12 +98,13 @@ fun GraficoCalorie(dao: DiarioDao, meseVisibile: YearMonth) {
     )
     Spacer(Modifier.height(8.dp))
 
-    // key: ricrea il grafico quando cambi tra settimana e mese
+    // "key" ricrea il grafico da capo quando si passa da settimana a mese
     key(mensile) {
         Colonne(valori, etichette, obiettivo, mensile)
     }
 }
 
+// Il disegno del grafico: le colonne e la linea tratteggiata dell'obiettivo.
 @Composable
 private fun Colonne(
     valori: List<Double>,
@@ -102,16 +113,19 @@ private fun Colonne(
     mensile: Boolean
 ) {
     val produttore = remember { CartesianChartModelProducer() }
+    // passa i numeri al grafico ogni volta che cambiano
     LaunchedEffect(valori) {
         produttore.runTransaction { columnSeries { series(valori) } }
     }
 
-    // altezza dell'asse: un po' sopra il valore più alto, a passi di 500
+    // fin dove arriva il grafico in altezza: un po' sopra il valore più alto,
+    // arrotondato a un multiplo di 500 (ceil arrotonda sempre in su)
     val cima = ceil(maxOf(valori.maxOrNull() ?: 0.0, obiettivo ?: 0.0, 500.0) * 1.1 / 500) * 500
     val intervallo = remember(cima) { CartesianLayerRangeProvider.fixed(minY = 0.0, maxY = cima) }
     val formato = remember(etichette) {
         CartesianValueFormatter { _, x, _ -> etichette.getOrNull(x.toInt()) ?: "-" }
     }
+    // nel mese scrivo un giorno ogni 5, altrimenti i numeri si sovrappongono
     val posizioni = remember(mensile) {
         HorizontalAxis.ItemPlacer.aligned(spacing = { if (mensile) 5 else 1 })
     }

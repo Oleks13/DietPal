@@ -1,3 +1,11 @@
+/*
+   COSA FA QUESTO FILE
+   Disegna il Diario: in alto le calorie e i macronutrienti, sotto un riquadro per ogni pasto.
+   La stessa schermata serve per oggi e per i giorni aperti dal Calendario.
+
+   I dati arrivano da dati/Diario.kt, gli obiettivi da dati/Profilo.kt e dati/Macro.kt.
+   Le parole di Kotlin sono spiegate all'inizio di MainActivity.kt.
+*/
 package com.example.dietpalmichele.schermate
 
 import androidx.activity.compose.BackHandler
@@ -54,7 +62,8 @@ import java.time.LocalDate
 import java.time.format.DateTimeFormatter
 import java.util.Locale
 
-// I pasti nell'ordine in cui si fanno durante la giornata, ognuno con la sua icona
+// I pasti nell'ordine della giornata, ognuno con il suo disegno.
+// "to" unisce due cose in una coppia: il nome e l'icona
 private val pasti = listOf(
     "colazione" to R.drawable.ic_colazione,
     "pranzo" to R.drawable.ic_pranzo,
@@ -62,6 +71,9 @@ private val pasti = listOf(
     "cena" to R.drawable.ic_cena
 )
 
+// La schermata.
+// "onAggiungi" è l'azione del pulsante "+", "giorno" è la data da mostrare,
+// "onIndietro" c'è solo quando si arriva dal Calendario.
 @Composable
 fun DiarioScreen(
     modifier: Modifier = Modifier,
@@ -72,14 +84,16 @@ fun DiarioScreen(
     val context = LocalContext.current
     val dao = remember { DietPalDatabase.ottieni(context).diarioDao() }
     val flusso = remember(giorno) { dao.vociDelGiorno(giorno) }
-    // null finché il diario non è stato letto (un attimo)
+    // Gli alimenti del giorno, sempre aggiornati. null finché il diario non è stato letto
     val vociLette by flusso.collectAsState(initial = null)
     val scope = rememberCoroutineScope()
     var mostraInfo by remember { mutableStateOf(false) }
+    // gli obiettivi del giorno; restano null se il profilo non è compilato
     val fabbisogno = remember { leggiProfilo(context)?.let { fabbisognoGiornaliero(it) } }
     val macro = remember { leggiProfilo(context)?.let { obiettivoMacro(it) } }
 
     val eOggi = giorno == LocalDate.now().toString()
+    // il titolo è "Oggi" oppure la data, es. "7 dicembre 2026"
     val titolo = if (eOggi) {
         "Oggi"
     } else {
@@ -115,11 +129,13 @@ fun DiarioScreen(
         if (voci != null) {
             RiquadroCalorie(voci, fabbisogno, macro, eOggi)
 
+            // un riquadro per ognuno dei quattro pasti
             pasti.forEach { (tipo, icona) ->
                 RiquadroPasto(
                     nome = tipo.replaceFirstChar { it.uppercase() },
                     icona = icona,
-                    // la cena dopo mezzanotte va in fondo, non prima di quella delle 20
+                    // filter tiene solo gli alimenti di questo pasto; sortedBy mette in fondo
+                    // la cena dopo mezzanotte, che altrimenti finirebbe prima di quella delle 20
                     voci = voci.filter { it.tipoPasto == tipo }
                         .sortedBy { cenaDopoMezzanotte(it.tipoPasto, it.ora) },
                     onAggiungi = { onAggiungi(tipo) },
@@ -130,7 +146,8 @@ fun DiarioScreen(
     }
 }
 
-// Il riquadro in alto: prima le calorie, poi i macronutrienti
+// Il riquadro in alto: prima le calorie, poi i macronutrienti.
+// sumOf somma le calorie di tutti gli alimenti del giorno
 @Composable
 private fun RiquadroCalorie(
     voci: List<VoceDiario>,
@@ -142,6 +159,7 @@ private fun RiquadroCalorie(
     Riquadro {
         Column(modifier = Modifier.padding(16.dp)) {
             if (fabbisogno != null) {
+                // quante calorie mancano per arrivare al fabbisogno
                 val resto = fabbisogno - assunte
                 if (resto > 0) {
                     NumeroGrande(
@@ -184,7 +202,7 @@ private fun RiquadroPasto(
     Riquadro {
         Column(
             modifier = Modifier
-                // il riquadro si allarga e si stringe dolcemente quando cambiano gli alimenti
+                // il riquadro cambia altezza dolcemente quando si aggiunge o si elimina un alimento
                 .animateContentSize()
                 .padding(start = 16.dp, top = 8.dp, end = 8.dp, bottom = 8.dp)
         ) {
@@ -214,6 +232,7 @@ private fun RiquadroPasto(
                     )
                 }
             }
+            // una riga per ogni alimento: nome, ora, grammi, calorie e cestino
             voci.forEach { voce ->
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Column(modifier = Modifier.weight(1f)) {
@@ -252,11 +271,13 @@ private fun Macro(nome: String, assunti: Double, obiettivo: Double?, modifier: M
     }
 }
 
-// La barra verde: parte da vuota e si riempie fino alla parte raggiunta dell'obiettivo
+// La barra verde. "quota" è la parte raggiunta: 0 = vuota, 0.5 = metà, 1 = piena.
+// coerceIn la tiene tra 0 e 1, così la barra non esce dallo schermo
 @Composable
 private fun Barra(valore: Double, obiettivo: Double) {
     val quota = if (obiettivo > 0) (valore / obiettivo).toFloat().coerceIn(0f, 1f) else 0f
     var partita by remember { mutableStateOf(false) }
+    // la barra parte vuota e si riempie in 700 millesimi di secondo
     LaunchedEffect(Unit) { partita = true }
     val riempimento by animateFloatAsState(
         targetValue = if (partita) quota else 0f,
@@ -279,6 +300,8 @@ private fun Barra(valore: Double, obiettivo: Double) {
     }
 }
 
+// La finestra che si apre con il pulsante "i": fonti dei dati, privacy e avviso medico.
+// Se cambiano i dati mandati al server, va aggiornato anche questo testo.
 @Composable
 private fun InformazioniDialog(onChiudi: () -> Unit) {
     AlertDialog(

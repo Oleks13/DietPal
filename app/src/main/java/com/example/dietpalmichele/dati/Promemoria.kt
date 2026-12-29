@@ -1,3 +1,15 @@
+/*
+   COSA FA QUESTO FILE
+   Manda una notifica se a una certa ora un pasto non è ancora stato registrato.
+   Si accende e si spegne dal Profilo.
+
+   COME FUNZIONA
+   Android non tiene sempre accesa l'app. Per questo "prenotiamo" un lavoro con WorkManager,
+   uno strumento di Android che lo esegue all'ora giusta anche con l'app chiusa.
+   Quando il lavoro parte: guarda il diario, avvisa se serve, e prenota il giorno dopo.
+   Android può ritardare un po' l'avviso per risparmiare batteria.
+   Le parole di Kotlin sono spiegate all'inizio di MainActivity.kt.
+*/
 package com.example.dietpalmichele.dati
 
 import android.Manifest
@@ -24,11 +36,14 @@ import java.time.LocalDateTime
 import java.time.LocalTime
 import java.util.concurrent.TimeUnit
 
+// Il nome interno del gruppo di notifiche (Android lo chiama "canale")
 private const val CANALE = "promemoria_pasti"
 
+// La scheda di un promemoria: quale pasto, a che ora e con quale frase
 private data class Promemoria(val pasto: String, val orario: LocalTime, val testo: String)
 
-// Gli orari si cambiano qui
+// I quattro promemoria. LocalTime.of(10, 0) vuol dire ore 10:00.
+// Se si cambia un orario, va corretta anche la frase in ProfiloScreen.kt
 private val promemoria = listOf(
     Promemoria("colazione", LocalTime.of(10, 0), "Non hai ancora registrato la colazione."),
     Promemoria("pranzo", LocalTime.of(15, 0), "Non hai ancora registrato il pranzo."),
@@ -36,17 +51,21 @@ private val promemoria = listOf(
     Promemoria("cena", LocalTime.of(22, 0), "Non hai ancora registrato la cena.")
 )
 
+// Il piccolo archivio in cui ricordiamo se i promemoria sono accesi
 private fun preferenze(context: Context) =
     context.getSharedPreferences("promemoria", Context.MODE_PRIVATE)
 
+// Dice se i promemoria sono accesi (false se non sono mai stati toccati)
 fun promemoriaAttivi(context: Context): Boolean =
     preferenze(context).getBoolean("attivi", false)
 
+// Accende i promemoria. forEach ripete l'azione per ognuno dei quattro
 fun attivaPromemoria(context: Context) {
     preferenze(context).edit().putBoolean("attivi", true).apply()
     promemoria.forEach { programma(context, it, ExistingWorkPolicy.REPLACE) }
 }
 
+// Spegne i promemoria e cancella gli avvisi già prenotati
 fun disattivaPromemoria(context: Context) {
     preferenze(context).edit().putBoolean("attivi", false).apply()
     promemoria.forEach {
@@ -54,7 +73,7 @@ fun disattivaPromemoria(context: Context) {
     }
 }
 
-// Prenota il prossimo avviso: oggi se l'orario deve ancora arrivare, altrimenti domani
+// Prenota il prossimo avviso: oggi se quell'ora deve ancora arrivare, altrimenti domani
 private fun programma(context: Context, p: Promemoria, regola: ExistingWorkPolicy) {
     val adesso = LocalDateTime.now()
     var prossimo = LocalDate.now().atTime(p.orario)
@@ -69,37 +88,44 @@ private fun programma(context: Context, p: Promemoria, regola: ExistingWorkPolic
         .enqueueUniqueWork("promemoria_${p.pasto}", regola, richiesta)
 }
 
+// Il lavoro che Android esegue all'ora prenotata: il compito è scritto in doWork()
 class PromemoriaWorker(context: Context, params: WorkerParameters) :
     CoroutineWorker(context, params) {
 
     override suspend fun doWork(): Result {
+        // capisco di quale pasto si tratta; se non lo trovo, finisco qui
         val p = promemoria.find { it.pasto == inputData.getString("pasto") }
             ?: return Result.success()
 
-        // se adesso è prima dell'orario del promemoria, è arrivato il giorno dopo
+        // Android può essere in ritardo: se l'ora di adesso è prima di quella prevista,
+        // vuol dire che siamo già al giorno dopo
         val arrivaIlGiornoDopo = LocalTime.now().isBefore(p.orario)
         val giorno = if (arrivaIlGiornoDopo) LocalDate.now().minusDays(1) else LocalDate.now()
 
+        // controllo il diario solo se l'utente ha fatto l'accesso
         if (FirebaseAuth.getInstance().currentUser != null) {
             val giornoTesto = giorno.toString()
             val registrato = DietPalDatabase.ottieni(applicationContext)
                 .diarioDao()
                 .vociDa(giornoTesto)
                 .any { it.data == giornoTesto && it.tipoPasto == p.pasto }
+            // il punto esclamativo vuol dire "non": avviso solo se il pasto NON è registrato
             if (!registrato) {
                 val testo = if (arrivaIlGiornoDopo) p.testo.dropLast(1) + " di ieri." else p.testo
                 mostraNotifica(applicationContext, p.copy(testo = testo))
             }
         }
 
-        // prenota il prossimo avviso
+        // prenoto l'avviso del giorno dopo
         programma(applicationContext, p, ExistingWorkPolicy.APPEND_OR_REPLACE)
         return Result.success()
     }
 }
 
+// Costruisce la notifica e la mostra
 private fun mostraNotifica(context: Context, p: Promemoria) {
-    // da Android 13 serve il permesso dell'utente
+    // Da Android 13 (numero interno 33) serve il permesso dell'utente:
+    // se non c'è, esco senza mostrare niente
     if (Build.VERSION.SDK_INT >= 33 &&
         ContextCompat.checkSelfPermission(context, Manifest.permission.POST_NOTIFICATIONS)
         != PackageManager.PERMISSION_GRANTED
@@ -112,6 +138,7 @@ private fun mostraNotifica(context: Context, p: Promemoria) {
             .build()
     )
 
+    // cosa succede se si tocca la notifica: si apre l'app
     val apriApp = PendingIntent.getActivity(
         context,
         0,

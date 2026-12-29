@@ -1,3 +1,19 @@
+/*
+   COSA FA QUESTO FILE
+   Assegna un ruolo a ogni colore, sia per la modalità chiara sia per quella scura.
+   Le schermate non dicono "usa l'indaco" ma "usa primary": così, cambiando
+   un colore qui, cambia in tutta l'app.
+
+   I RUOLI PRINCIPALI
+      primary            il colore principale (pulsanti)
+      onPrimary          il testo sopra il colore principale
+      primaryContainer   uno sfondo più tenue dello stesso colore
+      secondary          il colore di accompagnamento
+      tertiary           il verde delle barre
+      surface            gli sfondi
+      outline            i bordi e le linee
+   "on..." indica sempre il testo o l'icona che sta sopra quel colore.
+*/
 package com.example.dietpalmichele.ui.theme
 
 import androidx.compose.foundation.isSystemInDarkTheme
@@ -10,6 +26,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 
+// I colori quando il telefono è in modalità chiara
 private val ColoriChiari = lightColorScheme(
     primary = IndacoChiaro,
     onPrimary = Color.White,
@@ -42,6 +59,7 @@ private val ColoriChiari = lightColorScheme(
     surfaceContainerHighest = Color(0xFFE5E2EC)
 )
 
+// I colori quando il telefono è in modalità scura
 private val ColoriScuri = darkColorScheme(
     primary = IndacoScuro,
     onPrimary = IndacoTestoScuro,
@@ -74,14 +92,15 @@ private val ColoriScuri = darkColorScheme(
     surfaceContainerHighest = Color(0xFF35343A)
 )
 
-// Angoli arrotondati: "medium" è quello dei riquadri (Card)
+// Quanto sono arrotondati gli angoli: "medium" è la misura dei riquadri
 private val Forme = Shapes(
     small = RoundedCornerShape(10.dp),
     medium = RoundedCornerShape(16.dp),
     large = RoundedCornerShape(20.dp)
 )
 
-// Usa sempre i colori di DietPal, uguali su tutti i telefoni (non quelli dello sfondo)
+// Applica colori, angoli e caratteri a tutta l'app. I colori sono uguali su tutti
+// i telefoni: non dipendono dallo sfondo scelto dall'utente
 @Composable
 fun DietPalMicheleTheme(
     darkTheme: Boolean = isSystemInDarkTheme(),

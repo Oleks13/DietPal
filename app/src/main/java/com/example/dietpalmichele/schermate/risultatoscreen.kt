@@ -1,3 +1,17 @@
+/*
+   COSA FA QUESTO FILE
+   Disegna "Il tuo piatto", cioè il risultato di una foto. L'utente può:
+      - cambiare i grammi
+      - scegliere un'alternativa se l'alimento non è quello giusto
+      - togliere o aggiungere un alimento
+      - salvare tutto nel diario
+
+   COME SONO TENUTI I DATI
+   Ci sono quattro elenchi affiancati: alimenti, scelte, testiGrammi e rimosse.
+   La posizione "i" indica lo stesso alimento in tutti e quattro.
+   I programmi contano da 0: il primo alimento è in posizione 0.
+   Le parole di Kotlin sono spiegate all'inizio di MainActivity.kt.
+*/
 package com.example.dietpalmichele.schermate
 
 import androidx.activity.compose.BackHandler
@@ -50,15 +64,18 @@ import com.example.dietpalmichele.dati.giornoDelPasto
 import com.example.dietpalmichele.dati.oraAdesso
 import com.example.dietpalmichele.dati.pastoDelleOre
 
-// valore della porzione = valore per 100 g x grammi / 100 (null conta come 0)
+// Calcola il valore della porzione. "fattore" è grammi / 100.
+// Esempio: 119 kcal ogni 100 g, porzione di 250 g: 119 x 2,5 = 297,5 kcal.
+// Se il valore manca (null) conta come 0
 private fun porzione(valore: Double?, fattore: Double): Double = (valore ?: 0.0) * fattore
 
-// il valore della porzione da mostrare: "n.d." se la fonte non lo riporta (null)
+// Lo stesso calcolo, scritto come testo (es. "12.5 g"). Se il valore manca scrive "n.d."
 internal fun testoValore(valore: Double?, fattore: Double, decimali: Int, unita: String): String =
     if (valore == null) "n.d." else "%.${decimali}f $unita".format(valore * fattore)
 
 internal const val NOTA_ND = "n.d. = valore non disponibile. Nel diario viene contato come 0."
 
+// La schermata. "risultato" è la risposta del server.
 @Composable
 fun RisultatoScreen(
     risultato: RisultatoRiconoscimento,
@@ -66,21 +83,21 @@ fun RisultatoScreen(
     onIndietro: () -> Unit = {},
     onConferma: (List<VoceDiario>) -> Unit = {}
 ) {
-    // gli alimenti del pasto: quelli riconosciuti dall'AI più quelli aggiunti a mano
+    // elenco 1: gli alimenti, quelli riconosciuti dall'AI più quelli aggiunti a mano
     val alimenti = remember(risultato) {
         mutableStateListOf<Voce>().apply { addAll(risultato.alimenti) }
     }
-    // per ogni alimento: quale voce del database è scelta (0 = la principale)
+    // elenco 2: quale voce è scelta (0 = la principale, 1 e 2 = le alternative)
     val scelte = remember(risultato) {
         mutableStateListOf<Int>().apply { repeat(risultato.alimenti.size) { add(0) } }
     }
-    // per ogni alimento: il peso scritto nel campo
+    // elenco 3: il peso scritto nel campo
     val testiGrammi = remember(risultato) {
         mutableStateListOf<String>().apply {
             risultato.alimenti.forEach { add(it.grammi.toInt().toString()) }
         }
     }
-    // per ogni alimento: true se l'utente lo ha tolto dal pasto
+    // elenco 4: true se l'utente ha tolto l'alimento
     val rimosse = remember(risultato) {
         mutableStateListOf<Boolean>().apply { repeat(risultato.alimenti.size) { add(false) } }
     }
@@ -88,10 +105,10 @@ fun RisultatoScreen(
 
     // true mentre è aperta la ricerca per aggiungere un alimento
     var cercando by remember(risultato) { mutableStateOf(false) }
-    // ricorda a che punto della pagina eravamo
+    // ricorda a che punto della pagina eravamo, per quando si torna dalla ricerca
     val scorrimento = rememberScrollState()
 
-    // aggiunge al pasto l'alimento scelto nella ricerca
+    // Aggiunge l'alimento scelto nella ricerca: una riga in ognuno dei quattro elenchi
     fun aggiungi(scelta: VoceBancaDati, grammi: Double) {
         scelte.add(0)
         testiGrammi.add(if (grammi % 1.0 == 0.0) grammi.toInt().toString() else grammi.toString())
@@ -110,24 +127,28 @@ fun RisultatoScreen(
         cercando = false
     }
 
-    // accetta sia la virgola sia il punto
+    // Trasforma il testo del peso in un numero. Accetta sia la virgola sia il punto;
+    // se il testo non è un numero, vale 0
     fun grammiDi(i: Int): Double = testiGrammi[i].replace(',', '.').toDoubleOrNull() ?: 0.0
 
+    // Il peso va bene se è più di 0 e al massimo 5000 grammi
     fun pesoValido(i: Int): Boolean {
         val g = grammiDi(i)
         return g > 0.0 && g <= 5000.0
     }
 
-    // gli indici degli alimenti non rimossi
+    // Le posizioni degli alimenti non tolti
     fun presenti(): List<Int> = alimenti.indices.filter { !rimosse[it] }
 
+    // I valori nutrizionali della voce scelta per l'alimento "i"
     fun valoriScelti(i: Int): Valori {
         val voce = alimenti[i]
         val opzioni = listOf(voce.alimento) + voce.alternative
         return opzioni[scelte[i]].per_100g
     }
 
-    // il totale del pasto da mostrare: se a qualche alimento manca il valore, lo diciamo
+    // Il totale del pasto, già scritto come testo. "estrai" dice quale valore sommare.
+    // Se a qualche alimento quel valore manca, aggiunge "(incompleto)"
     fun totale(decimali: Int, unita: String, estrai: (Valori) -> Double?): String {
         val noti = presenti().filter { estrai(valoriScelti(it)) != null }
         if (noti.isEmpty()) return "n.d."
@@ -136,13 +157,15 @@ fun RisultatoScreen(
         return testoValore(somma, 1.0, decimali, unita) + nota
     }
 
-    // true se ad almeno un alimento del pasto manca uno dei 7 valori
+    // true se ad almeno un alimento manca uno dei 7 valori
     fun mancanoValori(): Boolean = presenti().any { i ->
         val v = valoriScelti(i)
         listOf(v.kcal, v.proteine, v.carboidrati, v.grassi, v.fibre, v.zuccheri, v.sodio_mg)
             .any { it == null }
     }
 
+    // Prepara gli alimenti da salvare nel diario, con l'ora di adesso
+    // e il pasto che corrisponde a quell'ora (vedi dati/Diario.kt).
     fun creaVoci(): List<VoceDiario> {
         val ora = oraAdesso()
         val tipo = pastoDelleOre(ora.take(2).toInt())
@@ -171,7 +194,7 @@ fun RisultatoScreen(
         }
     }
 
-    // se sto cercando, mostro la ricerca al posto del risultato
+    // mentre si cerca un alimento, la ricerca prende il posto di questa schermata
     if (cercando) {
         RicercaAlimentoScreen(
             onIndietro = { cercando = false },
@@ -181,7 +204,7 @@ fun RisultatoScreen(
         return
     }
 
-    // il tasto "indietro" del telefono: la conferma la chiede MainActivity, come per il menu
+    // il tasto "indietro" del telefono: la domanda di conferma la fa MainActivity.kt
     BackHandler { onIndietro() }
 
     Column(modifier = modifier.fillMaxSize().imePadding()) {
@@ -204,8 +227,9 @@ fun RisultatoScreen(
                 }
                 Spacer(Modifier.height(12.dp))
 
+                // un riquadro per ogni alimento
                 alimenti.forEachIndexed { i, voce ->
-                    // quando si toglie un alimento il suo riquadro si chiude dolcemente
+                    // AnimatedVisibility chiude il riquadro dolcemente quando l'alimento viene tolto
                     AnimatedVisibility(visible = !rimosse[i]) {
                         RiquadroAlimento(
                             voce = voce,
@@ -294,6 +318,7 @@ fun RisultatoScreen(
                 }
                 Spacer(Modifier.height(8.dp))
                 PulsantePrincipale("Salva nel diario", onClick = {
+                    // prima di salvare controllo che tutti i pesi siano validi
                     if (presenti().any { !pesoValido(it) }) {
                         messaggioErrore = "Controlla i pesi: devono essere tra 1 e 5000 grammi."
                     } else {
@@ -306,7 +331,7 @@ fun RisultatoScreen(
     }
 }
 
-// Un alimento riconosciuto: nome, peso, valori e voci della banca dati tra cui scegliere
+// Il riquadro di un alimento: nome, peso, valori e voci tra cui scegliere
 @Composable
 private fun RiquadroAlimento(
     voce: Voce,
@@ -319,7 +344,7 @@ private fun RiquadroAlimento(
     onRimuovi: () -> Unit,
     modifier: Modifier = Modifier
 ) {
-    // la voce principale e fino a 2 alternative
+    // tutte le scelte possibili: la voce principale e fino a 2 alternative
     val opzioni = listOf(voce.alimento) + voce.alternative
     val valori = opzioni[scelta].per_100g
 
@@ -328,6 +353,7 @@ private fun RiquadroAlimento(
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Column(modifier = Modifier.weight(1f)) {
                     Text(voce.nome, style = MaterialTheme.typography.titleMedium)
+                    // quanto l'AI è sicura: c'è solo per gli alimenti riconosciuti dalla foto
                     voce.confidenza?.let {
                         TestoSecondario("Sicurezza dell'AI: ${(it * 100).toInt()}%")
                     }

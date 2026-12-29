@@ -1,8 +1,17 @@
+/*
+   COSA FA QUESTO FILE
+   Contiene la tavolozza dei colori. Dove si usa ogni colore è deciso in Theme.kt.
+
+   COME SI LEGGE UN COLORE
+   Color(0xFF4B3FBF): dopo "0xFF" ci sono sei cifre, a coppie:
+   quanto rosso (4B), quanto verde (3F), quanto blu (BF).
+   Android Studio mostra un quadratino del colore accanto alla riga.
+*/
 package com.example.dietpalmichele.ui.theme
 
 import androidx.compose.ui.graphics.Color
 
-// I colori di DietPal sono tonalità dell'indaco dell'icona.
+// I colori di DietPal sono tonalità dell'indaco (un blu-viola) dell'icona.
 // "Chiaro" e "Scuro" indicano la modalità del telefono in cui si usano.
 
 // Indaco: pulsanti e parti principali
