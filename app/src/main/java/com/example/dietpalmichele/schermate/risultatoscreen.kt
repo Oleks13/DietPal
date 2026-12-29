@@ -59,6 +59,10 @@ internal fun testoValore(valore: Double?, fattore: Double, decimali: Int, unita:
 
 internal const val NOTA_ND = "n.d. = valore non disponibile. Nel diario viene contato come 0."
 
+// Il nome da mostrare e salvare: quello dell'AI, o quello dell'alternativa se è stata scelta
+private fun nomeScelto(voce: Voce, scelta: Int): String =
+    if (scelta == 0) voce.nome else voce.alternative[scelta - 1].nome
+
 // La schermata con il risultato di una foto, da controllare e salvare
 @Composable
 fun RisultatoScreen(
@@ -160,7 +164,7 @@ fun RisultatoScreen(
                 data = data,
                 ora = ora,
                 tipoPasto = tipo,
-                nome = voce.nome,
+                nome = nomeScelto(voce, scelte[i]),
                 grammi = g,
                 fonte = scelta.fonte,
                 codice = scelta.codice,
@@ -325,20 +329,24 @@ private fun RiquadroAlimento(
     // la voce principale e fino a 2 alternative
     val opzioni = listOf(voce.alimento) + voce.alternative
     val valori = opzioni[scelta].per_100g
+    val nome = nomeScelto(voce, scelta)
 
     Riquadro(modifier = modifier) {
         Column(modifier = Modifier.padding(start = 16.dp, top = 8.dp, end = 8.dp, bottom = 16.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Column(modifier = Modifier.weight(1f)) {
-                    Text(voce.nome, style = MaterialTheme.typography.titleMedium)
-                    voce.confidenza?.let {
-                        TestoSecondario("Sicurezza dell'AI: ${(it * 100).toInt()}%")
+                    Text(nome, style = MaterialTheme.typography.titleMedium)
+                    // la sicurezza riguarda solo il nome riconosciuto dall'AI
+                    if (scelta == 0) {
+                        voce.confidenza?.let {
+                            TestoSecondario("Sicurezza dell'AI: ${(it * 100).toInt()}%")
+                        }
                     }
                 }
                 IconButton(onClick = onRimuovi) {
                     Icon(
                         painterResource(R.drawable.ic_cestino),
-                        contentDescription = "Togli ${voce.nome}",
+                        contentDescription = "Togli $nome",
                         tint = MaterialTheme.colorScheme.onSurfaceVariant
                     )
                 }
